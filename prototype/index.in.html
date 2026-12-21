@@ -1,0 +1,100 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; connect-src blob: data:">
+<title>OCaIR • 文字起こし</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#173640;font:16px system-ui;margin:0 auto;padding:22px;max-width:690px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}
+strong{font-size:25px;letter-spacing:1px}small{color:#136854}h1{font-size:21px;margin:25px 0 12px}
+button,select,label,textarea{font:inherit;border:1px solid #b9ced1;background:white;color:inherit;padding:11px;border-radius:11px;min-height:46px}
+label,button{cursor:pointer;text-align:center;flex:1}label{display:block;border:dashed 2px #84aaad;padding:18px}
+button:first-child{background:#006d68;color:white}button:disabled{opacity:.45}
+canvas{display:block;width:100%;touch-action:none;margin:12px 0;background:white}
+[hidden]{display:none}select,textarea{width:100%;margin:12px 0}textarea{resize:vertical;line-height:1.6}
+p{font-size:14px;min-height:21px}summary{cursor:pointer}
+</style>
+<header><strong>OCaIR</strong><small>● 端末内処理</small></header>
+<h1>読み取る範囲を選ぶ</h1>
+<label>＋ 画像を選択<input hidden type=file accept="image/*" id=file></label>
+<canvas hidden></canvas>
+<select aria-label="認識設定"><option value="6">日本語・英数字 ／ 文章</option><option value="7">日本語・英数字 ／ 1行</option></select>
+<nav><button id=run disabled>認識する</button><button id=reset>画像全体</button></nav>
+<p role=status>画像上をドラッグすると範囲を指定できます。</p>
+<details><summary>認識原文</summary><pre style="white-space:pre-wrap"></pre></details>
+<textarea rows=4 placeholder="結果をここで修正できます" aria-label="編集結果"></textarea>
+<nav><button id=copy>コピー</button><button id=save>TXT 保存</button></nav>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas'), ctx=c.getContext('2d'), out=$('textarea')
+const msg=t=>$('p').textContent=t
+const bytes=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
+const script=(...parts)=>URL.createObjectURL(new Blob(parts,{type:'text/javascript'}))
+let image, box, start, worker, dirty=false
+async function init(){
+  const js=document.createElement('script')
+  js.src=script(bytes('@@MAIN@@'))
+  await new Promise((ok,fail)=>{js.onload=ok;js.onerror=fail;document.head.append(js)})
+  return Tesseract.createWorker([{code:'jpn',data:bytes('@@jpn@@')},{code:'eng',data:bytes('@@eng@@')}],1,{
+    workerPath:script("self.addEventListener('message',e=>{if(e.data.action==='initialize')e.data.payload.langs='jpn+eng'})\n",bytes('@@CORE@@'),'\n;',bytes('@@WORKER@@')),workerBlobURL:false,cacheMethod:'none'
+  })
+}
+function draw(){
+  ctx.drawImage(image,0,0,c.width,c.height)
+  if(box){ctx.strokeStyle='#00ad91';ctx.lineWidth=3*c.width/c.clientWidth;ctx.strokeRect(...box)}
+}
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value=''
+  if(!f || dirty&&!confirm('未保存の編集を破棄しますか？'))return
+  try{
+    const next=await createImageBitmap(f,{imageOrientation:'from-image'})
+    image?.close();image=next
+    const scale=Math.min(1,1200/Math.max(image.width,image.height))
+    c.width=Math.max(1,image.width*scale);c.height=Math.max(1,image.height*scale)
+    c.hidden=false;box=null;draw();$('#run').disabled=false
+    out.value=$('pre').textContent='';dirty=false;msg('画像全体を選択中。ドラッグで範囲を変更できます。')
+  }catch{msg('画像を開けません。PNG または JPEG を選んでください。')}
+}
+function point(e){
+  const r=c.getBoundingClientRect()
+  return [Math.max(0,Math.min(c.width,(e.clientX-r.left)*c.width/r.width)),
+          Math.max(0,Math.min(c.height,(e.clientY-r.top)*c.height/r.height))]
+}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=point(e)}
+c.onpointermove=e=>{
+  if(!start)return
+  const [x,y]=point(e),[a,b]=start
+  box=[Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b)];draw()
+  msg('選択した範囲だけを認識します。')
+}
+c.onpointerup=c.onpointercancel=()=>start=null
+$('#reset').onclick=()=>{box=null;if(image)draw();msg('画像全体を選択中')}
+out.oninput=()=>dirty=true
+$('#run').onclick=async()=>{
+  if(dirty&&!confirm('認識に成功した場合、編集を置き換えますか？'))return
+  const [x,y,w,h]=box||[0,0,c.width,c.height]
+  if(w<2||h<2)return msg('範囲を広げてください。')
+  const controls=[$('#run'),$('#file'),out,$('select'),$('#reset')]
+  controls.forEach(el=>el.disabled=true);c.style.pointerEvents='none';msg('端末内で認識中…')
+  try{
+    const crop=document.createElement('canvas'),sx=image.width/c.width,sy=image.height/c.height
+    const scale=Math.min(1,2400/Math.max(w*sx,h*sy))
+    crop.width=Math.max(1,Math.round(w*sx*scale));crop.height=Math.max(1,Math.round(h*sy*scale))
+    const g=crop.getContext('2d');g.fillStyle='white';g.fillRect(0,0,crop.width,crop.height)
+    g.drawImage(image,x*sx,y*sy,w*sx,h*sy,0,0,crop.width,crop.height)
+    worker??=await init()
+    await worker.setParameters({tessedit_pageseg_mode:$('select').value})
+    const text=(await worker.recognize(crop)).data.text.trim()
+    if(!text)return msg('文字が見つかりません。範囲を変更してください。')
+    out.value=$('pre').textContent=text;dirty=true;msg('認識完了。内容を確認してください。')
+  }catch(err){console.error(err);msg('認識できません。再読込をお試しください。')}
+  finally{controls.forEach(el=>el.disabled=false);c.style.pointerEvents=''}
+}
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(out.value);msg('コピーしました')}
+  catch{out.select();msg('選択範囲を手動でコピーしてください。')}
+}
+$('#save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}))
+  a.download='OCaIR.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+</script></html>
