@@ -19,6 +19,8 @@ public final class MainActivity extends Activity {
     }
 
     public final class Export {
+        @JavascriptInterface public void consumed() { ShotProvider.file(MainActivity.this).delete(); }
+
         @JavascriptInterface public void save(final String json) {
             if (json == null || json.length() > 300000) return;
             runOnUiThread(new Runnable(){ public void run(){
@@ -35,6 +37,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        ShotProvider.file(this).delete();
         web = new WebView(this);
         setContentView(web);
         web.setOnApplyWindowInsetsListener(new android.view.View.OnApplyWindowInsetsListener(){ public android.view.WindowInsets onApplyWindowInsets(android.view.View v, android.view.WindowInsets i){
@@ -62,10 +65,19 @@ public final class MainActivity extends Activity {
                 for (String accept : params.getAcceptTypes())
                     if (accept.startsWith("image/")) type = "image/*";
                 try {
+                    if(params.isCaptureEnabled() && type.equals("image/*")){
+                        ShotProvider.file(MainActivity.this).delete();
+                        Intent shot=new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                        shot.putExtra(android.provider.MediaStore.EXTRA_OUTPUT,ShotProvider.URI);
+                        shot.setClipData(android.content.ClipData.newRawUri("photo",ShotProvider.URI));
+                        shot.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                        startActivityForResult(shot,3);
+                        return true;
+                    }
                     startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE).setType(type), 1);
                     return true;
-                } catch (RuntimeException e) { selection = null; return false; }
+                } catch (RuntimeException e) { selection = null; notice("カメラまたはファイル選択を開けません"); cb.onReceiveValue(null); return true; }
             }
         });
         try (InputStream in = getAssets().open("studio.html")) {
@@ -82,6 +94,18 @@ public final class MainActivity extends Activity {
         super.onActivityResult(code, result, data);
         Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
         if (uri != null && !"content".equals(uri.getScheme())) uri = null;
+        if(code==3){
+            revokeUriPermission(ShotProvider.URI,Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            File file=ShotProvider.file(this);
+            boolean ok=result==RESULT_OK && file.length()>0 && selection!=null;
+            if(!ok){
+                file.delete();
+                if(result==RESULT_OK) notice("撮影画像を取得できません。画像を選択してください");
+            }
+            if(selection!=null) selection.onReceiveValue(ok?new Uri[]{ShotProvider.URI}:null);
+            selection=null;
+            return;
+        }
         if (code == 1 && selection != null) {
             selection.onReceiveValue(uri == null ? null : new Uri[]{uri});
             selection = null;

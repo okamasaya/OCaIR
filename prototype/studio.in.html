@@ -13,10 +13,15 @@ label,button{cursor:pointer;text-align:center}div{display:flex;gap:7px;flex-wrap
 <h1>OCaIR　見本スタジオ</h1>
 <output role=status>見本画像を選ぶか、デモを試してください。</output>
 <section><h2>1　画像と範囲</h2>
+<div><label class=primary>撮影して読み取る<input id=camera type=file accept="image/*" capture="environment" hidden></label></div>
+<small id=hint>登録した見本で照合します。未登録ならデモ①で数字・ABの見本を登録できます。</small>
 <div><label>画像を選択<input id=file type=file accept="image/*" hidden></label><button id=all>全体に戻す</button></div>
 <canvas id=view hidden></canvas>
 <small>文字の上下左右に余白を残し、1行を指で囲んでください。</small>
 <div><button id=demo>デモ① 見本</button><button id=trial>デモ② 読取用</button></div></section>
+<div><button id=retry>選択範囲を再読取</button></div>
+
+<div><textarea id=result aria-label="読取結果" rows=3 style="width:100%;font:inherit" placeholder="結果をここで修正"></textarea><button id=copy>コピー</button></div>
 <section><h2>2　見本を登録</h2>
 <div><input id=truth maxlength=62 placeholder="画像の半角英数字を順に入力" aria-label="正解" autocapitalize=off autocomplete=off><button class=primary id=add>登録</button></div>
 <small>1文字につき1見本。登録した文字をタップすると削除できます。</small>
@@ -24,8 +29,8 @@ label,button{cursor:pointer;text-align:center}div{display:flex;gap:7px;flex-wrap
 <div><button id=save>見本を保存</button><label>JSONを読込<input id=load type=file accept=".json" hidden></label></div>
 <small>終了前に保存してください。JSONには文字の形と正解を含みます。</small></section>
 <section><h2>3　別の画像を読み取る</h2>
-<div><button id=read class=primary>見本で照合</button><button id=copy>コピー</button></div>
-<div><input id=result aria-label="読取結果" placeholder="結果をここで修正"></div>
+<div><button id=read class=primary>見本で照合</button></div>
+
 <small>未登録の文字が似た形に誤認されることがあります。原画像と照合してください。</small></section>
 <script>
 /*GLYPHS*/
@@ -44,15 +49,29 @@ function show(src){
 }
 $('demo').onclick=()=>{show(sample('0123456789AB'));$('truth').value='0123456789AB';statusText('文字の順番を確認し「登録」を押してください。')}
 $('trial').onclick=()=>{show(sample('AB0012'));statusText('「見本で照合」を押してください。')}
-$('file').onchange=async e=>{
+/*ENGINE*/
+async function recognize(){
+  if(!image)return statusText('画像を選んでください。')
+  if(typeof recognizeText==='function' && $('mode').value==='ocr')return recognizeText()
+  $('read').click()
+}
+$('retry').onclick=recognize
+$('camera').onchange=$('file').onchange=async e=>{
+  const shot=e.target.id==='camera'
   const f=e.target.files[0];e.target.value='';if(!f)return
   const id=++seq
   try{
     const bitmap=await createImageBitmap(f,{imageOrientation:'from-image'})
     if(id!==seq){bitmap.close();return}
-    if(bitmap.width*bitmap.height>16000000||Math.max(bitmap.width,bitmap.height)>8192){bitmap.close();throw Error()}
-    show(bitmap)
+    const scale=Math.min(1,2048/Math.max(bitmap.width,bitmap.height))
+    const reduced=document.createElement('canvas')
+    reduced.width=Math.max(1,Math.round(bitmap.width*scale))
+    reduced.height=Math.max(1,Math.round(bitmap.height*scale))
+    reduced.getContext('2d').drawImage(bitmap,0,0,reduced.width,reduced.height)
+    bitmap.close();show(reduced)
+    if(shot)await recognize()
   }catch{statusText('画像を開けません。小さなPNGまたはJPEGを試してください。')}
+  finally{if(shot)window.StudioExport?.consumed()}
 }
 $('all').onclick=()=>{if(image){box=null;draw();$('result').value='';statusText('画像全体を選択中')}}
 function point(e){
