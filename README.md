@@ -10,3 +10,4 @@
 
 
 リリース時にはDigloqという名称にする予定です。
+Digloq — Imperfect by design. Grown by you.
