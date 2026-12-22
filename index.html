@@ -36,6 +36,10 @@ section{padding:56px 0;border-top:1px solid #d8e2df}h2{font-size:clamp(25px,3vw,
 </section>
 <section id="how" class="steps"><div><div class="label">QUICK TOUR</div><h2>まずは「AB0012」を<br>読み取ってみよう。</h2></div>
 <ol><li><b>見本を登録する</b><br>見本スタジオで「デモ① 見本」を押し、文字の順番を確認して「登録」を選びます。</li><li><b>別の画像を照合する</b><br>「デモ② 読取用」を押し、「見本で照合」を選びます。</li><li><b>結果を確認する</b><br>「AB0012」と表示されたら成功です。自分の画像では文字が離れた1行を、余白を残して囲みます。</li></ol></section>
+<section id="vision"><div class="label">VISION</div><h2>OCaIRが目指すもの</h2>
+<p>ユーザー自身が、自分の用途に特化した画像認識・文字認識システムをGUIで構築し、育成できる軽量なスタンドアローンアプリケーション。</p>
+<p>たとえば、いつも読み違える品番を一度直したら、その修正を次の読み取りに生かせるようにします。どの部分を見本に残すか、どの設定を使うかも自分で選べるようにする方針です。</p>
+<p>今後は学習支援の中核に <a href="https://github.com/okamasaya/DIY_AutoML">UC_AutoMaiL</a> を組み込み、PCで改善案を比較して、選んだ設定をスマホでもオフラインで使えるようにする計画です。公開中の無料版では固定書体の半角英数字の見本照合を試せます。</p></section>
 <section id="faq"><div class="label">FAQ</div><h2>よくある質問</h2>
 <details><summary>画像は外部に送られますか？</summary><p>OCaIRは選択した画像や認識結果をサーバーへ送信しません。サイトの配信にはGitHub Pagesを利用しています。保存先、クリップボード、元写真、登録済みの見本は「クリア」後も残る場合があります。</p></details>
 <details><summary>ネット接続なしで使えますか？</summary><p>Android軽量版は導入後にオフラインで使えます。Web版はページの読込に通信が必要です。見本はページを閉じる前にJSONで保存してください。</p></details>
