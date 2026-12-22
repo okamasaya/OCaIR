@@ -1,3 +1,11 @@
+# 0.3 見本スタジオ
+
+[Android 軽量版 APK](https://github.com/okamasaya/OCaIR/raw/main/preview/OCaIR-0.3-studio.apk) ｜ [試験結果と制約](../docs/clear-report.md)
+
+登録した半角英数字の見本で照合する試験版。前回の見本を JSON 保存してから更新する。コピー・TXT 保存後のクリアと手動破棄を追加。元写真、出力先、登録見本、OS のコピー履歴は残る。日英 OCR 版とは同じパッケージで併存不可。実機確認待ち。
+
+SHA-256 69657c0f3ebf538a40a0c098b2cb367a533ac0bee6014003f9778b5f33027fb1
+
 # OCaIR Android 0.2 撮影プレビュー
 
 [軽量版 APK](https://github.com/okamasaya/OCaIR/raw/main/preview/OCaIR-camera-lite.apk) ｜ [旧版 0.1](OCaIR-0.1-preview.apk)

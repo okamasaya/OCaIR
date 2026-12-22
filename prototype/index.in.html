@@ -30,12 +30,22 @@ const bytes=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
 const script=(...parts)=>URL.createObjectURL(new Blob(parts,{type:'text/javascript'}))
 let image, box, start, worker, dirty=false
 async function init(){
-  const js=document.createElement('script')
-  js.src=script(bytes('@@MAIN@@'))
-  await new Promise((ok,fail)=>{js.onload=ok;js.onerror=fail;document.head.append(js)})
-  return Tesseract.createWorker([{code:'jpn',data:bytes('@@jpn@@')},{code:'eng',data:bytes('@@eng@@')}],1,{
-    workerPath:script("self.addEventListener('message',e=>{if(e.data.action==='initialize')e.data.payload.langs='jpn+eng'})\n",bytes('@@CORE@@'),'\n;',bytes('@@WORKER@@')),workerBlobURL:false,cacheMethod:'none'
-  })
+  if(!window.Tesseract){
+    const js=document.createElement('script')
+    js.src=script(bytes('@@MAIN@@'))
+    try{
+      await new Promise((ok,fail)=>{js.onload=ok;js.onerror=fail;document.head.append(js)})
+    }finally{
+      URL.revokeObjectURL(js.src)
+      js.remove()
+    }
+  }
+  const workerPath=script("self.addEventListener('message',e=>{if(e.data.action==='initialize')e.data.payload.langs='jpn+eng'})\n",bytes('@@CORE@@'),'\n;',bytes('@@WORKER@@'))
+  try{
+    return await Tesseract.createWorker([{code:'jpn',data:bytes('@@jpn@@')},{code:'eng',data:bytes('@@eng@@')}],1,{
+      workerPath,workerBlobURL:false,cacheMethod:'none'
+    })
+  }finally{URL.revokeObjectURL(workerPath)}
 }
 function draw(){
   ctx.drawImage(image,0,0,c.width,c.height)

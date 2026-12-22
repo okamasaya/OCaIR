@@ -22,6 +22,10 @@ label,button{cursor:pointer;text-align:center}div{display:flex;gap:7px;flex-wrap
 <div><button id=retry>選択範囲を再読取</button></div>
 
 <div><textarea id=result aria-label="読取結果" rows=3 style="width:100%;font:inherit" placeholder="結果をここで修正"></textarea><button id=copy>コピー</button></div>
+<section><h2>出力してクリア</h2>
+<small>成功後に画像・入力中の正解・読取結果を破棄します。登録した見本、元写真、出力先やコピー履歴は残ります。</small>
+<div><button class=primary id=finish>コピーしてクリア</button><button id=write hidden>TXT保存してクリア</button><button id=discard>保存せず破棄</button></div>
+<button id=cleanup hidden>一時ファイル削除を再試行</button></section>
 <section><h2>2　見本を登録</h2>
 <div><input id=truth maxlength=62 placeholder="画像の半角英数字を順に入力" aria-label="正解" autocapitalize=off autocomplete=off><button class=primary id=add>登録</button></div>
 <small>1文字につき1見本。登録した文字をタップすると削除できます。</small>
@@ -87,13 +91,79 @@ function draw(){
   if(box){g.strokeStyle='#009481';g.lineWidth=2*c.width/c.clientWidth;g.strokeRect(...box)}
 }
 function show(src){
-  seq++;image=src;box=start=null;c.hidden=false;c.width=src.width;c.height=src.height
+  seq++;releaseCanvas(image);image=src;box=start=null;c.hidden=false;c.width=src.width;c.height=src.height
   draw();$('result').value=$('truth').value=''
   statusText('画像全体を選択中')
 }
 $('demo').onclick=()=>{show(sample('0123456789AB'));$('truth').value='0123456789AB';statusText('文字の順番を確認し「登録」を押してください。')}
 $('trial').onclick=()=>{show(sample('AB0012'));statusText('「見本で照合」を押してください。')}
 /*ENGINE*/
+let busy=false,waiting=false
+function lock(value){
+  busy=value
+  document.querySelectorAll('input,button,textarea,select').forEach(el=>el.disabled=value)
+  c.style.pointerEvents=value?'none':''
+}
+function clearCache(){
+  let ok=true
+  try{if(window.StudioExport)ok=StudioExport.consumed()===true}catch{ok=false}
+  $('cleanup').hidden=ok
+  return ok
+}
+$('cleanup').onclick=()=>statusText(clearCache()?'一時ファイルを削除しました':'一時ファイルが残っています。再試行してください。')
+function releaseCanvas(canvas){
+  if(canvas)canvas.width=canvas.height=0
+}
+async function clearSession(){
+  ++seq
+  releaseCanvas(image);releaseCanvas(c)
+  image=box=start=null;c.hidden=true
+  for(const id of ['truth','result']){
+    const input=$(id)
+    input.value=''
+    input.replaceWith(input.cloneNode(false))
+    $(id).value=''
+  }
+  for(const id of ['camera','file','load'])$(id).value=''
+  const clean=clearCache()
+  if(typeof stopEngine==='function')await stopEngine()
+  statusText(clean?'作業データをクリアしました。登録見本は残ります。':'作業画面をクリアしました。一時ファイルの削除を再試行してください。')
+}
+async function finish(mode){
+  if(busy)return
+  if(mode!=='discard'&&!$('result').value)return statusText('出力する結果がありません。')
+  if(!confirm('画像・入力中の正解・読取結果を破棄します。登録見本と出力先は残ります。続けますか？'))return
+  lock(true)
+  try{
+    if(mode==='copy')await navigator.clipboard.writeText($('result').value)
+    if(mode==='txt'){
+      waiting=true
+      StudioExport.saveText($('result').value)
+      return
+    }
+  }catch{
+    waiting=false;lock(false);statusText('出力できませんでした。編集内容を保持しています。');return
+  }
+  await complete(true)
+}
+async function complete(ok){
+  try{
+    if(ok)await clearSession()
+    else statusText('保存中止または失敗。編集内容を保持しています。')
+  }catch{statusText('解放処理が完了しませんでした。画面を閉じてください。')}
+  finally{lock(false)}
+}
+window.savedText=ok=>{
+  if(!waiting)return
+  waiting=false
+  return complete(ok===true)
+}
+$('finish').onclick=()=>finish('copy')
+$('discard').onclick=()=>finish('discard')
+$('write').hidden=!window.StudioExport?.saveText
+$('write').onclick=()=>finish('txt')
+if(window.StudioExport)clearCache()
+
 async function recognize(){
   if(!image)return statusText('画像を選んでください。')
   if(typeof recognizeText==='function' && $('mode').value==='ocr')return recognizeText()
@@ -103,6 +173,8 @@ $('retry').onclick=recognize
 $('camera').onchange=$('file').onchange=async e=>{
   const shot=e.target.id==='camera'
   const f=e.target.files[0];e.target.value='';if(!f)return
+  if(busy)return
+  lock(true)
   const id=++seq
   try{
     const bitmap=await createImageBitmap(f,{imageOrientation:'from-image'})
@@ -113,9 +185,11 @@ $('camera').onchange=$('file').onchange=async e=>{
     reduced.height=Math.max(1,Math.round(bitmap.height*scale))
     reduced.getContext('2d').drawImage(bitmap,0,0,reduced.width,reduced.height)
     bitmap.close();show(reduced)
+    if(shot)clearCache()
+    lock(false)
     if(shot)await recognize()
   }catch{statusText('画像を開けません。小さなPNGまたはJPEGを試してください。')}
-  finally{if(shot)window.StudioExport?.consumed()}
+  finally{if(shot&&!clearCache())statusText("一時ファイル削除を再試行してください。");lock(false)}
 }
 $('all').onclick=()=>{if(image){box=null;draw();$('result').value='';statusText('画像全体を選択中')}}
 function point(e){
@@ -140,7 +214,7 @@ function parts(){
   const ctx=crop.getContext('2d')
   ctx.fillStyle='white';ctx.fillRect(0,0,crop.width,crop.height)
   ctx.drawImage(image,...area,0,0,crop.width,crop.height)
-  return glyphs(crop)
+  try{return glyphs(crop)}finally{releaseCanvas(crop)}
 }
 function render(){
   $('tiles').replaceChildren();$('result').value=''
@@ -193,7 +267,9 @@ $('load').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return
   try{
     if(f.size>300000)throw Error()
+    const token=seq
     const {version,entries}=JSON.parse(await f.text())
+    if(token!==seq||busy)return
     if(version!==1||!Array.isArray(entries)||!entries.length||entries.length>62)throw Error()
     const next=new Map()
     for(const pair of entries){

@@ -18,8 +18,26 @@ public final class MainActivity extends Activity {
         Toast.makeText(this, text, Toast.LENGTH_LONG).show();
     }
 
+    private boolean removeCapture(){
+        File f=ShotProvider.file(this);
+        return !f.exists() || f.delete() || !f.exists();
+    }
+    private void report(boolean ok){
+        web.evaluateJavascript("window.savedText("+ok+")",null);
+    }
     public final class Export {
-        @JavascriptInterface public void consumed() { ShotProvider.file(MainActivity.this).delete(); }
+        @JavascriptInterface public void saveText(final String value){
+            runOnUiThread(new Runnable(){public void run(){
+                if(pending!=null || value==null){report(false);return;}
+                pending=value;
+                Intent output=new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TITLE,"OCaIR.txt");
+                try{startActivityForResult(output,4);}
+                catch(RuntimeException e){pending=null;report(false);}
+            }});
+        }
+        @JavascriptInterface public boolean consumed() { return removeCapture(); }
 
         @JavascriptInterface public void save(final String json) {
             if (json == null || json.length() > 300000) return;
@@ -37,7 +55,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        ShotProvider.file(this).delete();
+        if(!removeCapture()) notice("一時ファイルを削除できません");
         web = new WebView(this);
         setContentView(web);
         web.setOnApplyWindowInsetsListener(new android.view.View.OnApplyWindowInsetsListener(){ public android.view.WindowInsets onApplyWindowInsets(android.view.View v, android.view.WindowInsets i){
@@ -66,7 +84,7 @@ public final class MainActivity extends Activity {
                     if (accept.startsWith("image/")) type = "image/*";
                 try {
                     if(params.isCaptureEnabled() && type.equals("image/*")){
-                        ShotProvider.file(MainActivity.this).delete();
+                        if(!removeCapture()) throw new IllegalStateException();
                         Intent shot=new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
                         shot.putExtra(android.provider.MediaStore.EXTRA_OUTPUT,ShotProvider.URI);
                         shot.setClipData(android.content.ClipData.newRawUri("photo",ShotProvider.URI));
@@ -99,7 +117,7 @@ public final class MainActivity extends Activity {
             File file=ShotProvider.file(this);
             boolean ok=result==RESULT_OK && file.length()>0 && selection!=null;
             if(!ok){
-                file.delete();
+                if(!removeCapture()) notice("一時ファイルを削除できません");
                 if(result==RESULT_OK) notice("撮影画像を取得できません。画像を選択してください");
             }
             if(selection!=null) selection.onReceiveValue(ok?new Uri[]{ShotProvider.URI}:null);
@@ -110,14 +128,14 @@ public final class MainActivity extends Activity {
             selection.onReceiveValue(uri == null ? null : new Uri[]{uri});
             selection = null;
         }
-        if (code == 2 && pending != null) {
+        if ((code == 2 || code == 4) && pending != null) {
             String json = pending;
             pending = null;
-            if (uri == null) return;
+            if (uri == null) {if(code==4)report(false);return;}
             try (OutputStream out = getContentResolver().openOutputStream(uri,"wt")) {
                 out.write(json.getBytes(StandardCharsets.UTF_8));
-            } catch (IOException | RuntimeException e) { notice("保存に失敗しました"); return; }
-            notice("見本を保存しました");
+            } catch (IOException | RuntimeException e) { if(code==4)report(false);notice("保存に失敗しました"); return; }
+            if(code==4)report(true);else notice("見本を保存しました");
         }
     }
 }

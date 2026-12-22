@@ -7,6 +7,11 @@ ocr=Path('OCaIR.html').read_text()
 engine=ocr[ocr.index('const bytes='):ocr.index('let image, box')]+ocr[ocr.index('async function init'):ocr.index('function draw')]
 engine+="""
 let worker
+async function stopEngine(){
+  const old=worker
+  worker=null
+  if(old)await old.terminate()
+}
 async function recognizeText(){
   const area=box||[0,0,c.width,c.height]
   if(!area[2]||!area[3])return statusText('範囲を広げてください。')
@@ -28,6 +33,7 @@ async function recognizeText(){
   }catch{
     statusText('OCRを起動できません。WebViewの更新を確認してください。')
   }finally{
+    releaseCanvas(crop)
     controls.forEach(el=>el.disabled=false)
     c.style.pointerEvents=''
   }
