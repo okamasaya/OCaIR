@@ -1,0 +1,163 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; connect-src blob: data:">
+<title>OCaIR • 文字起こし</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#173640;font:16px system-ui;margin:0 auto;padding:22px;max-width:690px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}
+strong{font-size:25px;letter-spacing:1px}small{color:#136854}h1{font-size:21px;margin:25px 0 12px}
+button,select,label,textarea{font:inherit;border:1px solid #b9ced1;background:white;color:inherit;padding:11px;border-radius:11px;min-height:46px}
+label,button{cursor:pointer;text-align:center;flex:1}label{display:block;border:dashed 2px #84aaad;padding:18px}
+button:first-child{background:#006d68;color:white}button:disabled{opacity:.45}
+canvas{display:block;width:100%;touch-action:none;margin:12px 0;background:white}
+[hidden]{display:none}select,textarea{width:100%;margin:12px 0}textarea{resize:vertical;line-height:1.6}
+p{font-size:14px;min-height:21px}summary{cursor:pointer}
+</style>
+<a href="./" style="color:inherit">← OCaIR ホーム</a><header><strong>OCaIR</strong><small>● 端末内処理</small></header>
+<h1>数字だけを読み取る</h1>
+<label>＋ 画像を選択<input hidden type=file accept="image/*" id=file></label>
+<canvas hidden></canvas>
+<select aria-label="見本の書体"><option value="monospace">等幅数字</option><option value="sans-serif">ゴシック系</option><option value="serif">明朝系</option></select>
+<label>桁数 <input type=number id=count min=1 max=32 value=4 style="width:5em;font-size:16px"></label>
+<button id=demo style="margin:12px 0">見本の 0012 を試す</button>
+<nav><button id=run disabled>認識する</button><button id=reset>画像全体</button></nav>
+<p role=status>単色背景で数字が離れた1行を余白つきで囲んでください。英字との混同に注意。</p>
+<details><summary>認識原文</summary><pre style="white-space:pre-wrap"></pre></details>
+<textarea rows=4 placeholder="結果をここで修正できます" aria-label="編集結果"></textarea>
+<nav><button id=copy>コピー</button><button id=save>TXT 保存</button></nav>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas'), ctx=c.getContext('2d'), out=$('textarea')
+const msg=t=>$('p').textContent=t
+// Fixed upright digits, one line, separated by at least one blank column.
+function glyphs(canvas) {
+  const {width:w,height:h}=canvas
+  if(w<3||h<3)return []
+  const data=canvas.getContext('2d').getImageData(0,0,w,h).data
+  const gray=new Uint8Array(w*h)
+  let lo=255,hi=0,border=0
+  for(let i=0;i<gray.length;i++){
+    const v=gray[i]=(data[i*4]*3+data[i*4+1]*6+data[i*4+2])/10
+    lo=Math.min(lo,v);hi=Math.max(hi,v)
+    if(i<w||i>=w*(h-1))border+=v
+  }
+  if(hi-lo<50)return []
+  const mid=(hi+lo)/2,light=border/(2*w)>mid
+  const ink=(x,y)=>light?gray[y*w+x]<mid:gray[y*w+x]>mid
+  const parts=[]
+  let left=-1,top=h,bottom=0
+  for(let x=0;x<=w;x++){
+    let active=false
+    if(x<w)for(let y=0;y<h;y++)if(ink(x,y)){
+      active=true;top=Math.min(top,y);bottom=Math.max(bottom,y+1)
+    }
+    if(active && left<0)left=x
+    if(!active && left>=0){
+      const height=bottom-top,width=x-left
+      if(height<10||left===0||top===0||x===w||bottom===h)return []
+      const mask=[]
+      for(let j=0;j<32;j++)for(let k=0;k<20;k++)
+        mask.push(ink(left+Math.floor((k+.5)*width/20),top+Math.floor((j+.5)*height/32)))
+      parts.push({mask,ratio:width/height,height,top})
+      left=-1;top=h;bottom=0
+    }
+  }
+  return parts
+}
+function sample(text,font='monospace',size=48,dark=false){
+  const el=document.createElement('canvas')
+  el.width=(text.length+1)*size;el.height=size*2
+  const g=el.getContext('2d')
+  g.fillStyle=dark?'black':'white';g.fillRect(0,0,el.width,el.height)
+  g.font=size+'px '+font;g.fillStyle=dark?'white':'black'
+  g.fillText(text,size/2,size*1.4)
+  return el
+}
+function templates(font){
+  return Array.from('0123456789O',d=>glyphs(sample(d,font))[0])
+}
+function readDigits(canvas,refs,count){
+  const parts=glyphs(canvas)
+  if(!parts.length||parts.length!==count||refs.length!==11||refs.some(x=>!x))return null
+  let result=''
+  for(const p of parts){
+    if(Math.abs(p.height-parts[0].height)>parts[0].height*.15||
+       Math.abs(p.top-parts[0].top)>parts[0].height*.15)return null
+    const scores=refs.map((r,d)=>({
+      d,error:p.mask.reduce((n,v,i)=>n+(v!==r.mask[i]),0)/p.mask.length+Math.abs(p.ratio-r.ratio)*.35
+    })).sort((a,b)=>a.error-b.error)
+    if(scores[0].d>=10||scores[0].error>.16||scores[1].error-scores[0].error<.035)return null
+    result+=scores[0].d
+  }
+  return result
+}
+
+let image,box,start,dirty=false
+function draw(){
+  ctx.drawImage(image,0,0,c.width,c.height)
+  if(box){ctx.strokeStyle='#00ad91';ctx.lineWidth=3*c.width/c.clientWidth;ctx.strokeRect(...box)}
+}
+$('#demo').onclick=()=>{
+  if(dirty&&!confirm('編集を破棄しますか？'))return
+  image?.close?.();image=sample('0012',$('select').value);box=null
+  c.width=image.width;c.height=image.height;c.hidden=false;draw()
+  $('#count').value=4;$('#run').disabled=false;dirty=false
+  out.value=$('pre').textContent='';msg('「認識する」を押してください。')
+}
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value=''
+  if(!f || dirty&&!confirm('未保存の編集を破棄しますか？'))return
+  try{
+    const next=await createImageBitmap(f,{imageOrientation:'from-image'})
+    image?.close?.();image=next
+    const scale=Math.min(1,1200/Math.max(image.width,image.height))
+    c.width=Math.max(1,image.width*scale);c.height=Math.max(1,image.height*scale)
+    c.hidden=false;box=null;draw();$('#run').disabled=false
+    out.value=$('pre').textContent='';dirty=false;msg('画像全体を選択中。ドラッグで範囲を変更できます。')
+  }catch{msg('画像を開けません。PNG または JPEG を選んでください。')}
+}
+function point(e){
+  const r=c.getBoundingClientRect()
+  return [Math.max(0,Math.min(c.width,(e.clientX-r.left)*c.width/r.width)),
+          Math.max(0,Math.min(c.height,(e.clientY-r.top)*c.height/r.height))]
+}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=point(e)}
+c.onpointermove=e=>{
+  if(!start)return
+  const [x,y]=point(e),[a,b]=start
+  box=[Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b)];draw()
+  msg('選択した範囲だけを認識します。')
+}
+c.onpointerup=c.onpointercancel=()=>start=null
+$('#reset').onclick=()=>{box=null;if(image)draw();msg('画像全体を選択中')}
+out.oninput=()=>dirty=true
+$('#run').onclick=async()=>{
+  if(dirty&&!confirm('前の結果を破棄して認識しますか？'))return
+  const [x,y,w,h]=box||[0,0,c.width,c.height]
+  if(w<2||h<2)return msg('範囲を広げてください。')
+  const controls=[$('#run'),$('#file'),out,$('select'),$('#reset')]
+  controls.forEach(el=>el.disabled=true);c.style.pointerEvents='none';msg('端末内で認識中…')
+  try{
+    const crop=document.createElement('canvas'),sx=image.width/c.width,sy=image.height/c.height
+    const scale=Math.min(1,2400/Math.max(w*sx,h*sy))
+    crop.width=Math.max(1,Math.round(w*sx*scale));crop.height=Math.max(1,Math.round(h*sy*scale))
+    const g=crop.getContext('2d');g.fillStyle='white';g.fillRect(0,0,crop.width,crop.height)
+    g.drawImage(image,x*sx,y*sy,w*sx,h*sy,0,0,crop.width,crop.height)
+    const text=readDigits(crop,templates($('select').value),Number($('#count').value))
+    if(text===null){
+      out.value=$('pre').textContent='';dirty=false
+      return msg('要確認：桁数・書体・範囲を確認してください。')
+    }
+    out.value=$('pre').textContent=text;dirty=true;msg('認識完了。内容を確認してください。')
+  }catch(err){console.error(err);msg('認識できません。再読込をお試しください。')}
+  finally{controls.forEach(el=>el.disabled=false);c.style.pointerEvents=''}
+}
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(out.value);msg('コピーしました')}
+  catch{out.select();msg('選択範囲を手動でコピーしてください。')}
+}
+$('#save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}))
+  a.download='OCaIR.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+</script></html>
