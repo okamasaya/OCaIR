@@ -1,7 +1,9 @@
-# OCaIR 事業計画書
+# Digloq 事業計画書
 
 第2稿｜料金・販売経路・ライセンス管理の検討案  
 本書の価格、台数、販売数は試算用の仮定。現行の販売条件や提供済み機能を示すものではない。
+
+製品名は Digloq（ディグロック）、画像・文字認識基盤は OCaIR とする。
 
 ## 1. 誰に何を提供するか
 
@@ -17,7 +19,7 @@
 
 最初の顧客は、同じ帳票やスクリーンショットを繰り返し生成AIに渡し、結果を表計算ソフトへ転記している人とする。特に、外部に送れない画像を扱う個人事業主と少人数の業務チームに需要があるかを確かめる。
 
-| 利用場面 | OCaIR での作業 | 価値を測る指標 |
+| 利用場面 | Digloq での作業 | 価値を測る指標 |
 |---|---|---|
 | 外出先で伝票を撮影 | スマホで品番と金額を抽出し、原画像と照合する | 1枚あたりの修正込み作業時間 |
 | 定型画面から繰り返し転記 | 領域・桁数・文字集合を登録し、PCでまとめてCSV化する | 100枚あたりの手修正件数と処理時間 |
@@ -27,9 +29,9 @@
 
 ### 1.1 何を比べるか
 
-端末内OCRは他製品にもある。OCaIRの差別化仮説は、利用者が自分の見本と領域を登録し、必要な列だけを出力して、作業用画像をその場で片付けられる一連の操作にある。例えば「0012」を文字列のままCSVへ渡し、同じ書式の次の伝票でも設定を再利用する。
+端末内OCRは他製品にもある。Digloqの差別化仮説は、利用者が自分の見本と領域を登録し、必要な列だけを出力して、作業用画像をその場で片付けられる一連の操作にある。例えば「0012」を文字列のままCSVへ渡し、同じ書式の次の伝票でも設定を再利用する。
 
-| 現在の代替手段 | 同一資料で比べる作業 | OCaIR を選ぶ理由になり得る差 |
+| 現在の代替手段 | 同一資料で比べる作業 | Digloq を選ぶ理由になり得る差 |
 |---|---|---|
 | Google レンズ、Apple テキスト認識表示、PowerToys Text Extractor | 一度だけのコピーと同じ欄の連続転記 | 初回設定の手間を何枚で回収できるか |
 | ChatGPT、Claude 等の画像入力 | 指示の作成、表の修正、転記まで | 外部送信禁止の環境で完結し、列と型を再利用できるか |
@@ -183,4 +185,4 @@ PC版のみ、年ごとの仮定販売数を下表に固定。1本当たり控�
 - [Lemon Squeezy 料金](https://www.lemonsqueezy.com/pricing)・[License API](https://docs.lemonsqueezy.com/api/license-api)・[Webhooks](https://docs.lemonsqueezy.com/help/webhooks)
 - [Google Play Billing](https://developer.android.com/google/play/billing)・[Apple StoreKit](https://developer.apple.com/storekit/)・[App Store 審査ガイドライン](https://developer.apple.com/app-store/review/guidelines/)
 - [AppImage](https://docs.appimage.org/)・[Flathub](https://docs.flathub.org/)・[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github)
-- [OCaIR 要件定義書](requirements.md)・[基本設計書](basic-design.md)・[モバイル技術調査](mobile-feasibility.md)
+- [Digloq 要件定義書](requirements.md)・[基本設計書](basic-design.md)・[モバイル技術調査](mobile-feasibility.md)
