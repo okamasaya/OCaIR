@@ -185,4 +185,4 @@ PC版のみ、年ごとの仮定販売数を下表に固定。1本当たり控�
 - [Lemon Squeezy 料金](https://www.lemonsqueezy.com/pricing)・[License API](https://docs.lemonsqueezy.com/api/license-api)・[Webhooks](https://docs.lemonsqueezy.com/help/webhooks)
 - [Google Play Billing](https://developer.android.com/google/play/billing)・[Apple StoreKit](https://developer.apple.com/storekit/)・[App Store 審査ガイドライン](https://developer.apple.com/app-store/review/guidelines/)
 - [AppImage](https://docs.appimage.org/)・[Flathub](https://docs.flathub.org/)・[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github)
-- [Digloq 要件定義書](requirements.md)・[基本設計書](basic-design.md)・[モバイル技術調査](mobile-feasibility.md)
+- [Digloq 製品要件定義書](digloq-requirements.md)・[OCR 技術別冊](requirements.md)・[基本設計書](basic-design.md)・[モバイル技術調査](mobile-feasibility.md)
