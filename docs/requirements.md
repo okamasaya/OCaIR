@@ -1,4 +1,6 @@
-# Digloq 要件定義書
+# Digloq OCR 技術別冊（旧要件定義書）
+
+製品全体の方針と開発順は [Digloq 製品要件定義書](digloq-requirements.md) を優先する。本書は OCR 機能と既存試験の詳細を保持する。
 
 文書版 0.5｜[基本設計書](basic-design.md)｜対象製品版 1.0 まで｜変更履歴は Git で管理
 
