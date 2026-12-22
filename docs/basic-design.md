@@ -1,4 +1,6 @@
-# Digloq 基本設計書
+# Digloq OCR 詳細設計資料（旧基本設計書）
+
+製品全体の構成、実装順、連携と受入条件は [Digloq 基本設計書](digloq-basic-design.md) を優先する。以下は OCR 処理と既存試験の技術資料として参照する。
 
 設計版 0.5｜基準 [製品要件定義書](digloq-requirements.md)・[OCR 技術別冊 0.5](requirements.md)｜対象 スマホ版と PC 支援環境｜[技術調査](mobile-feasibility.md)
 
