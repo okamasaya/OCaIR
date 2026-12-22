@@ -7,3 +7,6 @@
 [PC試作版の開発手順](prototype/desktop.md) · [要件定義](docs/requirements.md) · [実機テスト](mobile/README.md)
 
 公式サイトは [gh-pages ブランチ](https://github.com/okamasaya/OCaIR/tree/gh-pages) のルートから配信します。main の変更は自動反映されません。Web版を更新するときは公開ページのホームへのリンクを維持し、両デモを再確認してください。
+
+
+リリース時にはDigloqという名称にする予定です。
