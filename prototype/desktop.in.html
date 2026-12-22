@@ -1,0 +1,168 @@
+<!doctype html><html lang=ja><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:;worker-src blob:;img-src data: blob:;connect-src data: blob:">
+<title>OCaIR | 一括文字起こし</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1200px;background:#eff3f5;color:#173342;font:15px system-ui}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}strong{font-size:24px;letter-spacing:1px}small{color:#456472}
+main{display:grid;grid-template-columns:240px 1fr;gap:14px;margin:14px 0}article,aside{background:white;border-radius:16px;padding:18px;min-width:0}
+button,select,label,textarea{border:1px solid #c6d4dd;border-radius:9px;background:white;padding:10px;color:inherit;font:inherit;cursor:pointer}
+button:hover,label:hover,.active{background:#d7f4f1}.go,.go:hover{background:#00695f;color:white}button:disabled{opacity:.5}
+#list{max-height:490px;overflow:auto}#list button{width:100%;text-align:left;margin-bottom:5px;overflow-wrap:anywhere}
+h2{font-size:16px;margin:0 0 10px}#stage{display:grid;place-items:center;min-height:155px;background:#edf4f6;border-radius:10px;margin:14px 0;overflow:hidden}
+canvas{max-width:100%;max-height:330px;touch-action:none}textarea{width:100%;cursor:text;resize:vertical}output{display:block;margin-top:14px;color:#00695f;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin:10px 0}summary{cursor:pointer}
+@media(max-width:720px){main{display:block}body{padding:10px}aside{margin-bottom:10px}#list{max-height:140px}}
+</style>
+<header><strong>OCaIR　<small>一括文字起こし</small></strong><span>● 端末内処理　/　PC 0.4 Preview</span></header>
+<nav><label>＋ 画像を追加<input hidden id=files multiple type=file accept="image/*"></label>
+<button id=demo>サンプル3枚</button><button id=run class=go>まとめて認識</button><button id=stop disabled>次の画像から停止</button></nav>
+<output id=msg>画像をドロップ、または Ctrl / ⌘ + V で貼り付けできます。</output>
+<main><aside><h2 id=total>画像一覧</h2><div id=list></div></aside>
+<article><nav>
+<select id=fix aria-label="補正"><option value=none>補正なし</option><option value=invert>白黒反転</option><option value=bw>自動二値化</option><option value=zoom>小文字を2倍</option></select>
+<select id=layout aria-label="配置"><option value=6>文章</option><option value=7>1行</option></select>
+<label>AS_sniper 範囲<input id=region type=file accept=".json" hidden></label><button id=reset>全体</button></nav>
+<div id=stage><span id=empty>画像上をドラッグすると全画像に共通の範囲を指定できます。</span><canvas hidden></canvas></div>
+<nav><small id=area>全体</small><button id=retry>この画像を再認識</button></nav>
+<details><summary>認識原文</summary><pre id=raw></pre></details>
+<textarea id=edit rows=5 disabled placeholder="編集後の文字列を出力します"></textarea>
+<nav><button class=go id=xlsx>Excel (.xlsx)</button><button id=csv>CSV</button><button id=clear>作業データを破棄</button></nav>
+<small>保存先のファイルを確認後に破棄してください。Excel は文字列形式で先頭ゼロを保持します。</small>
+</article></main>
+<details><summary>使い方と注意点</summary>範囲は画像左上を原点とするピクセル座標です。AS_sniperで既に切り抜いた画像は「全体」を使います。設定変更後は再認識してください。CSVは数式として扱われる可能性のあるセルに先頭のアポストロフィを付けます。</details>
+<script>/*ZIP*/</script>
+<script>
+/*OCR*/
+const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t
+const c=document.querySelector('canvas'),g=c.getContext('2d')
+let rows=[],current=-1,roi=null,source,version=0,busy=false,stop=false,drag=null
+function refresh(){
+  $('total').textContent='画像一覧　'+rows.length
+  $('list').replaceChildren(...rows.map((r,i)=>{
+    const b=document.createElement('button')
+    b.textContent=r.name+'　'+r.state
+    b.disabled=busy;b.className=current===i?'active':''
+    b.onclick=()=>select(i)
+    return b
+  }))
+  const r=rows[current]
+  $('edit').disabled=busy||!r
+  $('edit').value=r?.text||'';$('raw').textContent=r?.raw||''
+}
+function lock(on){
+  busy=on
+  document.querySelectorAll('button,input,select').forEach(b=>b.disabled=on)
+  $('stop').disabled=!on;refresh()
+}
+function bounds(img){
+  const [x,y,r,b]=roi||[0,0,img.width,img.height]
+  if(x<0||y<0||r>img.width||b>img.height||x>=r||y>=b)throw Error('範囲外')
+  return [x,y,r-x,b-y]
+}
+function draw(){
+  $('area').textContent=roi?'範囲 '+roi.join(', '):'全体'
+  if(!source)return
+  g.drawImage(source,0,0,c.width,c.height)
+  if(roi)try{
+    const [x,y,w,h]=bounds(source),s=c.width/source.width,t=c.height/source.height
+    g.strokeStyle='#00b898';g.lineWidth=3*c.width/c.clientWidth;g.strokeRect(x*s,y*t,w*s,h*t)
+  }catch{$('area').textContent='範囲外。全体に戻してください。'}
+}
+async function select(i){
+  const id=++version;current=i;refresh()
+  source?.close();source=null;c.hidden=true
+  try{
+    const img=await createImageBitmap(rows[i].file)
+    if(id!==version){img.close();return}
+    source=img
+    const k=Math.min(1,1500/Math.max(img.width,img.height))
+    c.width=Math.max(1,img.width*k);c.height=Math.max(1,img.height*k)
+    c.hidden=false;$('empty').hidden=true;draw()
+  }catch{if(id===version)msg('この画像を開けません。')}
+}
+function add(files){
+  if(busy||!files.length)return
+  const i=rows.length
+  for(const f of files)rows.push({file:f,name:f.name,raw:'',text:'',state:'未処理',config:''})
+  select(i);msg(rows.length+'枚を登録しました')
+}
+$('files').onchange=e=>{add([...e.target.files]);e.target.value=''}
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();add([...e.dataTransfer.files])}
+document.onpaste=e=>add([...e.clipboardData.files])
+$('demo').onclick=()=>add([/*CASES*/].map((s,i)=>new File([bytes(s)],'sample-'+(i+1)+'.png',{type:'image/png'})))
+$('edit').oninput=e=>{const r=rows[current];r.text=e.target.value;r.state='編集済';$('list').children[current].textContent=r.name+'　編集済'}
+$('region').onchange=async e=>{
+  const f=e.target.files[0];e.target.value=''
+  if(!f)return
+  try{
+    if(f.size>65536)throw Error()
+    const a=JSON.parse(await f.text()).region
+    if(!Array.isArray(a)||a.length!==4||!a.every(Number.isSafeInteger)||a[0]<0||a[1]<0||a[2]<=a[0]||a[3]<=a[1])throw Error()
+    if(!busy){roi=a;draw();msg('原点と倍率を確認してください。')}
+  }catch{msg('範囲が不正です。画像基準の座標を指定してください。')}
+}
+$('reset').onclick=()=>{roi=null;draw()}
+function pt(e){
+  const r=c.getBoundingClientRect()
+  return [Math.round(source.width*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))),Math.round(source.height*Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)))]
+}
+c.onpointerdown=e=>{if(!busy&&source){drag=pt(e);c.setPointerCapture(e.pointerId)}}
+c.onpointerup=e=>{
+  if(!drag||busy||!source)return
+  const [x,y]=drag,[a,b]=pt(e);drag=null
+  if(a!==x&&b!==y){roi=[Math.min(a,x),Math.min(b,y),Math.max(a,x),Math.max(b,y)];draw()}
+}
+function prepare(img,el){
+  const [x,y,w,h]=bounds(img),mode=$('fix').value
+  const s=Math.min(mode==='zoom'?2:1,3000/Math.max(w,h))
+  el.width=Math.max(1,Math.round(w*s));el.height=Math.max(1,Math.round(h*s))
+  const ctx=el.getContext('2d')
+  ctx.fillStyle='white';ctx.fillRect(0,0,el.width,el.height)
+  ctx.drawImage(img,x,y,w,h,0,0,el.width,el.height)
+  if(mode==='bw'||mode==='invert'){
+    const data=ctx.getImageData(0,0,el.width,el.height),p=data.data
+    let lo=255,hi=0
+    for(let i=0;i<p.length;i+=4){
+      p[i]=.299*p[i]+.587*p[i+1]+.114*p[i+2]
+      lo=Math.min(lo,p[i]);hi=Math.max(hi,p[i])
+    }
+    for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=mode==='invert'?255-p[i]:p[i]<(lo+hi)/2?0:255
+    ctx.putImageData(data,0,0);p.fill(0)
+  }
+}
+async function run(group){
+  if(!group.length||busy)return
+  if(group.some(r=>r.text)&&!confirm('再認識に成功した行は編集結果も置き換えます。続けますか？'))return
+  stop=false;lock(true)
+  let n=0,bad=0
+  try{
+    msg('日英OCRを準備中…')
+    worker??=await init()
+    await worker.setParameters({tessedit_pageseg_mode:$('layout').value})
+    for(const r of group){
+      if(stop)break
+      msg('認識中 '+(++n)+' / '+group.length)
+      const el=document.createElement('canvas')
+      let img
+      try{
+        img=await createImageBitmap(r.file);prepare(img,el)
+        const text=(await worker.recognize(el)).data.text.trim()
+        if(!text)throw Error('未検出')
+        r.raw=r.text=text;r.state='認識済'
+        r.config=[$('fix').value,$('layout').value,roi?.join(':')||'全体'].join('/')
+      }catch(e){
+        bad++;r.state=['範囲外','未検出'].includes(e.message)?e.message:'失敗'
+        if(r.text)r.state+='（前回値）'
+      }finally{img?.close();el.width=el.height=0;refresh()}
+    }
+    msg((stop?'停止':'完了')+'　処理 '+n+'枚 ／ 要確認 '+bad+'枚')
+  }catch{msg('OCR初期化に失敗しました。ブラウザを更新してください。')}
+  finally{lock(false)}
+}
+$('run').onclick=()=>run(rows)
+$('retry').onclick=()=>run(rows.slice(current,current+1))
+$('stop').onclick=()=>stop=true
+/*EXPORT*/
+</script></html>
