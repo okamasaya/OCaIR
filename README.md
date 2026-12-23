@@ -16,6 +16,10 @@ Windowsでは [AS_sniper](https://github.com/okamasaya/AS_sniper) で必要な�
 
 ## 現在試せるもの
 
+**Digloq Spot 0.1**　[Android 試験版 APK をダウンロード](https://github.com/okamasaya/OCaIR/raw/main/spot/Digloq-Spot-0.1.apk) · [使い方と検証手順](spot/README.md)
+
+画像上の見本を囲んで似たものを探したり、正常時の見本と比べて変化した場所を確認できます。Android 8 以降を想定したテスト署名版で、実機検証前です。起動後は「練習画像で試す」から始められます。
+
 [公式サイト](https://okamasaya.github.io/OCaIR/) · [見本スタジオ](https://okamasaya.github.io/OCaIR/studio.html) · [数字専用版](https://okamasaya.github.io/OCaIR/digits.html) · [Android 軽量版](preview/README.md)
 
 画像を端末内で処理する個人開発の文字認識ツールです。無料プロトタイプでは、固定書体の半角英数字を読み取れます。見本スタジオで「デモ① 見本」→「登録」→「デモ② 読取用」→「見本で照合」と進むと、画像を用意せずに試せます。
