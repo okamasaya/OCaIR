@@ -16,7 +16,7 @@ Windowsでは [AS_sniper](https://github.com/okamasaya/AS_sniper) で必要な�
 
 ## 現在試せるもの
 
-**Digloq Spot 0.1**　[Android 試験版 APK をダウンロード](https://github.com/okamasaya/OCaIR/raw/main/spot/Digloq-Spot-0.1.apk) · [使い方と検証手順](spot/README.md)
+**Digloq Spot 0.1**　[Android 試験版 APK をダウンロード](https://github.com/okamasaya/OCaIR/raw/main/spot/Digloq-Spot-0.1.apk) · [Android 版の手順](spot/README.md) · [iPhone 版（PWA）一式と設置手順](iOS/)
 
 画像上の見本を囲んで似たものを探したり、正常時の見本と比べて変化した場所を確認できます。Android 8 以降を想定したテスト署名版で、実機検証前です。起動後は「練習画像で試す」から始められます。
 
