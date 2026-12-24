@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="OCaIRは画像から必要な文字だけを端末内で読み取る個人開発のツール。半角英数字の見本照合を無料で試せます。">
-<title>OCaIR — 手元で完結する文字認識</title>
+<meta name="description" content="Digloqは画像から必要な文字だけを端末内で読み取る個人開発のツール。半角英数字の見本照合を無料で試せます。">
+<title>Digloq — 手元で完結する文字認識</title>
 <link rel="icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f8f7;color:#112737;font:16px/1.8 system-ui,'Hiragino Sans','Yu Gothic',sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible,button:focus-visible{outline:3px solid #fa9a30;outline-offset:4px}
@@ -17,10 +17,10 @@ section{padding:56px 0;border-top:1px solid #d8e2df}h2{font-size:clamp(25px,3vw,
 @media(max-width:830px){.hero,.cards,.steps{grid-template-columns:1fr}.hero{gap:30px;padding:40px 0}.lab{padding:22px}.ticket{margin:25px auto}.buttons{font-size:14px}.btn{padding:12px;gap:8px}nav{gap:15px;font-size:13px;min-height:65px}nav .wide{display:none}.brand{font-size:23px}.brand img{width:30px}section{padding:36px 0}.steps{gap:0}.card{padding:20px}.result b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
-<body><header><nav class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="">OCaIR</a><a href="#try">無料版</a><a class="wide" href="#how">使い方</a><a href="#faq">FAQ</a><a href="https://github.com/okamasaya/OCaIR">GitHub ↗</a></nav></header>
+<body><header><nav class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="">Digloq</a><a href="#try">無料版</a><a class="wide" href="#how">使い方</a><a href="#faq">FAQ</a><a href="https://github.com/okamasaya/OCaIR">GitHub ↗</a></nav></header>
 <main class="wrap"><div class="hero"><div><div class="label">FREE PROTOTYPE</div>
 <h1>必要な文字だけ、<br><em>手元で</em>読み取る。</h1>
-<p>画像から品番や数字を拾う、ちいさな文字認識ツール。いつもの書体を見本に登録して、次の画像でも使えます。画像の処理は端末内で完結します。</p>
+<p>Digloq（ディグロック）は、画像から品番や数字を拾う、ちいさな文字認識ツール。いつもの書体を見本に登録して、次の画像でも使えます。画像の処理は端末内で完結します。</p>
 <div class="buttons"><a class="btn primary" href="studio.html">見本スタジオを開く →</a><a class="btn" href="#try">配布版を選ぶ ↓</a></div>
 <small>登録不要 ・ 無料 ・ 現在の公開版は固定書体の半角英数字に対応</small></div>
 <div class="lab"><div class="row">01 / INPUT <span>●  読み取り例</span></div>
@@ -36,13 +36,17 @@ section{padding:56px 0;border-top:1px solid #d8e2df}h2{font-size:clamp(25px,3vw,
 </section>
 <section id="how" class="steps"><div><div class="label">QUICK TOUR</div><h2>まずは「AB0012」を<br>読み取ってみよう。</h2></div>
 <ol><li><b>見本を登録する</b><br>見本スタジオで「デモ① 見本」を押し、文字の順番を確認して「登録」を選びます。</li><li><b>別の画像を照合する</b><br>「デモ② 読取用」を押し、「見本で照合」を選びます。</li><li><b>結果を確認する</b><br>「AB0012」と表示されたら成功です。自分の画像では文字が離れた1行を、余白を残して囲みます。</li></ol></section>
+<section id="vision"><div class="label">VISION</div><h2>不完全だから、育てられる。</h2>
+<p>ユーザー自身が、自分の用途に特化した画像認識・文字認識システムをGUIで構築し、育成できる軽量なスタンドアローンアプリケーション。</p>
+<p>たとえば、いつも読み違える品番を一度直したら、その修正を次の読み取りに生かせるようにします。どの部分を見本に残すか、どの設定を使うかも自分で選べるようにする方針です。</p>
+<p>今後は学習支援の中核に <a href="https://github.com/okamasaya/DIY_AutoML">UC_AutoMaiL</a> を組み込み、PCで改善案を比較して、選んだ設定をスマホでもオフラインで使えるようにする計画です。公開中の無料版では固定書体の半角英数字の見本照合を試せます。</p></section>
 <section id="faq"><div class="label">FAQ</div><h2>よくある質問</h2>
-<details><summary>画像は外部に送られますか？</summary><p>OCaIRは選択した画像や認識結果をサーバーへ送信しません。サイトの配信にはGitHub Pagesを利用しています。保存先、クリップボード、元写真、登録済みの見本は「クリア」後も残る場合があります。</p></details>
+<details><summary>画像は外部に送られますか？</summary><p>Digloqは選択した画像や認識結果をサーバーへ送信しません。サイトの配信にはGitHub Pagesを利用しています。保存先、クリップボード、元写真、登録済みの見本は「クリア」後も残る場合があります。</p></details>
 <details><summary>ネット接続なしで使えますか？</summary><p>Android軽量版は導入後にオフラインで使えます。Web版はページの読込に通信が必要です。見本はページを閉じる前にJSONで保存してください。</p></details>
 <details><summary>日本語の文章や手書き文字にも対応していますか？</summary><p>このページで配布する版は固定書体の半角英数字向けです。日本語・英語の文章OCRは別の検証版で開発中です。手書き、翻訳、画像識別は含まれません。</p></details>
 <details><summary>Windows、Mac、Linuxでも使えますか？</summary><p>ブラウザ版をお試しください。CSV・Excel出力を含むPC試作版は<a href="https://github.com/okamasaya/OCaIR/blob/main/prototype/desktop.md">開発者向けの構築手順</a>を公開しています。OS別の動作検証は進行中です。</p></details>
 <details><summary>読み間違いや不具合を報告するには？</summary><p>見本と似た文字は誤認することがあります。原画像と照合してからお使いください。報告は<a href="https://github.com/okamasaya/OCaIR/issues">GitHub Issues</a>へ。公開されるため、個人情報や機密画像は添付せず、OS、ブラウザ、手順をお知らせください。</p></details>
-</section></main><footer class="wrap"><b>OCaIR</b><small>個人開発の無料プロトタイプ</small><a href="https://github.com/okamasaya/OCaIR">GitHub ↗</a></footer>
+</section></main><footer class="wrap"><b>Digloq</b><small>認識基盤・公開中の試作版名は OCaIR</small><a href="https://github.com/okamasaya/OCaIR">GitHub ↗</a></footer>
 <script>
 const examples=['AB0012','002584','BA0108']
 let i=0
