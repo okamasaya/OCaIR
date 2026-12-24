@@ -28,10 +28,10 @@ label,button{cursor:pointer;text-align:center}div{display:flex;gap:7px;flex-wrap
 <button id=cleanup hidden>一時ファイル削除を再試行</button></section>
 <section><h2>2　見本を登録</h2>
 <div><input id=truth maxlength=62 placeholder="画像の半角英数字を順に入力" aria-label="正解" autocapitalize=off autocomplete=off><button class=primary id=add>登録</button></div>
-<small>1文字につき1見本。登録した文字をタップすると削除できます。</small>
+<small>1文字8見本まで。照合には2種類以上の文字が必要です。見本をタップして個別に削除できます。</small><button id=undoSample disabled>直前の登録・削除を取り消す</button>
 <div id=tiles></div>
 <div><button id=save>見本を保存</button><label>JSONを読込<input id=load type=file accept=".json" hidden></label></div>
-<small>終了前に保存してください。JSONには文字の形と正解を含みます。</small></section>
+<small>終了前に保存してください。JSONには文字の形と正解を含みます。保存は新版専用。旧版の見本も読み込めます。</small></section>
 <section><h2>3　別の画像を読み取る</h2>
 <div><button id=read class=primary>見本で照合</button></div>
 
@@ -71,6 +71,7 @@ function releaseCanvas(canvas){
   if(canvas)canvas.width=canvas.height=0
 }
 async function clearSession(){
+  previous=null;$('undoSample').disabled=true
   ++seq
   releaseCanvas(image);releaseCanvas(c)
   image=box=start=null;c.hidden=true
@@ -172,39 +173,76 @@ function parts(){
   ctx.drawImage(image,...area,0,0,crop.width,crop.height)
   try{return glyphs(crop)}finally{releaseCanvas(crop)}
 }
+const maxSamples=8
+let previous=null,revision=0
+function sameSample(a,b){
+  return a.ratio===b.ratio&&a.mask.every((bit,i)=>bit===b.mask[i])
+}
+function commitRefs(next,remember=true){
+  previous=remember?refs:null
+  refs=next
+  revision++
+  render()
+}
+$('undoSample').onclick=()=>{
+  if(previous)commitRefs(previous,false)
+}
 function render(){
+  $('undoSample').disabled=!previous
+  $('tiles').querySelectorAll('canvas').forEach(releaseCanvas)
   $('tiles').replaceChildren();$('result').value=''
-  for(const [label,r] of refs){
+  for(const [label,list] of refs)list.forEach((r,index)=>{
     const b=document.createElement('button'),icon=document.createElement('canvas')
     icon.width=20;icon.height=32
     const ctx=icon.getContext('2d')
     r.mask.forEach((bit,i)=>{if(bit)ctx.fillRect(i%20,Math.floor(i/20),1,1)})
-    b.append(icon,label)
-    b.onclick=()=>{if(confirm(label+' を削除しますか？')){refs.delete(label);render()}}
+    const name=label+' #'+(index+1)
+    b.append(icon,name)
+    b.onclick=()=>{
+      if(!confirm(name+' を削除しますか？'))return
+      const next=new Map(refs),remaining=list.filter(item=>item!==r)
+      if(remaining.length)next.set(label,remaining)
+      else next.delete(label)
+      commitRefs(next)
+    }
     $('tiles').append(b)
-  }
-  statusText(refs.size+'文字の見本を使用中')
+  })
+  statusText(refs.size+'種類・'+$('tiles').childElementCount+'見本を使用中')
 }
 $('add').onclick=()=>{
   const text=$('truth').value,items=parts()
-  if(!/^[a-zA-Z0-9]+$/.test(text)||new Set(text).size!==text.length)return statusText('重複のない半角英数字を入力してください。')
+  if(!/^[a-zA-Z0-9]+$/.test(text))return statusText('半角英数字を入力してください。')
   if(items.length!==text.length)return statusText('検出 '+items.length+'文字。入力数と範囲・字間を確認してください。')
-  if([...text].some(k=>refs.has(k))&&!confirm('登録済みの文字を上書きしますか？'))return
-  items.forEach(({ratio,mask},i)=>refs.set(text[i],{ratio,mask}))
-  render()
+  const next=new Map(refs)
+  let added=0
+  for(const [i,{ratio,mask}] of items.entries()){
+    const label=text[i],list=next.get(label)||[],sample={ratio,mask}
+    if(list.some(r=>sameSample(r,sample)))continue
+    if(list.length>=maxSamples)return statusText(label+' は8見本までです。今回は登録していません。')
+    next.set(label,[...list,sample])
+    added++
+  }
+  if(!added)return statusText('すべて登録済みです。')
+  commitRefs(next)
+}
+function matchLabel(p){
+  if(refs.size<2)return null
+  const scores=[...refs].map(([label,list])=>({label,error:Math.min(...list.map(r=>
+    p.mask.reduce((n,v,i)=>n+(v!==r.mask[i]),0)/640+.35*Math.abs(p.ratio-r.ratio)
+  ))})).sort((a,b)=>a.error-b.error)
+  if(scores[0].error>.14||scores[1].error-scores[0].error<.035)return null
+  return scores[0].label
 }
 $('read').onclick=()=>{
   $('result').value=''
+  if(refs.size<2)return statusText('要確認：比較には異なる文字を2種類以上登録してください。')
   const items=parts()
-  if(!refs.size||!items.length)return statusText('見本と画像の範囲を確認してください。')
+  if(!items.length)return statusText('画像の範囲を確認してください。')
   let result=''
   for(const p of items){
-    const scores=[...refs].map(([label,r])=>({label,
-      error:p.mask.reduce((n,v,i)=>n+(v!==r.mask[i]),0)/640+.35*Math.abs(p.ratio-r.ratio)
-    })).sort((a,b)=>a.error-b.error)
-    if(scores[0].error>.14||scores[1]?.error-scores[0].error<.035)
-      return statusText('要確認：'+(result.length+1)+'文字目の見本が不足または曖昧です。')
-    result+=scores[0].label
+    const label=matchLabel(p)
+    if(!label)return statusText('要確認：'+(result.length+1)+'文字目の見本が不足または曖昧です。')
+    result+=label
   }
   $('result').value=result;statusText('照合完了。原画像を確認してください。')
 }
@@ -216,27 +254,34 @@ $('copy').onclick=async()=>{
 $('save').onclick=()=>{
   if(!refs.size)return statusText('先に見本を登録してください。')
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,entries:[...refs]})],{type:'application/json'}))
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,entries:[...refs]})],{type:'application/json'}))
   a.download='ocair-templates.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
 $('load').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return
   try{
-    if(f.size>300000)throw Error()
-    const token=seq
+    if(f.size>2200000)throw Error()
+    const token=seq,stamp=++revision
     const {version,entries}=JSON.parse(await f.text())
-    if(token!==seq||busy)return
-    if(version!==1||!Array.isArray(entries)||!entries.length||entries.length>62)throw Error()
+    if(token!==seq||stamp!==revision||busy)return
+    if(![1,2].includes(version)||!Array.isArray(entries)||!entries.length||entries.length>62)throw Error()
     const next=new Map()
     for(const pair of entries){
       if(!Array.isArray(pair)||pair.length!==2)throw Error()
-      const [k,{mask,ratio}]=pair
-      if(typeof k!=='string'||!/^[a-zA-Z0-9]$/.test(k)||next.has(k)||!Number.isFinite(ratio)||ratio<=0||
-         !Array.isArray(mask)||mask.length!==640||mask.some(v=>typeof v!=='boolean'))throw Error()
-      next.set(k,{mask,ratio})
+      const [k,raw]=pair
+      if(typeof k!=='string'||!/^[a-zA-Z0-9]$/.test(k)||next.has(k))throw Error()
+      const list=version===1?[raw]:raw
+      if(!Array.isArray(list)||!list.length||list.length>maxSamples)throw Error()
+      const valid=[]
+      for(const {mask,ratio} of list){
+        if(!Number.isFinite(ratio)||ratio<=0||!Array.isArray(mask)||mask.length!==640||
+           mask.some(v=>typeof v!=='boolean')||valid.some(r=>sameSample(r,{mask,ratio})))throw Error()
+        valid.push({mask,ratio})
+      }
+      next.set(k,valid)
     }
     if(refs.size&&!confirm('現在の見本を置き換えますか？'))return
-    refs=next;render()
+    commitRefs(next,false)
   }catch{statusText('形式が不正です。現在の見本は維持しました。')}
 }
 </script></html>

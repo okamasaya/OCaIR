@@ -30,4 +30,61 @@ with sync_playwright() as pw:
         p.tap('#read')
         assert p.input_value('#result')==expected,p.inner_text('output')
     print('PASS demo, export, reload, invalid import, PNG input, unknown X')
+    import json
+    p.on('dialog',lambda d:d.accept())
+    reset()
+    one=dict(mask=[False]*640,ratio=1)
+    two=dict(mask=[True]*640,ratio=1)
+    near=dict(mask=[True]+[False]*639,ratio=1)
+    def load(entries,version=2):
+        upload('#load','samples.json','application/json',
+               json.dumps(dict(version=version,entries=entries)).encode())
+    load([['A',one]],1)
+    p.wait_for_selector('#tiles button')
+    p.click('#trial')
+    p.click('#read')
+    assert '2種類' in p.inner_text('output') and not p.input_value('#result')
+    assert p.evaluate('r=>matchLabel(r)',one) is None
+    load([['A',[one,near]],['B',[two]]])
+    p.wait_for_selector('#tiles button:nth-child(3)')
+    assert p.evaluate('r=>matchLabel(r)',one)=='A'
+    assert p.evaluate('r=>matchLabel(r)',two)=='B'
+    p.click('#tiles button:nth-child(2)')
+    assert p.evaluate('refs.get("A").length')==1
+    p.click('#undoSample')
+    assert p.evaluate('refs.get("A").length')==2
+    load([['A',[one]],['B',[near]]])
+    p.wait_for_selector('#tiles button:nth-child(3)',state='detached')
+    assert p.evaluate('r=>matchLabel(r)',one) is None
+    reset()
+    p.click('#demo')
+    p.click('#add')
+    p.click('#add')
+    assert p.locator('#tiles button').count()==12
+    p.fill('#truth','1023456789AB')
+    p.click('#add')
+    assert p.locator('#tiles button').count()==14
+    with p.expect_download() as download:
+        p.click('#save')
+    saved2=download.value.path().read_bytes()
+    assert json.loads(saved2)['version']==2
+    p.click('#undoSample')
+    assert p.locator('#tiles button').count()==12
+    assert p.is_disabled('#undoSample')
+    upload('#load','v2.json','application/json',saved2)
+    p.wait_for_selector('#tiles button:nth-child(14)')
+    assert p.is_disabled('#undoSample')
+    load([['A',[one,one]]])
+    p.get_by_text('形式が不正',exact=False).wait_for()
+    assert p.locator('#tiles button').count()==14
+    load([['A',[dict(one,ratio=i+1) for i in range(8)]]])
+    p.wait_for_selector('#tiles button:nth-child(9)',state='detached')
+    p.click('#demo')
+    p.click('#add')
+    assert '8見本' in p.inner_text('output')
+    assert p.evaluate('refs.size===1&&refs.get("A").length===8')
+    p.click('#tiles button')
+    p.evaluate('clearSession()')
+    assert p.is_disabled('#undoSample') and p.evaluate('previous===null')
+    print('PASS distinct labels, ambiguity, v1/v2, duplicates, rollback, atomic limit, clear')
     browser.close()
