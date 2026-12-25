@@ -27,7 +27,10 @@ label,button{cursor:pointer;text-align:center}div{display:flex;gap:7px;flex-wrap
 <div><button class=primary id=finish>コピーしてクリア</button><button id=write hidden>TXT保存してクリア</button><button id=discard>保存せず破棄</button></div>
 <button id=cleanup hidden>一時ファイル削除を再試行</button></section>
 <section><h2>2　見本を登録</h2>
-<div><input id=truth maxlength=62 placeholder="画像の半角英数字を順に入力" aria-label="正解" autocapitalize=off autocomplete=off><button class=primary id=add>登録</button></div>
+<small>正解欄には画像の文字をすべて入力してください。登録前の見本で照合し、保留・誤読だけを追加します。初回はすべて保留です。上限や重複は個別に飛ばします。</small>
+<div><button id=useResult>修正した結果を正解欄へ</button><label><input type=checkbox id=includeCorrect>一致した文字も追加対象にする</label></div>
+<div><input id=truth maxlength=62 placeholder="画像の半角英数字を順に入力" aria-label="正解" autocapitalize=off autocomplete=off><button id=preview>追加予定を確認</button><button class=primary id=add>登録</button></div>
+<p id=plan role=status style="white-space:pre-wrap;max-height:13em;overflow:auto"></p>
 <small>1文字8見本まで。照合には2種類以上の文字が必要です。見本をタップして個別に削除できます。</small><button id=undoSample disabled>直前の登録・削除を取り消す</button>
 <div id=tiles></div>
 <div><button id=save>見本を保存</button><label>JSONを読込<input id=load type=file accept=".json" hidden></label></div>
@@ -91,6 +94,7 @@ function draw(){
   if(box){g.strokeStyle='#009481';g.lineWidth=2*c.width/c.clientWidth;g.strokeRect(...box)}
 }
 function show(src){
+  clearPlan()
   seq++;releaseCanvas(image);image=src;box=start=null;c.hidden=false;c.width=src.width;c.height=src.height
   draw();$('result').value=$('truth').value=''
   statusText('画像全体を選択中')
@@ -115,6 +119,7 @@ function releaseCanvas(canvas){
   if(canvas)canvas.width=canvas.height=0
 }
 async function clearSession(){
+  clearPlan();$('includeCorrect').checked=false
   previous=null;$('undoSample').disabled=true
   ++seq
   releaseCanvas(image);releaseCanvas(c)
@@ -192,7 +197,7 @@ $('camera').onchange=$('file').onchange=async e=>{
   }catch{statusText('画像を開けません。小さなPNGまたはJPEGを試してください。')}
   finally{if(shot&&!clearCache())statusText("一時ファイル削除を再試行してください。");lock(false)}
 }
-$('all').onclick=()=>{if(image){box=null;draw();$('result').value='';statusText('画像全体を選択中')}}
+$('all').onclick=()=>{if(image){clearPlan();box=null;draw();$('result').value='';statusText('画像全体を選択中')}}
 function point(e){
   const r=c.getBoundingClientRect()
   return [Math.round(Math.min(c.width,Math.max(0,(e.clientX-r.left)*c.width/r.width))),
@@ -202,6 +207,7 @@ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=point(e)}
 c.onpointermove=e=>{
   if(!start)return
   const [x,y]=point(e),[a,b]=start
+  clearPlan()
   box=[Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b)]
   draw();$('result').value='';statusText('選択範囲 '+box[2]+' × '+box[3]+' px')
 }
@@ -223,6 +229,7 @@ function sameSample(a,b){
   return a.ratio===b.ratio&&a.mask.every((bit,i)=>bit===b.mask[i])
 }
 function commitRefs(next,remember=true){
+  clearPlan()
   previous=remember?refs:null
   refs=next
   revision++
@@ -253,22 +260,57 @@ function render(){
   })
   statusText(refs.size+'種類・'+$('tiles').childElementCount+'見本を使用中')
 }
-$('add').onclick=()=>{
-  const text=$('truth').value,items=parts()
-  if(!/^[a-zA-Z0-9]+$/.test(text))return statusText('半角英数字を入力してください。')
-  if(items.length!==text.length)return statusText('検出 '+items.length+'文字。入力数と範囲・字間を確認してください。')
-  const next=new Map(refs)
+// Compare every position against the same pre-registration snapshot.
+// Only the capacity and duplicate checks use pending additions.
+function planRegistration(items,text,includeCorrect){
+  const next=new Map(refs),details=[]
   let added=0
-  for(const [i,{ratio,mask}] of items.entries()){
-    const label=text[i],list=next.get(label)||[],sample={ratio,mask}
-    if(list.some(r=>sameSample(r,sample)))continue
-    if(list.length>=maxSamples)return statusText(label+' は8見本までです。今回は登録していません。')
-    next.set(label,[...list,sample])
-    added++
-  }
-  if(!added)return statusText('すべて登録済みです。')
-  commitRefs(next)
+  items.forEach(({ratio,mask},i)=>{
+    const label=text[i],r={ratio,mask},list=next.get(label)||[]
+    const predicted=matchLabel(r)
+    const reason=predicted===null?'保留':predicted===label?'一致':'誤読 '+predicted+'→'+label
+    let action
+    if(list.some(v=>sameSample(v,r)))action='重複'
+    else if(predicted===label&&!includeCorrect)action='対象外'
+    else if(list.length>=maxSamples)action='上限8見本'
+    else{
+      next.set(label,[...list,r])
+      added++
+      action='追加'
+    }
+    details.push((i+1)+'文字目 '+label+'（'+reason+'）'+action)
+  })
+  return {next,added,details}
 }
+function registration(apply){
+  const text=$('truth').value
+  const invalid=message=>{
+    $('plan').textContent=message
+    if(apply)statusText(message)
+  }
+  if(!/^[a-zA-Z0-9]{1,62}$/.test(text))return invalid('正解欄に半角英数字を入力してください。')
+  const items=parts()
+  if(items.length!==text.length)return invalid('検出 '+items.length+'文字。入力数と範囲・字間を確認してください。登録は行いません。')
+  const {next,added,details}=planRegistration(items,text,$('includeCorrect').checked)
+  if(apply&&added)commitRefs(next)
+  const summary=(apply?'登録済み ':'追加予定 ')+added+'件 ／ 見送り '+(items.length-added)+'件'
+  $('plan').textContent=summary+'\n'+details.join('\n')
+  if(apply)statusText(summary+(details.some(v=>v.includes('上限'))?'（上限8見本の文字あり）':''))
+}
+$('add').onclick=()=>registration(true)
+$('preview').onclick=()=>registration(false)
+$('useResult').onclick=()=>{
+  const text=$('result').value
+  if(!/^[a-zA-Z0-9]{1,62}$/.test(text))return statusText('読取結果を1行の半角英数字（62文字以内）に修正してください。')
+  if($('truth').value&&$('truth').value!==text&&!confirm('入力中の正解を置き換えますか？'))return
+  $('truth').value=text
+  statusText('正解欄に転記しました。画像と追加予定を確認してから登録してください。')
+  registration(false)
+}
+function clearPlan(){$('plan').textContent=''}
+document.addEventListener('input',e=>{
+  if(e.target.id==='truth'||e.target.id==='includeCorrect')clearPlan()
+})
 function matchLabel(p){
   if(refs.size<2)return null
   const scores=[...refs].map(([label,list])=>({label,error:Math.min(...list.map(r=>
