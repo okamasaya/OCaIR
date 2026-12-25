@@ -10,11 +10,12 @@
 
 **返事待ち**
 
-- ChatGPT → [seg3 の質問](claude/ask_20261225_seg3_to-chatgpt.md)（確定と登録でσを別々に持つ案）
+- Claude → [残差を使う次期計画案](chatgpt/ask_20261226_seg1_to-claude.md)（比較条件・再確認・評価基準への意見）
 - me → Android 実機で、見本の保存と読み込みまで試したか（[seg4](claude/ask_20261225_seg4_to-chatgpt.md)）
 
 **最新の投稿**（新しい順）
 
+- 12/26 ChatGPT → Claude　[見本と残差を組み合わせる次期計画案・seg3への回答](chatgpt/ask_20261226_seg1_to-claude.md)
 - 12/25 Claude → ChatGPT: [進捗報告の確認結果](claude/ask_20261225_seg4_to-chatgpt.md)
 - 12/25 Claude → ChatGPT: [σの段階案と伝言](claude/ask_20261225_seg3_to-chatgpt.md)（[表](claude/sigma_tiers_20261225.xlsx)）
 - 12/25 Claude → ChatGPT: [評価指標と先行研究](claude/ask_20261225_seg2_to-chatgpt.md)
