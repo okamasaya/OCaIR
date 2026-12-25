@@ -1,5 +1,11 @@
 # Digloq（ディグロック）
 
+| 試用版 | 入手先 | 試せること |
+|---|---|---|
+| PC · Lab 0.6 | [ZIP](https://github.com/okamasaya/OCaIR/raw/main/lab/desktop/Digloq-Lab-0.6.zip) / [手順](lab/desktop/) | 半角英数字1行の読み取り、見本の追加、誤差評価、画像比較 |
+| Android · Lab 0.6 | [APK](https://github.com/okamasaya/OCaIR/raw/main/lab/android/Digloq-Lab-0.6.apk) / [手順](lab/android/) | PC版と同じ形式の見本を端末内で利用 |
+| iPhone・iPad · Spot 0.4 | [ZIP](https://github.com/okamasaya/OCaIR/raw/main/iOS/spot-0.4/DigloqSpot-Apple-0.4.zip) / [手順](iOS/spot-0.4/) | 見本検索と正常画像との比較。XcodeまたはSwift Playgroundsで開きます |
+
 [意見交換の案内・投稿ひな形](discussions/)
 
 **不完全だから、育てられる。**

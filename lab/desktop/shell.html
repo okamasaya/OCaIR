@@ -1,0 +1,42 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';frame-src 'self' about:;img-src data: blob:;connect-src 'none'">
+<title>Digloq 研究室 0.6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192f49;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112c42;color:white}main,.bar{max-width:1160px;margin:auto;padding:16px 22px}
+.bar,nav,.row,.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar,.row{justify-content:space-between}
+strong{font-size:22px;letter-spacing:.5px}small,.muted{color:#50647c;font-size:13px}header small{color:#9ef2d9}
+button,select,input{font:inherit;accent-color:#087870}button,select{padding:8px 13px;border-radius:8px;border:1px solid #cedae4;color:inherit;background:white;cursor:pointer}button:hover{border-color:#0c9486}button:disabled{opacity:.45;cursor:default}
+nav button{background:none;color:#d4e1ed;border:0}nav .on,.primary{background:#076f69;color:white}
+h1{font-size:25px;margin:6px 0}h2{font-size:17px;margin:0 0 10px}p{margin:6px 0}article,.card{background:white;border:1px solid #dbe5eb;border-radius:14px;padding:16px;margin:12px 0}
+.stats,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.pair{grid-template-columns:1fr 1fr}.stats .card,.pair article{margin:0;min-width:0}.stats b{display:block;font-size:29px;line-height:1.4}.ok{color:#08786b}.bad{color:#bf4728}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:9px;border-bottom:1px solid #e4eaf0}tr:hover,thead,.focus{background:#f0f6fa}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-height:430px}th{position:sticky;top:0;background:#eff4f7}svg{width:100%;display:block}iframe{width:100%;height:78vh;border:0;border-radius:12px}summary{cursor:pointer}#msg{color:#aa3818}#note{border-left:4px solid #08786b;padding:5px 10px;background:#e9f7f4;margin-top:12px}label{display:inline-flex;align-items:center;gap:6px}#limit{font-weight:bold}input[type=range]{width:180px}
+@media(max-width:780px){.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.bar,main{padding:10px}.card,article{padding:12px}nav{gap:1px}nav button{padding:7px}h1{font-size:21px}}
+#studio{height:calc(100dvh - 115px);min-height:560px} @media(max-width:780px){#studio{height:78dvh}}
+</style>
+<header><div class=bar><strong>Digloq <small>LAB　0.6</small></strong><nav><button class=on>かんたん</button><button>誤差評価</button><button>認識・学習</button><button>画像比較</button><button>方式比較</button><button>データ管理</button></nav><small>● 端末内処理</small></div></header>
+<main>
+<div id=panel>
+<div class=row><h1 id=title>誤差評価</h1><div class=flex><select id=source aria-label="データ"><option value=demo>D12 合成 2,400件</option><option value=own>自分の評価画像</option></select><select id=font aria-label="書体"><option value="">全書体</option></select></div></div>
+<article><div class=flex><label>誤差上限<select id=method><option value=k>平均 ＋ kσ</option><option value=f>固定 0.14</option></select></label>
+<label>k<input id=k type=range min=0 max=3.5 step=.05 value=1.5><b id=kv></b></label><label><input type=checkbox id=reject>英字 O を拒否</label><button id=standard>現行値に戻す</button></div>
+<p id=limit></p><small id=detail></small></article>
+<div id=stats class=stats></div><p id=note></p>
+<div id=charts><div class=pair style="margin-top:14px"><article><h2>文字の誤差分布</h2><small>最良距離 ／ 緑は正解・橙は誤読・破線は上限</small><div id=hist></div></article><article><h2>確定率と誤確定率</h2><small>横軸は全項目の確定率、縦軸は確定中の誤り率</small><div id=curve></div></article></div>
+<article><div class=row><h2>判定の内訳</h2><select id=filter><option>誤確定</option><option>正解を保留</option><option>誤読を保留</option><option>正しく確定</option><option>分割失敗</option><option>すべて</option></select></div>
+<p id=count></p><div class=scroll id=cases></div><button id=more>続きを表示</button></article></div>
+<div hidden id=compare><article><h2>同じ項目での比較</h2><div id=methods class=scroll></div><p id=rf></p></article><article><h2>しきい値を変えた場合</h2><small>左端のボタンで上限を変更します。次点との差は0.035以上。</small><div class=scroll id=sweep></div></article></div>
+</div>
+<section hidden><aside id=expert><h1>文字の認識・学習</h1><article>余白のある半角英数字1行に対応。見本を先に登録し、別の画像を開いて正解欄を埋めます。評価に使う画像は見本に登録しないでください。
+<div class=flex><button id=cal>調整用に追加</button><button id=eval class=primary>評価用に追加</button><button id=jump>誤差評価を見る</button></div><p role=status id=msg></p><small>調整用を先に追加。文字数が合わない評価画像は分割失敗として集計。追加した切り抜きはスタジオのクリア後もデータ管理で消すまで保持。見本を変更した場合はデータ管理で評価セットを消去して再開します。</small></article></aside><iframe id=studio title="見本スタジオ"></iframe></section>
+<section hidden><h1>画像比較　Spot 0.4</h1><p>正常見本との色差と類似位置の検索。文字のσ評価とは独立しています。</p><iframe id=spot title="画像比較"></iframe></section>
+<section hidden><h1>データ管理</h1><article><h2>評価結果の手動出力</h2><p id=scope></p><p>CSVは方式別集計。JSONは集計に加え、正解文字・予測・距離を含みます。画像は含みません。</p><div class=flex><button id=csv>比較表 CSV</button><button id=json>評価結果 JSON</button></div></article>
+<article><h2>セッション</h2><p id=own></p><button id=drop>自分の評価セットを消去</button> <button id=reset>全作業をリセット</button><p>認識・画像比較の各画面で見本を手動保存できます。全リセットは両方の未保存見本を破棄します。合成データは残ります。</p></article>
+<article><h2>評価の条件</h2>合成10書体・数字1,500件、英字O、S、B混入が各300件。各書体の44px見本を使用。全体で推定した平均とσを合成データの全書体に共通使用する探索的実験です。自分の画像は調整用だけから推定します。確定中の誤り率は確定ゼロで算出不能。正規分布を仮定しません。<p>自動保存・通信なし。OSの履歴と手動保存先の同期は別管理です。</p></article></section>
+</main><script>
+const demo=__DATA__
+const $=id=>document.getElementById(id)
+$('studio').srcdoc=__STUDIO__
+$('spot').srcdoc=__SPOT__
+__APP__
+</script></html>

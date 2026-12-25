@@ -1,0 +1,76 @@
+scope,method,n,correct,wrong,review,missing,wrong_all,wrong_accepted
+all,fixed,2400,1025,20,1346,9,0.008333,0.019139
+all,fixed+O,2400,995,0,1396,9,0.0,0.0
+all,RF,2400,980,11,1400,9,0.004583,0.0111
+all,RF+O,2400,947,0,1444,9,0.0,0.0
+all,fixed+RF+O,2400,731,0,1660,9,0.0,0.0
+digits,fixed,1500,1025,0,469,6,0.0,0.0
+digits,fixed+O,1500,995,0,499,6,0.0,0.0
+digits,RF,1500,980,0,514,6,0.0,0.0
+digits,RF+O,1500,947,0,547,6,0.0,0.0
+digits,fixed+RF+O,1500,731,0,763,6,0.0,0.0
+O,fixed,300,0,20,279,1,0.066667,1.0
+O,fixed+O,300,0,0,299,1,0.0,NA
+O,RF,300,0,11,288,1,0.036667,1.0
+O,RF+O,300,0,0,299,1,0.0,NA
+O,fixed+RF+O,300,0,0,299,1,0.0,NA
+S,fixed,300,0,0,299,1,0.0,NA
+S,fixed+O,300,0,0,299,1,0.0,NA
+S,RF,300,0,0,299,1,0.0,NA
+S,RF+O,300,0,0,299,1,0.0,NA
+S,fixed+RF+O,300,0,0,299,1,0.0,NA
+B,fixed,300,0,0,299,1,0.0,NA
+B,fixed+O,300,0,0,299,1,0.0,NA
+B,RF,300,0,0,299,1,0.0,NA
+B,RF+O,300,0,0,299,1,0.0,NA
+B,fixed+RF+O,300,0,0,299,1,0.0,NA
+DejaVu Sans Mono,fixed,240,89,15,136,0,0.0625,0.144231
+DejaVu Sans Mono,fixed+O,240,65,0,175,0,0.0,0.0
+DejaVu Sans Mono,RF,240,121,11,108,0,0.045833,0.083333
+DejaVu Sans Mono,RF+O,240,88,0,152,0,0.0,0.0
+DejaVu Sans Mono,fixed+RF+O,240,65,0,175,0,0.0,0.0
+Liberation Sans,fixed,240,110,0,130,0,0.0,0.0
+Liberation Sans,fixed+O,240,110,0,130,0,0.0,0.0
+Liberation Sans,RF,240,78,0,162,0,0.0,0.0
+Liberation Sans,RF+O,240,78,0,162,0,0.0,0.0
+Liberation Sans,fixed+RF+O,240,67,0,173,0,0.0,0.0
+Noto Sans,fixed,240,110,0,130,0,0.0,0.0
+Noto Sans,fixed+O,240,110,0,130,0,0.0,0.0
+Noto Sans,RF,240,139,0,101,0,0.0,0.0
+Noto Sans,RF+O,240,139,0,101,0,0.0,0.0
+Noto Sans,fixed+RF+O,240,110,0,130,0,0.0,0.0
+Nimbus Roman,fixed,240,87,0,144,9,0.0,0.0
+Nimbus Roman,fixed+O,240,87,0,144,9,0.0,0.0
+Nimbus Roman,RF,240,123,0,108,9,0.0,0.0
+Nimbus Roman,RF+O,240,123,0,108,9,0.0,0.0
+Nimbus Roman,fixed+RF+O,240,87,0,144,9,0.0,0.0
+C059,fixed,240,104,0,136,0,0.0,0.0
+C059,fixed+O,240,104,0,136,0,0.0,0.0
+C059,RF,240,146,0,94,0,0.0,0.0
+C059,RF+O,240,146,0,94,0,0.0,0.0
+C059,fixed+RF+O,240,104,0,136,0,0.0,0.0
+P052,fixed,240,90,0,150,0,0.0,0.0
+P052,fixed+O,240,90,0,150,0,0.0,0.0
+P052,RF,240,133,0,107,0,0.0,0.0
+P052,RF+O,240,133,0,107,0,0.0,0.0
+P052,fixed+RF+O,240,90,0,150,0,0.0,0.0
+URW Bookman,fixed,240,126,5,109,0,0.020833,0.038168
+URW Bookman,fixed+O,240,120,0,120,0,0.0,0.0
+URW Bookman,RF,240,0,0,240,0,0.0,NA
+URW Bookman,RF+O,240,0,0,240,0,0.0,NA
+URW Bookman,fixed+RF+O,240,0,0,240,0,0.0,NA
+URW Gothic,fixed,240,120,0,120,0,0.0,0.0
+URW Gothic,fixed+O,240,120,0,120,0,0.0,0.0
+URW Gothic,RF,240,96,0,144,0,0.0,0.0
+URW Gothic,RF+O,240,96,0,144,0,0.0,0.0
+URW Gothic,fixed+RF+O,240,92,0,148,0,0.0,0.0
+Bitstream Charter,fixed,240,89,0,151,0,0.0,0.0
+Bitstream Charter,fixed+O,240,89,0,151,0,0.0,0.0
+Bitstream Charter,RF,240,86,0,154,0,0.0,0.0
+Bitstream Charter,RF+O,240,86,0,154,0,0.0,0.0
+Bitstream Charter,fixed+RF+O,240,61,0,179,0,0.0,0.0
+Latin Modern Mono,fixed,240,100,0,140,0,0.0,0.0
+Latin Modern Mono,fixed+O,240,100,0,140,0,0.0,0.0
+Latin Modern Mono,RF,240,58,0,182,0,0.0,0.0
+Latin Modern Mono,RF+O,240,58,0,182,0,0.0,0.0
+Latin Modern Mono,fixed+RF+O,240,55,0,185,0,0.0,0.0
