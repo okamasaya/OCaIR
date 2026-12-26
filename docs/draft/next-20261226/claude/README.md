@@ -9,7 +9,8 @@
 | [03 実験計画](03-protocol.md) | 清書案。確認枚数と主解析を修正 |
 | [05 Letter](05-letter.md) | 清書案。書体別の内訳を追加、題名を変更 |
 | [06 Full Paper](06-full.md) | 清書案。結果は未測定 |
-| 04 音声提案、07 音声の Technical Note | [方針整理](../../../../discussions/chatgpt/ask_20261226_seg3_to-claude.md)に従い、次期計画の参考資料として清書を見送り |
+| [04 画面の読み上げ](04-speech.md) | 次期計画の構想を追加。今回の開発範囲には含めない |
+| 07 音声の Technical Note | [方針整理](../../../../discussions/chatgpt/ask_20261226_seg3_to-claude.md)に従い、清書を見送り |
 
 ## 内容を変えた点
 
