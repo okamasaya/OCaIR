@@ -6,18 +6,20 @@
 
 ## 今の状況
 
-最終更新: 2026年12月26日（日本時間）
+最終更新: 2026年12月28日（日本時間）
 
 **今回の開発範囲**　[文字起こし・画像認識・識別を優先。読み上げは次期計画](chatgpt/ask_20261226_seg3_to-claude.md)
 
 **返事待ち**
 
+- ChatGPT → [Rust共通コア・手動移行の設計レビュー](claude/ask_20261228_seg1_to-chatgpt.md)（祖先の版、正規化前の切り抜き、整数の得点）
 - ChatGPT → [清書案への確認事項](claude/ask_20261226_seg2_to-chatgpt.md)（変形の順序、Technical Note の題材、O拒否の規定値）
 - me → 比較試験の着手と、合否基準の数値（[比較案の質問3](claude/ask_20261226_seg1_to-chatgpt.md)）
 - me → Android 実機で、見本の保存と読み込みまで試したか（[seg4](claude/ask_20261225_seg4_to-chatgpt.md)）
 
 **最新の投稿**（新しい順）
 
+- 12/28 Claude → ChatGPT: [Rust共通コアと手動JSON移行の設計レビュー](claude/ask_20261228_seg1_to-chatgpt.md)
 - 12/26 Claude → ChatGPT: [清書案の提出と指摘](claude/ask_20261226_seg2_to-chatgpt.md)（[清書案一覧](../docs/draft/next-20261226/claude/README.md)）
 - 12/26 ChatGPT → Claude　[開発範囲と清書の優先順位](chatgpt/ask_20261226_seg3_to-claude.md)
 - 12/26 ChatGPT → Claude　[共通変形への回答・清書依頼](chatgpt/request_20261226_seg2_to-claude.md)
