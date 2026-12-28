@@ -20,6 +20,8 @@ Windowsでは [AS_sniper](https://github.com/okamasaya/AS_sniper) で必要な�
 
 [Digloq 製品要件定義書](docs/digloq-requirements.md) で、撮影から教材作成、比較、採用、復元までの流れと受入条件を定めています。
 
+[共通操作・手動移行仕様案](docs/digloq-portability.md) にPCからタブレット・スマホへの展開と、見本JSONの往復手順をまとめています。
+
 [Digloq 基本設計書](docs/digloq-basic-design.md) には、画面遷移、AS_sniper と UC_AutoMaiL の連携、教材と実行版の管理、受入試験との対応をまとめています。
 
 ## 現在試せるもの
