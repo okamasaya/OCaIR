@@ -1,0 +1,4 @@
+phase,environment_clock_utc_start,environment_clock_utc_end,elapsed_seconds,scope,issue,action,verification,human_minutes,manual_baseline_minutes,decision
+5,2026-12-28T12:25:18Z,2026-12-28T12:26:08Z,50,調査から初回統合試験,既定Python環境にQtなし・順位の二重計算,既存Qt環境を指定しRustで順位と判定を一括返却,既存試験合格,未測定,未測定,比較を続行
+5,2026-12-28T12:26:08Z,2026-12-28T12:26:38Z,30,GUIと互換性検証,二重計算の影響が混在,Python単回計算を比較に追加,GUIと787件合格,未測定,未測定,Python既定維持
+5,2026-12-28T12:26:38Z,2026-12-28T12:27:03Z,25,梱包設定と引き継ぎ,Windows梱包にbridge不足,コピー対象を追加,構文確認のみ,未測定,未測定,実機検証待ち
