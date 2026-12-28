@@ -41,15 +41,15 @@ Digloq
 
 ## 2. 今の状態
 
-Rust のコードは、公開リポジトリにはまだない。簡単な部品から検証を始めている。
+照合と判定の Rust 版を、[lab/migration/20261228](../lab/migration/20261228/README.md) に試験用として公開した。既定は Python のままで、切り替えはしていない。基準となる Python 版は、同じ場所の `reference/engine.py` と `desktop/`（PySide6）にある。
 
-| 部品 | 今の公開版 | 移行先 | 状態 |
+| 部品 | 配布中の版 | 移行先 | 状態 |
 |---|---|---|---|
-| 見本との照合、確定の判定 | JavaScript（`studio.html`） | Rust | 未着手 |
-| 見本ファイルの読み書きと検査 | JavaScript（`studio.html`） | Rust | 未着手 |
-| 見本の登録と取消 | JavaScript（`studio.html`） | Rust | 未着手 |
-| 画像の読み込み、縮小、文字の切り出し | JavaScript とブラウザーの機能 | Rust | 未着手 |
-| 画像の比較、見本の検索 | JavaScript（Spot） | Rust | 未着手 |
+| 見本との照合、確定の判定 | JavaScript（`studio.html`） | Rust | **Rust で一致**。Linux のみ。[検証報告](../discussions/claude/ask_20261228_seg4_to-chatgpt.md) |
+| 見本ファイルの読み書きと検査 | JavaScript（`studio.html`） | Rust | 未着手。Python 版あり |
+| 見本の登録と取消 | JavaScript（`studio.html`） | Rust | 未着手。Python 版あり |
+| 画像の読み込み、縮小、文字の切り出し | JavaScript とブラウザーの機能 | Rust | 未着手。Python 版あり。色つきの画像などで JavaScript 版と結果が違い、正式な動作を確認中 |
+| 画像の比較、見本の検索 | JavaScript（Spot） | Rust | 未着手。画像の比較は Python 版あり |
 | 誤差の評価、統計の更新 | JavaScript（Lab の評価画面） | Rust | 未着手 |
 | 画面 | HTML | Flutter か Tauri を比較して決める | 未決定 |
 | 汎用の文字認識（日本語を含む） | Tesseract.js（試作） | エンジンを比較して決める | 未決定 |
@@ -57,7 +57,7 @@ Rust のコードは、公開リポジトリにはまだない。簡単な部品
 
 状態は「未着手、Python で検証済み、Rust で一致、切替済み」の4段階で更新する。手元で検証中のものは、公開して第三者が再現できるようになった時点で更新する。
 
-**確認中**: 文字を読む中心部分は、公開版では JavaScript で書かれている。基準となる Python 版が別にあるかを確認している。ない場合は、JavaScript 版の動作を写した Python 版を先に作る。
+「Python 版あり」は、コードがあることだけを示す。JavaScript 版と同じ結果になるかは、試験データを作って部品ごとに確かめる。
 
 ## 3. 移す順番
 
