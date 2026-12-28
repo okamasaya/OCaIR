@@ -1,0 +1,8 @@
+__pycache__/
+target/
+*.so
+*.dll
+*.dylib
+baseline.json
+labels.txt
+reference/tessdata/

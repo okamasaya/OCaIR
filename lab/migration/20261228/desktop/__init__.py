@@ -1,0 +1,1 @@
+"""Digloq Desktop integration snapshot."""

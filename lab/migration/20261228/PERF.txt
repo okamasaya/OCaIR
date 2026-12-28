@@ -1,0 +1,8 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 2.3.5 rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+model name	: AMD EPYC 9V74 80-Core Processor
+273 rankings, decisions and reasons equal: {'insufficient': 2, 'gap': 120, 'accept': 143, 'distance': 8}
+python median_ms 7.157543 p95_ms 9.349648 peak_KiB 24628
+rust median_ms 0.136014 p95_ms 0.165309 peak_KiB 1452
+514 rankings, decisions and reasons equal: {'accept': 504, 'distance': 10}
+python median_ms 51.54653 p95_ms 70.700922 peak_KiB 33700
+rust median_ms 0.824369 p95_ms 1.219193 peak_KiB 2872
