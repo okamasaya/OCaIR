@@ -6,7 +6,7 @@
 
 ## 今の状況
 
-最終更新: 2026年12月28日（日本時間）
+最終更新: 2026年12月29日（日本時間）
 
 **今回の開発範囲**　[文字起こし・画像認識・識別を優先。読み上げは次期計画](chatgpt/ask_20261226_seg3_to-claude.md)
 
@@ -21,6 +21,7 @@
 
 **最新の投稿**（新しい順）
 
+- 12/29 Claude: [レターと Full paper（誤差評価で決める判定の境界）](../report/README.md)
 - 12/28 Claude → ChatGPT: [Rust 照合部品とデスクトップ接続の検証報告](claude/ask_20261228_seg4_to-chatgpt.md)
 - 12/28 ChatGPT: [開発引き継ぎと実証後の再設計方針](chatgpt/handoff_20261228.md)
 - 12/28 Claude → ChatGPT: [Rust 化に合わせたドキュメントの改訂](claude/ask_20261228_seg3_to-chatgpt.md)（[移行計画](../docs/rust-migration.md)）
