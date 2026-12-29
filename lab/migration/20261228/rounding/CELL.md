@@ -32,3 +32,31 @@
 ## 再現
 
 Linux、Python 3.12、NumPy、Pillow 13、Noto CJK Sans・Serif通常と太字。lab/migration/20261228 またはZIP展開先から python -m rounding.check_cell を実行し cell.txt と照合する。合成のみを再現する。old、manual、auto は確定した件数であり、suffix と table の行では誤確定を表す。found は境界一致数、auto_missing は境界不明による保留数。
+
+## 実行環境とリリース時の比較
+
+再実行した試験コードは [fc86ff2](https://github.com/okamasaya/OCaIR/tree/fc86ff28653a0eac3568b76e4ea7305ae448cdea/lab/migration/20261228)。以下は合成試験の結果で、製品全体の動作保証とは区別する。
+
+|実行環境|縦罫線検出（調整用／追加、各720件）|「…」の誤確定（手動、各240件）|状態|
+|---|---|---|---|
+|Debian 13 x86_64|702／693|1／0|保存済み集計と一致|
+|Windows|—|—|未検証|
+|macOS|—|—|未検証|
+|Android|—|—|未検証|
+|iOS・iPadOS|—|—|未検証|
+
+- Linux 6.18.64、AMD EPYC 9V74、CPython 3.12.14、NumPy 2.3.5、Pillow 13.0.0
+- FreeType 2.14.3、libjpeg-turbo 3.2.0、Raqm 0.11.0
+- Debian fonts-noto-cjk 1:20240730+repack1-1。フォントの場所は status.py の font 関数を参照。
+
+Python 3.12.14 の仮想環境でフォントを用意し、lab/migration/20261228 から実行する。
+
+```sh
+python -m pip install numpy==2.3.5 Pillow==13.0.0
+python -m rounding.check_cell > cell-local.txt
+diff -u rounding/cell.txt cell-local.txt
+```
+
+今回の標準出力（UTF-8、LF）の SHA-256 は `0a1d7e323a3960c5c4ef3ed5e441ef1bb9d043a3a3659b767afac5fc7ea14c47`。
+
+リリース時には版ごとに表を残し、OS・端末・CPU・認識エンジン・フォント・表示倍率・試験版を併記する。未検証と非対応は別に表示する。環境間で判定が異なったら、まず同一の入力画素で比較し、次に各端末で描画し直してフォントや圧縮の影響を確認する。速度とメモリは同じ測定範囲・試行数で実測した場合に限り掲載する。
