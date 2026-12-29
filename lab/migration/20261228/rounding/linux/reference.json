@@ -1,0 +1,5065 @@
+{
+ "version": "digloq-cell-1",
+ "environment": {
+  "system": "Linux",
+  "release": "6.18.64",
+  "arch": "x86_64",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "libraries": {
+   "freetype2": "2.14.3",
+   "libjpeg_turbo": "3.2.0",
+   "raqm": "0.11.0"
+  },
+  "font_sha256": {
+   "Sans-Regular": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+   "Sans-Bold": "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb",
+   "Serif-Regular": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+   "Serif-Bold": "1505ee3b9c0890fae6302ee0e9c6fd74d690f4a55a6ace1d9944f3f6352d622d"
+  }
+ },
+ "results": {
+  "Sans-Regular/black/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/0/65/near": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/0/65/normal": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/black/0/65/suffix": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/0/65/dots": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/1/65/normal": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/1/65/suffix": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/1/65/dots": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/black/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/black/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/black/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/-1/65/near": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/0/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/red/1/65/normal": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/red/1/65/suffix": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/1/65/dots": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/red/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/red/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/red/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/-1/65/near": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/0/65/near": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/purple/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/purple/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/purple/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/pale/-1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/pale/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/pale/-1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Regular/pale/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/pale/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/pale/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/pale/0/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Regular/pale/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/pale/1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/pale/1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/pale/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/pale/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/pale/1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Regular/pale/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/edge/-1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/edge/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/edge/-1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Regular/edge/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/edge/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Regular/edge/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/edge/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/edge/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/edge/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/edge/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/edge/1/65/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Regular/edge/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Regular/edge/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Regular/edge/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/edge/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Regular/edge/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/0/65/near": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/1/65/normal": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/1/65/suffix": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/1/65/dots": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/black/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/black/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/black/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/red/-1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/red/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/red/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/red/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/red/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/red/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/red/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/red/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/red/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/-1/65/near": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/0/65/near": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/purple/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/purple/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/purple/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/purple/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/pale/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/pale/-1/65/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Bold/pale/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/pale/-1/92/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/-1/92/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/-1/92/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/-1/92/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/-1/92/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/-1/92/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/pale/0/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/pale/0/65/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Bold/pale/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/pale/0/92/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/0/92/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/0/92/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/0/92/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/0/92/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/pale/0/92/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/pale/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/pale/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/pale/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/pale/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/pale/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/pale/1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Sans-Bold/pale/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/edge/-1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/edge/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/edge/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/edge/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/edge/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Sans-Bold/edge/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/edge/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/edge/0/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/edge/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/edge/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Sans-Bold/edge/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Sans-Bold/edge/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Sans-Bold/edge/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/black/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/black/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/black/0/65/near": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/black/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/black/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/black/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/black/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/black/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/black/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/red/-1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/red/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/red/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/red/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/red/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/red/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/red/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/red/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/red/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/-1/65/normal": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/-1/65/suffix": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/-1/65/dots": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/0/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/purple/1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/purple/1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/purple/1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/purple/1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/purple/1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/purple/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/purple/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/purple/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/pale/-1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/pale/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/pale/-1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Regular/pale/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/pale/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/pale/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/pale/0/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Regular/pale/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/pale/1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/pale/1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/pale/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/pale/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/pale/1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Regular/pale/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/edge/-1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/-1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/-1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/-1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/-1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/-1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/edge/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/edge/-1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Regular/edge/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/edge/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/edge/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/edge/0/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Regular/edge/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/edge/1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Regular/edge/1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Regular/edge/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Regular/edge/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Regular/edge/1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Regular/edge/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/0/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/0/65/normal": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/0/65/suffix": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/0/65/dots": [
+   null,
+   "?",
+   "possible_suffix",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/black/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/black/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/black/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/red/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/red/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/red/0/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/red/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/red/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/red/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/red/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/red/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/purple/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/-1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/purple/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/-1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/purple/0/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/0/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/0/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/0/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/0/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/0/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/purple/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/0/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/purple/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/1/65/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/purple/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/purple/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/1/92/dots": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/purple/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/pale/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/pale/-1/65/dots": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/pale/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/pale/-1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/pale/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/pale/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/pale/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/pale/0/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/pale/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/pale/1/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/1/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/1/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/1/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/1/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/pale/1/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/pale/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/pale/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/pale/1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/pale/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/edge/-1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/-1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/-1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/-1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/edge/-1/65/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/edge/-1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/edge/-1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/-1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/-1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/-1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/edge/-1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/edge/-1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/edge/0/65/near": [
+   80,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/edge/0/65/normal": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/edge/0/65/gap": [
+   108,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/edge/0/65/suffix": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/edge/0/65/dots": [
+   97,
+   "?",
+   "uncertain",
+   "?",
+   "uncertain"
+  ],
+  "Serif-Bold/edge/0/65/no-line": [
+   null,
+   "?",
+   "uncertain",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/edge/0/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/0/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/0/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/0/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/edge/0/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/edge/0/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/edge/1/65/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/1/65/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/1/65/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/1/65/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/edge/1/65/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/edge/1/65/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ],
+  "Serif-Bold/edge/1/92/near": [
+   80,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/1/92/normal": [
+   97,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/1/92/gap": [
+   108,
+   "H",
+   "accepted",
+   "H",
+   "accepted"
+  ],
+  "Serif-Bold/edge/1/92/suffix": [
+   97,
+   "?",
+   "possible_suffix",
+   "?",
+   "possible_suffix"
+  ],
+  "Serif-Bold/edge/1/92/dots": [
+   97,
+   "?",
+   "possible_dots",
+   "?",
+   "possible_dots"
+  ],
+  "Serif-Bold/edge/1/92/no-line": [
+   null,
+   "H",
+   "accepted",
+   "?",
+   "check_boundary"
+  ]
+ },
+ "pixels_sha256": "78f64593fa723d2469b15a4f53b82ed38b510598d516d39f3ac6ed8eb875435e"
+}
