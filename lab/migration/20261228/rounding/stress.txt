@@ -1,0 +1,2 @@
+('align-desktop', 65) {'correct': 553, 'hold': 167, 'error_列車遅れ>D': 143, 'false': 632, 'reject': 1048, 'error_運転状態>S': 127, 'error_運転見合せ>H': 132, 'error_運転見合わせ中>H': 194, 'error_列車通過>D': 27, 'error_運転情報>S': 9}
+('align-desktop', 70) {'correct': 541, 'hold': 179, 'error_列車遅れ>D': 103, 'false': 481, 'reject': 1199, 'error_運転状態>S': 93, 'error_運転見合せ>H': 95, 'error_運転見合わせ中>H': 190}

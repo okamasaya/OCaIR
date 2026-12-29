@@ -1,5 +1,7 @@
 # Digloq（ディグロック）
 
+[撮影・範囲指定のコツと、見本を登録する前の注意点](docs/capture-guide.md)
+
 | 試用版 | 入手先 | 試せること |
 |---|---|---|
 | PC · Lab 0.6 | [ZIP](https://github.com/okamasaya/OCaIR/raw/main/lab/desktop/Digloq-Lab-0.6.zip) / [手順](lab/desktop/) | 半角英数字1行の読み取り、見本の追加、誤差評価、画像比較 |
