@@ -5,6 +5,7 @@ import zipfile
 import sys
 from collections import Counter
 from pathlib import Path
+import os
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -41,9 +42,14 @@ def extract(a, mode):
     return (mask.flatten(),4.) if mask.any() else None
 
 
+def font_path(face):
+    folder = Path(os.environ.get("DIGLOQ_FONT_DIR", "/usr/share/fonts/opentype/noto"))
+    return folder / ("Noto" + face.replace("-", "CJK-") + ".ttc")
+
+
 @lru_cache(None)
 def font(face):
-    return ImageFont.truetype('/usr/share/fonts/opentype/noto/Noto'+face.replace('-','CJK-')+'.ttc',12)
+    return ImageFont.truetype(str(font_path(face)),12)
 
 
 def render(face, text, color, offset, quality):
