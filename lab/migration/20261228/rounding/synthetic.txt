@@ -1,0 +1,4 @@
+mono {'n': 600, 'mask_or_shape_diff': 0, 'change': 0, 'old_correct': 480, 'new_correct': 480, 'full_correct': 480, 'old_hold': 118, 'new_hold': 118, 'full_hold': 118, 'old_wrong': 2, 'new_wrong': 2, 'full_wrong': 2}
+color {'n': 600, 'mask_or_shape_diff': 72, 'change': 35, 'old_empty': 298, 'new_empty': 302, 'full_empty': 302, 'old_correct': 224, 'new_correct': 207, 'full_correct': 214, 'old_hold': 77, 'new_hold': 90, 'full_hold': 83, 'gain': 8, 'loss': 25, 'old_wrong': 1, 'new_wrong': 1, 'full_wrong': 1}
+noise {'n': 300, 'mask_or_shape_diff': 54, 'change': 4, 'old_hold': 84, 'new_hold': 85, 'full_hold': 84, 'old_correct': 105, 'new_correct': 102, 'full_correct': 103, 'old_empty': 111, 'new_empty': 113, 'full_empty': 113, 'gain': 0, 'loss': 3}
+JS vs candidate matched 1500

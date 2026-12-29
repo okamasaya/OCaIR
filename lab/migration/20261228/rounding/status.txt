@@ -1,0 +1,100 @@
+ink guard False
+Sans-Regular black align-desktop (12, 24, 0) (36, 0, 0)
+Sans-Regular red align-desktop (12, 24, 0) (28, 8, 0)
+Sans-Regular purple align-desktop (12, 24, 0) (34, 2, 0)
+Sans-Regular pale align-green (12, 24, 0) (22, 14, 0)
+Sans-Regular edge align-desktop (12, 24, 0) (24, 12, 0)
+Sans-Bold black align-desktop (12, 24, 0) (36, 0, 0)
+Sans-Bold red align-spread (12, 24, 0) (22, 14, 0)
+Sans-Bold purple align-studio (12, 24, 0) (22, 14, 0)
+Sans-Bold pale align-green (12, 24, 0) (26, 10, 0)
+Sans-Bold edge align-green (12, 24, 0) (26, 10, 0)
+Serif-Regular black align-desktop (28, 8, 0) (29, 7, 0)
+Serif-Regular red align-studio (28, 8, 0) (25, 11, 0)
+Serif-Regular purple align-desktop (28, 8, 0) (30, 6, 0)
+Serif-Regular pale green (20, 16, 0) (26, 10, 0)
+Serif-Regular edge desktop (28, 8, 0) (28, 8, 0)
+Serif-Bold black align-desktop (28, 8, 0) (36, 0, 0)
+Serif-Bold red align-desktop (28, 8, 0) (36, 0, 0)
+Serif-Bold purple align-desktop (28, 8, 0) (35, 1, 0)
+Serif-Bold pale align-desktop (28, 8, 0) (33, 3, 0)
+Serif-Bold edge align-desktop (28, 8, 0) (31, 5, 0)
+correct, hold, wrong
+desktop 392 328 0
+studio 393 327 0
+full 393 327 0
+green 396 324 0
+spread 397 323 0
+align-desktop 564 156 0
+align-studio 569 151 0
+align-full 564 156 0
+align-green 582 138 0
+align-spread 576 144 0
+selected 585 135 0
+false positives / 600 {'desktop': 109, 'studio': 101, 'full': 101, 'green': 111, 'spread': 100, 'align-desktop': 219, 'align-studio': 210, 'align-full': 207, 'align-green': 252, 'align-spread': 213, 'selected': 233}
+black {'desktop': 80, 'studio': 80, 'full': 80, 'green': 80, 'spread': 80, 'align-desktop': 137, 'align-studio': 137, 'align-full': 137, 'align-green': 137, 'align-spread': 137, 'selected': 137}
+red {'desktop': 80, 'studio': 80, 'full': 80, 'green': 79, 'spread': 79, 'align-desktop': 111, 'align-studio': 113, 'align-full': 112, 'align-green': 121, 'align-spread': 115, 'selected': 111}
+purple {'desktop': 80, 'studio': 80, 'full': 80, 'green': 80, 'spread': 80, 'align-desktop': 120, 'align-studio': 120, 'align-full': 120, 'align-green': 128, 'align-spread': 128, 'selected': 121}
+pale {'desktop': 72, 'studio': 73, 'full': 73, 'green': 77, 'spread': 78, 'align-desktop': 95, 'align-studio': 96, 'align-full': 93, 'align-green': 99, 'align-spread': 98, 'selected': 107}
+edge {'desktop': 80, 'studio': 80, 'full': 80, 'green': 80, 'spread': 80, 'align-desktop': 101, 'align-studio': 103, 'align-full': 102, 'align-green': 97, 'align-spread': 98, 'selected': 109}
+real test counts Counter({'D': 21, 'H': 3, 'S': 2})
+desktop (11, 15, 0)
+studio (11, 15, 0)
+full (11, 15, 0)
+green (11, 15, 0)
+spread (11, 15, 0)
+align-desktop (26, 0, 0)
+align-studio (26, 0, 0)
+align-full (26, 0, 0)
+align-green (26, 0, 0)
+align-spread (26, 0, 0)
+ink guard True
+Sans-Regular black align-desktop (12, 24, 0) (36, 0, 0)
+Sans-Regular red align-desktop (12, 24, 0) (28, 8, 0)
+Sans-Regular purple align-desktop (12, 24, 0) (34, 2, 0)
+Sans-Regular pale align-green (11, 25, 0) (21, 15, 0)
+Sans-Regular edge align-desktop (10, 26, 0) (23, 13, 0)
+Sans-Bold black align-desktop (12, 24, 0) (36, 0, 0)
+Sans-Bold red align-spread (12, 24, 0) (22, 14, 0)
+Sans-Bold purple align-studio (12, 24, 0) (22, 14, 0)
+Sans-Bold pale align-green (12, 24, 0) (25, 11, 0)
+Sans-Bold edge align-green (12, 24, 0) (26, 10, 0)
+Serif-Regular black align-desktop (12, 24, 0) (29, 7, 0)
+Serif-Regular red align-studio (12, 24, 0) (25, 11, 0)
+Serif-Regular purple align-desktop (12, 24, 0) (30, 6, 0)
+Serif-Regular pale align-spread (4, 32, 0) (7, 29, 0)
+Serif-Regular edge align-desktop (7, 29, 0) (14, 22, 0)
+Serif-Bold black align-desktop (12, 24, 0) (36, 0, 0)
+Serif-Bold red align-desktop (12, 24, 0) (36, 0, 0)
+Serif-Bold purple align-desktop (12, 24, 0) (35, 1, 0)
+Serif-Bold pale align-desktop (10, 26, 0) (30, 6, 0)
+Serif-Bold edge align-desktop (10, 26, 0) (29, 7, 0)
+correct, hold, wrong
+desktop 220 500 0
+studio 222 498 0
+full 222 498 0
+green 219 501 0
+spread 218 502 0
+align-desktop 538 182 0
+align-studio 544 176 0
+align-full 540 180 0
+align-green 551 169 0
+align-spread 548 172 0
+selected 544 176 0
+false positives / 600 {'desktop': 0, 'studio': 2, 'full': 2, 'green': 2, 'spread': 1, 'align-desktop': 3, 'align-studio': 3, 'align-full': 3, 'align-green': 8, 'align-spread': 4, 'selected': 3}
+black {'desktop': 48, 'studio': 48, 'full': 48, 'green': 48, 'spread': 48, 'align-desktop': 137, 'align-studio': 137, 'align-full': 137, 'align-green': 137, 'align-spread': 137, 'selected': 137}
+red {'desktop': 48, 'studio': 48, 'full': 48, 'green': 47, 'spread': 47, 'align-desktop': 110, 'align-studio': 113, 'align-full': 112, 'align-green': 119, 'align-spread': 114, 'selected': 111}
+purple {'desktop': 48, 'studio': 48, 'full': 48, 'green': 47, 'spread': 47, 'align-desktop': 120, 'align-studio': 120, 'align-full': 120, 'align-green': 128, 'align-spread': 128, 'selected': 121}
+pale {'desktop': 37, 'studio': 37, 'full': 37, 'green': 39, 'spread': 40, 'align-desktop': 81, 'align-studio': 82, 'align-full': 80, 'align-green': 82, 'align-spread': 84, 'selected': 83}
+edge {'desktop': 39, 'studio': 41, 'full': 41, 'green': 38, 'spread': 36, 'align-desktop': 90, 'align-studio': 92, 'align-full': 91, 'align-green': 85, 'align-spread': 85, 'selected': 92}
+real test counts Counter({'D': 21, 'H': 3, 'S': 2})
+desktop (11, 15, 0)
+studio (11, 15, 0)
+full (11, 15, 0)
+green (11, 15, 0)
+spread (11, 15, 0)
+align-desktop (26, 0, 0)
+align-studio (26, 0, 0)
+align-full (26, 0, 0)
+align-green (26, 0, 0)
+align-spread (26, 0, 0)
