@@ -1,0 +1,9 @@
+desktop -> desktop {'exact_time': 171, 'correct': 504, 'hold': 10}
+desktop -> studio {'exact_time': 171, 'correct': 504, 'hold': 10}
+desktop -> full {'exact_time': 171, 'correct': 504, 'hold': 10}
+studio -> desktop {'exact_time': 171, 'correct': 504, 'hold': 10}
+studio -> studio {'exact_time': 171, 'correct': 504, 'hold': 10}
+studio -> full {'exact_time': 171, 'correct': 504, 'hold': 10}
+full -> desktop {'exact_time': 171, 'correct': 504, 'hold': 10}
+full -> studio {'exact_time': 171, 'correct': 504, 'hold': 10}
+full -> full {'exact_time': 171, 'correct': 504, 'hold': 10}
