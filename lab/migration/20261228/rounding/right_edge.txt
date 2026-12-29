@@ -1,0 +1,7 @@
+known {'n': 720, 'old_accept': 542, 'accepted': 542, 'correct': 542, 'uncertain': 178}
+suffix {'n': 240, 'old_accept': 191, 'possible_suffix': 191, 'uncertain': 49}
+gap {'n': 240, 'old_accept': 191, 'possible_suffix': 191, 'uncertain': 49}
+dots {'n': 240, 'old_accept': 191, 'possible_suffix': 152, 'uncertain': 49, 'accepted': 39, 'false': 39}
+outside {'n': 240, 'old_accept': 191, 'accepted': 191, 'false': 191, 'uncertain': 49}
+neighbor {'n': 240, 'old_accept': 190, 'possible_suffix': 190, 'uncertain': 50}
+noise {'n': 240, 'old_accept': 191, 'accepted': 191, 'correct': 191, 'uncertain': 49}
