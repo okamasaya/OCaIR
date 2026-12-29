@@ -1,0 +1,5 @@
+whole {'correct': 541, 'hold': 179, '列車遅れ': 103, '運転状態': 93, '運転見合せ': 95, '運転見合わせ中': 190} unknown errors excluding clipped 291
+local {'correct': 541, 'hold': 179, '運転見合わせ中': 190} unknown errors excluding clipped 0
+identical prefix and clipped suffix: 20/20
+whole {'correct': 542, 'hold': 178, '列車遅発': 113, '列車遅延中': 147, '運転状況等': 165, '運行状況': 105, '運転見合せ中': 79} unknown errors excluding clipped 609
+local {'correct': 542, 'hold': 178} unknown errors excluding clipped 0
