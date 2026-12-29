@@ -1,0 +1,23 @@
+known {'n': 720, 'old': 542, 'found': 0, 'wrong_boundary': 0, 'manual': 542, 'auto': 0, 'auto_missing': 720}
+suffix 中 {'n': 240, 'old': 0, 'found': 0, 'wrong_boundary': 0, 'manual': 0, 'auto': 0, 'auto_missing': 240}
+suffix … {'n': 240, 'old': 39, 'found': 0, 'wrong_boundary': 0, 'manual': 1, 'auto': 0, 'auto_missing': 240}
+suffix ... {'n': 240, 'old': 12, 'found': 0, 'wrong_boundary': 0, 'manual': 3, 'auto': 0, 'auto_missing': 240}
+noise {'n': 240, 'old': 191, 'found': 0, 'wrong_boundary': 0, 'manual': 191, 'auto': 0, 'auto_missing': 240}
+no line {'n': 240, 'old': 0, 'found': 0, 'wrong_boundary': 0, 'manual': 191, 'auto': 0, 'auto_missing': 240}
+neighbor 80 {'n': 240, 'old': 0, 'found': 229, 'wrong_boundary': 0, 'manual': 191, 'auto': 184, 'auto_missing': 11}
+neighbor 97 {'n': 240, 'old': 191, 'found': 233, 'wrong_boundary': 0, 'manual': 191, 'auto': 186, 'auto_missing': 7}
+neighbor 108 {'n': 240, 'old': 191, 'found': 240, 'wrong_boundary': 0, 'manual': 191, 'auto': 191}
+table 中 {'n': 240, 'old': 0, 'found': 233, 'wrong_boundary': 0, 'manual': 0, 'auto': 0, 'auto_missing': 7}
+table … {'n': 240, 'old': 39, 'found': 234, 'wrong_boundary': 0, 'manual': 1, 'auto': 1, 'auto_missing': 6}
+additional JPEG quality test
+known {'n': 720, 'old': 495, 'found': 0, 'wrong_boundary': 0, 'manual': 495, 'auto': 0, 'auto_missing': 720}
+suffix 中 {'n': 240, 'old': 0, 'found': 0, 'wrong_boundary': 0, 'manual': 0, 'auto': 0, 'auto_missing': 240}
+suffix … {'n': 240, 'old': 24, 'found': 0, 'wrong_boundary': 0, 'manual': 0, 'auto': 0, 'auto_missing': 240}
+suffix ... {'n': 240, 'old': 8, 'found': 0, 'wrong_boundary': 0, 'manual': 0, 'auto': 0, 'auto_missing': 240}
+noise {'n': 240, 'old': 177, 'found': 0, 'wrong_boundary': 0, 'manual': 177, 'auto': 0, 'auto_missing': 240}
+no line {'n': 240, 'old': 0, 'found': 0, 'wrong_boundary': 0, 'manual': 177, 'auto': 0, 'auto_missing': 240}
+neighbor 80 {'n': 240, 'old': 0, 'found': 229, 'wrong_boundary': 0, 'manual': 177, 'auto': 166, 'auto_missing': 11}
+neighbor 97 {'n': 240, 'old': 177, 'found': 224, 'wrong_boundary': 0, 'manual': 177, 'auto': 162, 'auto_missing': 16}
+neighbor 108 {'n': 240, 'old': 177, 'found': 240, 'wrong_boundary': 0, 'manual': 177, 'auto': 177}
+table 中 {'n': 240, 'old': 0, 'found': 225, 'wrong_boundary': 0, 'manual': 0, 'auto': 0, 'auto_missing': 15}
+table … {'n': 240, 'old': 24, 'found': 224, 'wrong_boundary': 0, 'manual': 0, 'auto': 0, 'auto_missing': 16}
