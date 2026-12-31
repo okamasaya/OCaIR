@@ -14,7 +14,8 @@ def dataset(count, offset=0):
         item = sample(i%8)
         if i>=100:
             item["ratio"] += offset
-        item['mask'][(i//8)*20:(i//8+1)*20] = [True]*20
+        start = (i//8 * 37) % 620
+        item["mask"][start:start+20] = [True]*20
         groups.setdefault(label,[]).append(item)
     return doc(list(groups.items()))
 
@@ -39,7 +40,7 @@ class Transfer(unittest.TestCase):
         returned, = self.receive(pc,edited,'replace')
         self.assertEqual(edited.encode(),returned.encode())
         self.assertEqual(self.receive(returned,edited,'unchanged'),(returned,))
-        refs = parse(returned.samples.encode())
+        refs = parse(returned.legacy_bytes())
         self.assertEqual(list(refs),['0','1'])
         self.assertEqual(engine.classify([refs['0'][0],refs['1'][0]],refs),'01')
 

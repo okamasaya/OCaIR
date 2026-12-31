@@ -7,7 +7,7 @@ from samples.test_transfer import dataset
 
 
 def legacy(v):
-    payload = dict(vars(v),format=LEGACY)
+    payload = dict(vars(v),format=LEGACY,samples=v.legacy_bytes().decode())
     del payload['ancestors']
     return packed(dict(payload,checksum=sha256(packed(payload)).hexdigest()))
 

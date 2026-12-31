@@ -28,9 +28,9 @@ preview は候補を検査し、apply は確認時に再判定する。取消時
 
 ## 交換形式の境界
 
-試験専用 digloq.lab.transfer-1。中身は旧文字見本v2のJSON文字列。旧版からは前処理を推測せず unknown とし、由来を確認できる場合のみ desktop-floor-1 または studio-midpoint-1 を指定する。自動的な処理切替はしない。見本の順序や数値表記の変化も版の差になる。
+出力は試験専用 digloq.lab.transfer-2。transfer-1 の旧文字見本v2文字列も読み込み可能。旧版からは前処理を推測せず unknown とし、由来を確認できる場合のみ desktop-floor-1 または studio-midpoint-1 を指定する。自動的な処理切替はしない。見本の順序や数値表記の変化も版の差になる。
 
-外側は最大2,265,536バイト、内部は旧形式の検査を再利用する。チェックサムはPythonのキー順を固定したJSONのSHA-256で、破損検出用。送信元の認証やRFC 8785対応は行わない。正式な digloq.profile、見本ごとの永続ID・権利情報・統計、原子的なファイル保存、Rustでの相互運用は別工程。
+外側は最大2,265,536バイト、旧形式の読み込みにも同じ外側上限を適用する。チェックサムはPythonのキー順を固定したJSONのSHA-256で、破損検出用。送信元の認証やRFC 8785対応は行わない。正式な digloq.profile、見本ごとの永続ID・権利情報・統計、原子的なファイル保存、Rust単独でのJSON相互運用は別工程。
 
 ## 個人利用での履歴確認
 
@@ -40,3 +40,28 @@ preview は候補を検査し、apply は確認時に再判定する。取消時
 - 旧試験形式 transfer-0 は直接の親のみを引き継ぐ。履歴の不足を推測で補わない。同じ版IDで履歴も含めて内容が異なるときは拒否する。重複、自分自身、親との不一致、比較時の共通区間の矛盾も拒否する。来歴の真正性は保証しない。
 
 この複数世代の置換候補は、直接の親のみを対象とした手動移行仕様に対する試験案。製品UIには未接続。
+
+## 軽量化試験
+
+samples は標準Base64。1件90バイトを順番に連結する。先頭は半角英数字1バイト、次は整数なら1、浮動小数なら0、続いて縦横比をビッグエンディアンのIEEE 754倍精度8バイト、最後に640画素を先頭から上位ビット順で80バイト。各文字は連続した最大8件、合計496件まで。旧形式は読み込み時に一度変換する。旧アプリに戻す際は Version.legacy_bytes() で見本だけを取り出す。版履歴は含まれない。
+
+差分比較は圧縮したまま実施。Version.references({'A'}) で必要な文字だけ展開する。既定はPython検証。Linuxで次の手順により見本部分の検証だけをRustに切り替えられる。外側のJSON、チェックサム、Base64はPythonで処理する。明示的にRustを選んだ場合、ライブラリが無いとエラーになる。
+
+    python -m samples.bench_transfer
+    rustc --edition=2021 --crate-type cdylib -O samples/compact.rs -o samples/digloq_samples.so
+    DIGLOQ_SAMPLE_RUST=1 python -m samples.bench_transfer
+    DIGLOQ_SAMPLE_RUST=1 python -m unittest samples.test_compact samples.test_history samples.test_transfer samples.test_legacy
+
+Linux、Python 3.12、NumPy 2.3.5。手元495件、受信496件、祖先100件。preview 5回の中央値。ピークは別の1回で tracemalloc を開始して測った追加割当。プロセス全体やネイティブ領域は含まない。
+
+|方式|JSON バイト|中央値 ms|Pythonピーク バイト|
+|---|---:|---:|---:|
+|106b8a3 の transfer-1|1,913,017|844.114|11,228,301|
+|transfer-2 Python|63,776|1.617|241,524|
+|transfer-2 Rust検証併用|63,776|0.909|241,576|
+
+旧版の再測定は旧 transfer.py を before_transfer.py として import できる場所に置き、修正済みの生成器で次を実行する。
+
+    python -c 'from samples.bench_transfer import run; import before_transfer; run(before_transfer)'
+
+旧形式からの初回変換、OCR、ファイル入出力、実機での負荷は測定外。形式変更と解析回数削減の効果を含むため、旧版との倍率は言語単独の差を示さない。

@@ -3,10 +3,14 @@ from dataclasses import dataclass, replace
 from hashlib import sha256
 import json
 from uuid import UUID, uuid4
-from samples.legacy import LAB_LIMIT, export_v2, parse, unique
+from base64 import b64encode, b64decode
+from reference import engine
+from samples import compact
+from samples.legacy import LAB_LIMIT, unique
 
 LEGACY = 'digloq.lab.transfer-0'
-FORMAT = 'digloq.lab.transfer-1'
+PREVIOUS = 'digloq.lab.transfer-1'
+FORMAT = 'digloq.lab.transfer-2'
 MAX_ANCESTORS = 100
 MAX_BYTES = LAB_LIMIT + 65536
 MODES = {'unknown', 'desktop-floor-1', 'studio-midpoint-1'}
@@ -29,7 +33,7 @@ class Version:
     parent_revision_id: str | None
     name: str
     preprocessing: str
-    samples: str
+    samples: bytes
     ancestors: tuple[str, ...] = ()
 
     def __post_init__(self):
@@ -51,18 +55,20 @@ class Version:
         if not (isinstance(self.name,str) and self.name.strip() and self.name.isprintable()
                 and len(self.name)<=48 and self.preprocessing in MODES):
             raise ValueError('invalid metadata')
-        if not isinstance(self.samples,str) or len(self.samples)>LAB_LIMIT:
-            raise ValueError('invalid samples')
-        raw = self.samples.encode()
-        if export_v2(parse(raw)) != raw:
-            raise ValueError('noncanonical samples')
+        compact.validate(self.samples)
+
+    def references(self, labels=None):
+        return compact.expand(self.samples, labels)
+
+    def legacy_bytes(self):
+        return engine.encode(self.references(), 'text').encode()
 
     def encode(self):
-        body = dict(vars(self), format=FORMAT)
+        body = dict(vars(self), format=FORMAT, samples=b64encode(self.samples).decode('ascii'))
         return packed(dict(body, checksum=sha256(packed(body)).hexdigest()))
 
     def edit(self, data):
-        samples = export_v2(parse(data)).decode()
+        samples = compact.compress(data)
         if self.samples == samples:
             return self
         return replace(self, samples=samples, revision=self.revision+1,
@@ -72,7 +78,7 @@ class Version:
 
 def create(data, name, preprocessing='unknown'):
     return Version(str(uuid4()),str(uuid4()),1,None,name,preprocessing,
-                   export_v2(parse(data)).decode())
+                   compact.compress(data))
 
 
 def decode(raw):
@@ -89,10 +95,22 @@ def decode(raw):
         if fmt == LEGACY and 'ancestors' not in body:
             parent = body['parent_revision_id']
             body['ancestors'] = (parent,) if parent else ()
-        elif fmt == FORMAT and type(body.get('ancestors')) is list:
+        elif fmt in (PREVIOUS, FORMAT) and type(body.get('ancestors')) is list:
             body['ancestors'] = tuple(body['ancestors'])
         else:
             raise ValueError
+        encoded = body['samples']
+        if fmt == FORMAT:
+            if len(encoded) > compact.LIMIT * 4 // 3:
+                raise ValueError
+            data = b64decode(encoded, validate=True)
+            if b64encode(data).decode('ascii') != encoded:
+                raise ValueError
+            body['samples'] = data
+        else:
+            if not isinstance(encoded, str) or len(encoded) > LAB_LIMIT:
+                raise ValueError
+            body['samples'] = compact.compress(encoded.encode(), canonical=True)
         return Version(**body)
     except (TypeError,ValueError,KeyError,RecursionError,OverflowError):
         raise ValueError('invalid transfer') from None
@@ -101,8 +119,8 @@ def decode(raw):
 def entries(v):
     if v is None:
         return set()
-    return {(label,mask.tobytes(),ratio) for label,items in parse(v.samples.encode()).items()
-            for mask,ratio in items}
+    # As before, numeric equality treats ratios 1 and 1.0 alike.
+    return {row[:1] + row[2:] for row in compact.records(v.samples)}
 
 
 @dataclass(frozen=True)
@@ -140,7 +158,12 @@ def lineage(left, right):
 
 
 def preview(current, raw, *, dirty):
-    incoming = decode(raw)
+    return _plan(current, decode(raw), dirty=dirty)
+
+
+def _plan(current, incoming, *, dirty):
+    if type(incoming) is not Version:
+        raise ValueError('invalid version')
     if type(dirty)!=bool:
         raise ValueError('explicit editing state required')
     relation, common = lineage(current, incoming)
@@ -168,7 +191,7 @@ def apply(plan, current, *, dirty, confirm):
     kept = () if current is None else (current,)
     if confirm is False:
         return kept
-    if confirm is not True or plan != preview(current,plan.incoming.encode(),dirty=dirty):
+    if confirm is not True or plan != _plan(current,plan.incoming,dirty=dirty):
         raise ValueError('review again')
     if plan.action == 'unchanged':
         return kept
