@@ -5,7 +5,9 @@ import json
 from uuid import UUID, uuid4
 from samples.legacy import LAB_LIMIT, export_v2, parse, unique
 
-FORMAT = 'digloq.lab.transfer-0'
+LEGACY = 'digloq.lab.transfer-0'
+FORMAT = 'digloq.lab.transfer-1'
+MAX_ANCESTORS = 100
 MAX_BYTES = LAB_LIMIT + 65536
 MODES = {'unknown', 'desktop-floor-1', 'studio-midpoint-1'}
 
@@ -28,6 +30,7 @@ class Version:
     name: str
     preprocessing: str
     samples: str
+    ancestors: tuple[str, ...] = ()
 
     def __post_init__(self):
         if not valid_id(self.profile_id) or not valid_id(self.revision_id):
@@ -39,6 +42,12 @@ class Version:
                 raise ValueError('unexpected parent')
         elif not valid_id(self.parent_revision_id) or self.parent_revision_id == self.revision_id:
             raise ValueError('invalid parent')
+        ids = self.ancestors
+        if (type(ids) is not tuple or len(ids) > min(MAX_ANCESTORS,self.revision-1)
+                or not all(valid_id(i) for i in ids) or len(set(ids)) != len(ids)
+                or self.revision_id in ids
+                or (ids[0] if ids else None) != self.parent_revision_id):
+            raise ValueError('invalid ancestry')
         if not (isinstance(self.name,str) and self.name.strip() and self.name.isprintable()
                 and len(self.name)<=48 and self.preprocessing in MODES):
             raise ValueError('invalid metadata')
@@ -57,7 +66,8 @@ class Version:
         if self.samples == samples:
             return self
         return replace(self, samples=samples, revision=self.revision+1,
-                       parent_revision_id=self.revision_id, revision_id=str(uuid4()))
+                       parent_revision_id=self.revision_id, revision_id=str(uuid4()),
+                       ancestors=(self.revision_id, *self.ancestors[:MAX_ANCESTORS-1]))
 
 
 def create(data, name, preprocessing='unknown'):
@@ -73,7 +83,15 @@ def decode(raw):
         if type(body)!=dict:
             raise ValueError
         checksum = body.pop('checksum')
-        if checksum != sha256(packed(body)).hexdigest() or body.pop('format')!=FORMAT:
+        if checksum != sha256(packed(body)).hexdigest():
+            raise ValueError
+        fmt = body.pop('format')
+        if fmt == LEGACY and 'ancestors' not in body:
+            parent = body['parent_revision_id']
+            body['ancestors'] = (parent,) if parent else ()
+        elif fmt == FORMAT and type(body.get('ancestors')) is list:
+            body['ancestors'] = tuple(body['ancestors'])
+        else:
             raise ValueError
         return Version(**body)
     except (TypeError,ValueError,KeyError,RecursionError,OverflowError):
@@ -95,13 +113,38 @@ class Plan:
     action: str
     added: int
     removed: int
+    relation: str
+    common_revision: int | None
+
+
+def lineage(left, right):
+    if left is None or left.profile_id != right.profile_id:
+        return 'new', None
+    a = (left.revision_id, *left.ancestors)
+    b = (right.revision_id, *right.ancestors)
+    common = set(a).intersection(b)
+    if not common:
+        return 'unknown', None
+    i = next(i for i,k in enumerate(a) if k in common)
+    j = b.index(a[i])
+    overlap = min(len(a)-i,len(b)-j)
+    if left.revision-i != right.revision-j or a[i:i+overlap] != b[j:j+overlap]:
+        raise ValueError('inconsistent ancestry')
+    if i == j == 0:
+        return 'same', left.revision
+    if not i:
+        return 'descendant', left.revision
+    if not j:
+        return 'older', right.revision
+    return 'branch', left.revision-i
 
 
 def preview(current, raw, *, dirty):
     incoming = decode(raw)
     if type(dirty)!=bool:
         raise ValueError('explicit editing state required')
-    if current is None or incoming.profile_id != current.profile_id:
+    relation, common = lineage(current, incoming)
+    if relation == 'new':
         action = 'add'
     elif current.revision_id == incoming.revision_id:
         if current != incoming:
@@ -111,14 +154,13 @@ def preview(current, raw, *, dirty):
         action = 'copy_unsaved'
     elif incoming.preprocessing != current.preprocessing:
         action = 'copy_preprocessing'
-    elif (incoming.parent_revision_id == current.revision_id and
-          incoming.revision == current.revision+1):
+    elif relation == 'descendant':
         action = 'replace'
     else:
         action = 'copy_history'
     old = entries(current) if action != 'add' else set()
     new = entries(incoming)
-    return Plan(current,incoming,dirty,action,len(new-old),len(old-new))
+    return Plan(current,incoming,dirty,action,len(new-old),len(old-new),relation,common)
 
 
 def apply(plan, current, *, dirty, confirm):
@@ -135,5 +177,5 @@ def apply(plan, current, *, dirty, confirm):
     if plan.action == 'replace':
         return (plan.incoming,)
     copy = replace(plan.incoming,profile_id=str(uuid4()),revision_id=str(uuid4()),
-                   revision=1,parent_revision_id=None)
+                   revision=1,parent_revision_id=None,ancestors=())
     return kept+(copy,)

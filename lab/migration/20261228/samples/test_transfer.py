@@ -62,7 +62,7 @@ class Transfer(unittest.TestCase):
     def test_dirty_old_and_skipped(self):
         self.receive(self.base,self.next,'copy_unsaved',dirty=True)
         self.receive(self.next,self.base,'copy_history')
-        self.receive(self.base,self.next.edit(dataset(4)),'copy_history')
+        self.receive(self.base,self.next.edit(dataset(4)),'replace')
         self.receive(self.base,replace(self.next,preprocessing='studio-midpoint-1'),
                      'copy_preprocessing')
 
