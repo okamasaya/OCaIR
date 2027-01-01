@@ -1,0 +1,4 @@
+replace: local=100, incoming=110, incoming_only=10, local_only=0, result=[110]
+copy_unsaved: local=100, incoming=110, incoming_only=10, local_only=0, result=[100, 110]
+copy_history: local=120, incoming=110, incoming_only=10, local_only=20, result=[120, 110]
+unchanged: local=110, incoming=110, incoming_only=0, local_only=0, result=[110]
