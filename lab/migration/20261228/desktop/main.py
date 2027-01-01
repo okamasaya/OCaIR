@@ -1,4 +1,5 @@
 from desktop import bridge
+from desktop.history import History
 import sys
 from pathlib import Path
 from PySide6.QtCore import Qt, QRect, QThread, Signal, QSaveFile, QIODevice
@@ -142,7 +143,7 @@ class Reader(QThread):
             self.error=True
         self.reply.emit(value)
 
-class Desktop(QWidget):
+class Desktop(QWidget, History):
     def __init__(self):
         super().__init__()
         self.setWindowTitle('Digloq Desktop   •   0.1 preview')
@@ -229,6 +230,16 @@ class Desktop(QWidget):
         for b in (self.back,self.importer,self.exporter,self.erase):
             tools.addWidget(b)
         main.addWidget(self.tools)
+        self.history_bar=QFrame()
+        history=QHBoxLayout(self.history_bar)
+        history.setContentsMargins(0,0,0,0)
+        self.history_label=label()
+        self.history_label.setTextFormat(Qt.PlainText)
+        history.addWidget(self.history_label,1)
+        history.addWidget(button('履歴付き見本を開く',self.load_history))
+        self.history_save=button('履歴付きで保存',self.save_history)
+        history.addWidget(self.history_save)
+        main.addWidget(self.history_bar)
         self.note=label('','note')
         self.note.setMinimumHeight(52)
         main.addLayout(row(self.note,button('画像と結果を消す',self.clear)))
@@ -272,6 +283,10 @@ class Desktop(QWidget):
         self.restore.setEnabled(ready)
         self.read.setEnabled(ready)
         self.count.setText(('練習用   ' if self.demo is not None else '')+f'見本  {len(self.refs)}種類  /  {sum(map(len,self.refs.values()))}件')
+        self.history_bar.setVisible(self.mode==1 and self.demo is None)
+        if self.mode==1 and self.demo is None:
+            self.history_label.setText(self.history_status())
+            self.history_save.setEnabled(bool(self.refs))
         self.importer.setEnabled(self.demo is None)
         self.exporter.setEnabled(bool(self.refs) and self.demo is None)
         self.erase.setEnabled(self.exporter.isEnabled())
@@ -471,6 +486,9 @@ class Desktop(QWidget):
 
     def erase_model(self):
         if self.confirm():
+            if self.kind=='text' and self.demo is None:
+                self.version=self.saved_refs=None
+                self.legacy_origin=False
             self.replace({},False)
 
     def load_model(self):
@@ -481,6 +499,9 @@ class Desktop(QWidget):
             with open(path,'rb') as f:
                 model=core.decode(f.read(15000001),self.kind)
             if self.confirm():
+                if self.kind=='text':
+                    self.version=self.saved_refs=None
+                    self.legacy_origin=True
                 self.replace(model,False)
                 self.note.setText('見本を読み込みました。')
         except (ValueError,OSError):
@@ -493,6 +514,8 @@ class Desktop(QWidget):
             raw=data.encode('utf-8')
             ok=f.open(QIODevice.WriteOnly) and f.write(raw)==len(raw) and f.commit()
             self.note.setText('保存しました。' if ok else '保存できませんでした。')
+            return ok
+        return False
 
     def save_model(self):
         self.write(core.encode(self.refs,self.kind),'Digloq-'+self.kind+'.json')
