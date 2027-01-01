@@ -13,7 +13,7 @@ java -jar "${ECJ:-/tmp/sdk/ecj.jar}" -proc:none -1.8 -encoding UTF-8 -classpath 
 "$B/zipalign" -f 4 "$D/base.apk" "$D/aligned.apk"
 export KEY_PASS=$(openssl rand -hex 16)
 keytool -genkeypair -keyalg RSA -keysize 2048 -validity 3650 -alias preview -keystore "$D/preview.p12" -storepass:env KEY_PASS -dname "CN=Digloq Lab Test"
-"$B/apksigner" sign --ks "$D/preview.p12" --ks-pass env:KEY_PASS --out Digloq-History-0.1.apk "$D/aligned.apk"
-"$B/apksigner" verify --verbose Digloq-History-0.1.apk
-"$B/aapt" dump permissions Digloq-History-0.1.apk
-sha256sum Digloq-History-0.1.apk
+"$B/apksigner" sign --ks "$D/preview.p12" --ks-pass env:KEY_PASS --out Digloq-History-0.2.apk "$D/aligned.apk"
+"$B/apksigner" verify --verbose Digloq-History-0.2.apk
+"$B/aapt" dump permissions Digloq-History-0.2.apk
+sha256sum Digloq-History-0.2.apk

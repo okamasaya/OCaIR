@@ -4,6 +4,7 @@ import java.util.Arrays;
 
 public class Check {
     public static void main(String[] args) throws Exception {
+        System.out.println(Probe.verify(name -> Files.readAllBytes(Paths.get("assets",name+".json")))+" plans OK");
         byte[] previous=null;
         for (int[] test:new int[][]{{8,0},{496,0},{496,100}}) {
             int n=test[0],h=test[1];

@@ -33,7 +33,7 @@ public final class MainActivity extends Activity {
             return insets;
         });
         scroll.addView(box);
-        line(box,"Digloq  /  履歴の負荷試験",23);
+        line(box,"Digloq 0.2  /  履歴の負荷試験",23);
         line(box,Build.MANUFACTURER+" "+Build.MODEL+"   Android "+Build.VERSION.RELEASE+
             "   "+(android.os.Process.is64Bit()?"64":"32")+" bit",14);
         line(box,"付属の英数字見本を読み込みます。\n個人データの使用・通信・保存はありません。",15);
@@ -44,7 +44,7 @@ public final class MainActivity extends Activity {
         box.addView(run,LinearLayout.LayoutParams.MATCH_PARENT,LinearLayout.LayoutParams.WRAP_CONTENT);
         result=line(box,"見本496件で、履歴の有無による違いを比較します。",17);
         result.setSaveEnabled(false);
-        line(box,"各条件で予備5回、計測31回。時間はJSON解析・検証・復号の中央値と95パーセンタイルです。割当量はプロセス全体の累積割当の増分から求めた1回平均で、最大メモリ使用量ではありません。",14);
+        line(box,"各条件で予備5回、計測31回。時間はJSON解析・検証・復号（後半は差分判定も含む）の中央値と95パーセンタイルです。割当量はプロセス全体の累積割当の増分から求めた1回平均で、最大メモリ使用量ではありません。",14);
         run.setOnClickListener(v->{
             run.setEnabled(false);
             result.setText("計測中…");
@@ -57,22 +57,35 @@ public final class MainActivity extends Activity {
         try { return Long.parseLong(Debug.getRuntimeStat("art.gc.bytes-allocated")); }
         catch(RuntimeException e) { return -1; }
     }
-    private String trial(int count,int depth) throws Exception {
+    private byte[] load(String name) throws Exception {
         byte[] raw;
-        try(InputStream in=getAssets().open(count+"-"+depth+".json");
+        try(InputStream in=getAssets().open(name+".json");
             ByteArrayOutputStream out=new ByteArrayOutputStream()) {
             byte[] buf=new byte[8192];
             int n;
             while((n=in.read(buf))!=-1) out.write(buf,0,n);
             raw=out.toByteArray();
         }
+        return raw;
+    }
+    private void process(byte[] raw, Probe local, int count, int depth) throws Exception {
+        if(local==null) {
+            Probe.read(raw,count,depth);
+            return;
+        }
+        Probe.Plan p=local.compare(Probe.parse(raw),false);
+        Probe.check(p.added==1 && p.removed==0 &&
+                    p.action.equals(depth==100 ? "replace" : "copy_history"));
+    }
+    private String trial(int count,int depth,Probe local) throws Exception {
+        byte[] raw=load(local==null ? count+"-"+depth : (depth==100 ? "full" : "short"));
         long[] times=new long[31];
-        for(int i=0;i<5;i++) Probe.read(raw,count,depth);
+        for(int i=0;i<5;i++) process(raw,local,count,depth);
         long before=allocated();
         for(int i=0;i<times.length;i++) {
             if(Thread.interrupted()) throw new InterruptedException();
             long t=System.nanoTime();
-            Probe.read(raw,count,depth);
+            process(raw,local,count,depth);
             times[i]=System.nanoTime()-t;
         }
         long after=allocated();
@@ -84,7 +97,13 @@ public final class MainActivity extends Activity {
     }
     private void measure() {
         try {
-            String report=trial(8,0)+trial(496,0)+trial(496,100);
+            int tests=Probe.verify(this::load);
+            Probe local=Probe.parse(load("local"));
+            String report="PC版との判定一致  "+tests+" / 8件\n\n① 読み込みのみ\n"
+                +trial(8,0,null)+trial(496,0,null)+trial(496,100,null)
+                +"② 読み込み＋差分判定\n手元495件、受信のみ1件、手元のみ0件\n\n"
+                +"履歴不足 → 別用途に複製\n"+trial(496,1,local)
+                +"共通の第1版を確認 → 置換候補\n"+trial(496,100,local);
             finishReport(report);
         } catch(InterruptedException e) { return; }
           catch(Exception e) { finishReport("試験データの検証に失敗しました。 "+e.getClass().getSimpleName()); }
