@@ -1,4 +1,5 @@
 """Manual exchange of one active OCR profile, without background persistence."""
+from collections import Counter
 from pathlib import Path
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QInputDialog
 from PySide6.QtCore import Qt
@@ -12,7 +13,42 @@ REASONS = {'copy_unsaved':'手元に未保存の変更があります。',
            'copy_preprocessing':'前処理が異なります。'}
 
 
+def differences(plan):
+    before = transfer.entries(plan.current)
+    after = transfer.entries(plan.incoming)
+    lines = []
+    for label, records in [('受信のみ', after-before), ('手元のみ', before-after)]:
+        counts = Counter(chr(row[0]) for row in records)
+        if counts:
+            lines.append(label+'：'+'、'.join(f'{key} × {counts[key]}' for key in sorted(counts)))
+    return '\n'.join(lines)
+
+
 class History:
+    # Top-level windows must outlive the opener and release their models on close.
+    _received = {}
+
+    def activate_version(self, v):
+        refs = v.references()
+        self.replace(refs, False)
+        self.legacy_origin = False
+        self.version, self.saved_refs = v, refs
+        self.controls()
+        self.note.setText('見本をメモリに読み込みました。保存は手動です。')
+
+    def open_received(self, v):
+        window = type(self)()
+        window.setAttribute(Qt.WA_DeleteOnClose)
+        window.switch(1)
+        window.activate_version(v)
+        window.setWindowTitle(f'Digloq  •  受信版  {v.name}')
+        window.note.setText('受信版の履歴を維持しています。元の画面に変更はありません。')
+        key = id(window)
+        History._received[key] = window
+        window.destroyed.connect(lambda *_: History._received.pop(key, None))
+        window.show()
+        return window
+
     legacy_origin = False
     version = None
     saved_refs = None
@@ -68,28 +104,44 @@ class History:
                 summary += f'（共通の第{plan.common_revision}版）'
             if plan.action != 'add':
                 summary += f'\n保存版との比較：受信のみ {plan.added}件 ／ 手元のみ {plan.removed}件'
+            details = differences(plan) if plan.action != 'add' else ''
+            separate = plan.relation == 'descendant' and not plan.removed and plan.added > 0
             copy = plan.action in REASONS
             if copy:
-                summary += '\n' + REASONS[plan.action] + '\n手元を維持し、受信版を別用途の初版として保存しますか？'
+                summary += '\n' + REASONS[plan.action] + '\n別用途に複製すると新しい初版になり、元の履歴は引き継ぎません。'
             else:
                 summary += '\n現在の見本・取消履歴・編集中の結果を置き換えますか？\nファイルには保存しません。'
+            if separate:
+                summary += '\n「別画面で開く」は双方の履歴を保ち、手元の編集も残します。'
+            if v.preprocessing == 'unknown':
+                summary += '\n受信版の前処理は不明です。認識結果が変わる場合があります。'
             dialog = QMessageBox(self)
             dialog.setWindowTitle('履歴付き見本の確認')
             dialog.setTextFormat(Qt.PlainText)
             dialog.setText(summary)
-            dialog.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
+            if details:
+                dialog.setDetailedText(details)
+            buttons = QMessageBox.Yes | QMessageBox.No
+            if separate:
+                buttons |= QMessageBox.Open
+            dialog.setStandardButtons(buttons)
+            dialog.button(QMessageBox.Yes).setText('別用途に複製して保存' if copy else '取り込む')
+            dialog.button(QMessageBox.No).setText('取消')
+            if separate:
+                dialog.button(QMessageBox.Open).setText('別画面で開く')
             dialog.setDefaultButton(QMessageBox.No)
-            if dialog.exec() != QMessageBox.Yes:
+            choice = dialog.exec()
+            if separate and choice == QMessageBox.Open:
+                if self.version != plan.current or self.history_dirty() != plan.dirty:
+                    raise ValueError('review again')
+                self.open_received(v)
+                return
+            if choice != QMessageBox.Yes:
                 return
             result = transfer.apply(plan, self.version, dirty=self.history_dirty(), confirm=True)
             if copy:
                 self.write(result[-1].encode().decode(), 'Digloq-copy.json')
                 return
-            refs = v.references()
-            self.replace(refs, False)
-            self.legacy_origin = False
-            self.version, self.saved_refs = v, refs
-            self.controls()
-            self.note.setText('見本をメモリに読み込みました。保存は手動です。')
+            self.activate_version(v)
         except (ValueError, OSError):
             self.note.setText('取り込めません。履歴付きJSON、検証環境、手元の変更を確認してください。')
