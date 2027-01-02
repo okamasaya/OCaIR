@@ -67,3 +67,5 @@ python -m lexicon.game_check san8 陳留.png /path/to/tessdata --details
 python -m lexicon.game_smoke /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc /path/to/tessdata
 python -m unittest lexicon.test_game_check
 ```
+
+[欄別モード選択と書体を分けた検証（F-016）](F016.md)
