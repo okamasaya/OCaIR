@@ -12,7 +12,8 @@ import java.util.Locale;
 
 public final class MainActivity extends Activity {
     private Probe active, pending;
-    private Button open,save,clear;
+    private Button open,save,clear,attach;
+    private ReturnFile candidate;
     private TextView status;
     private boolean busy;
     private void controls(boolean lock) {
@@ -20,20 +21,27 @@ public final class MainActivity extends Activity {
         run.setEnabled(!lock);
         open.setEnabled(!lock);
         save.setEnabled(!lock && active!=null);
+        attach.setEnabled(!lock && active!=null);
         clear.setEnabled(!lock && active!=null);
     }
     private String title(Probe p) {
         return p.name+"  第"+p.revision+"版（"+p.samples.length/90+"件）";
     }
     private void choose(Probe export) {
+        chooseFile(export==null?10:11,export,null);
+    }
+    private void chooseFile(int code,Probe export,ReturnFile file) {
+        candidate=file;
         pending=export;
         controls(true);
-        Intent i=new Intent(export==null?Intent.ACTION_OPEN_DOCUMENT:Intent.ACTION_CREATE_DOCUMENT);
+        boolean writing=code==11 || code==13;
+        Intent i=new Intent(!writing?Intent.ACTION_OPEN_DOCUMENT:Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_LOCAL_ONLY,true);
-        i.setType(export==null?"*/*":"application/json");
+        i.setType(!writing?"*/*":"application/json");
         if(export!=null) i.putExtra(Intent.EXTRA_TITLE,"Digloq-Lab-v2.json");
-        try { startActivityForResult(i,export==null?10:11); }
-        catch(RuntimeException e) { pending=null; controls(false); notice("ファイル選択を開始できません。"); }
+        if(file!=null) i.putExtra(Intent.EXTRA_TITLE,"Digloq-return.json");
+        try { startActivityForResult(i,code); }
+        catch(RuntimeException e) { candidate=null; pending=null; controls(false); notice("ファイル選択を開始できません。"); }
     }
     private void notice(String text) {
         Toast.makeText(this,text,Toast.LENGTH_LONG).show();
@@ -65,18 +73,47 @@ public final class MainActivity extends Activity {
                 else { active=p; status.setText(title(p)); controls(false); }
             }).show();
     }
+    private void reviewReturn(ReturnFile file) {
+        if(isDestroyed() || isFinishing()) return;
+        controls(false);
+        if(file==null) { notice("追加なし。版は進みません。"); return; }
+        new AlertDialog.Builder(this).setTitle("PCへ戻す見本の確認")
+            .setMessage(title(active)+" → 第"+file.next.revision+"版\n追加："+file.changes+
+                "\nLabには用途IDがありません。元の用途を確認してください。前処理は不明として保存します。PC側で別用途として扱われる場合があります。")
+            .setNegativeButton("取消",null)
+            .setPositiveButton("履歴付きで保存",(dialog,which)->chooseFile(13,null,file)).show();
+    }
     @Override protected void onActivityResult(int code,int resultCode,Intent data) {
         super.onActivityResult(code,resultCode,data);
-        if(!busy || (code!=10 && code!=11)) return;
+        if(!busy || (code<10 || code>13)) return;
+        ReturnFile file=candidate;
+        candidate=null;
         Probe export=pending;
         pending=null;
         if(resultCode!=RESULT_OK || data==null || data.getData()==null ||
-            !"content".equals(data.getData().getScheme()) || (code==11)!=(export!=null)) {
+            !"content".equals(data.getData().getScheme()) || (code==13)!=(file!=null) || (code==11)!=(export!=null)) {
             controls(false); return;
         }
         new Thread(()->{
             try {
-                if(export==null) {
+                if(code==12) {
+                    final ReturnFile update;
+                    try(InputStream in=getContentResolver().openInputStream(data.getData())) {
+                        update=ReturnFile.build(active,in);
+                    }
+                    runOnUiThread(()->reviewReturn(update));
+                } else if(code==13) {
+                    try(OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")) {
+                        out.write(file.raw);
+                    }
+                    runOnUiThread(()->{
+                        if(isDestroyed() || isFinishing()) return;
+                        active=file.next;
+                        status.setText(title(active));
+                        controls(false);
+                        notice("PC用の履歴付きJSONを保存しました。");
+                    });
+                } else if(export==null) {
                     final Probe incoming;
                     try(InputStream in=getContentResolver().openInputStream(data.getData())) {
                         incoming=Exchange.read(in);
@@ -94,7 +131,7 @@ public final class MainActivity extends Activity {
                     done("Lab用に保存しました。履歴は含みません。");
                 }
             } catch(Exception e) {
-                done(export==null?"PC版の履歴付きJSONを確認してください。手元は変更していません。":
+                done(code==12?"Lab v2の形式と元の見本を確認してください。削除、変更、重複は取り込めません。":code==10?"PC版の履歴付きJSONを確認してください。手元は変更していません。":
                     "保存できませんでした。保存先に未完成のファイルが残る場合があります。");
             }
         }).start();
@@ -129,10 +166,10 @@ public final class MainActivity extends Activity {
             return insets;
         });
         scroll.addView(box);
-        line(box,"Digloq 0.3  /  英数字の見本",23);
+        line(box,"Digloq 0.4  /  英数字の見本",23);
         line(box,Build.MANUFACTURER+" "+Build.MODEL+"   Android "+Build.VERSION.RELEASE+
             "   "+(android.os.Process.is64Bit()?"64":"32")+" bit",14);
-        line(box,"PC版の履歴付きJSONを確認し、必要なときだけLab用に保存できます。終了すると見本は消えます。",15);
+        line(box,"PCの見本を開き、Labで追加した見本を履歴付きでPCへ戻せます。終了すると見本は消えます。",15);
         status=line(box,"見本なし",17);
         status.setSaveEnabled(false);
         open=new Button(this);
@@ -143,6 +180,10 @@ public final class MainActivity extends Activity {
         save.setText("Lab用に保存（履歴なし）");
         save.setOnClickListener(v->choose(active));
         box.addView(save);
+        attach=new Button(this);
+        attach.setText("Labの追加分を確認してPCへ戻す");
+        attach.setOnClickListener(v->chooseFile(12,null,null));
+        box.addView(attach);
         clear=new Button(this);
         clear.setText("メモリから見本を外す");
         clear.setOnClickListener(v->{ active=null; status.setText("見本なし"); controls(false); });
