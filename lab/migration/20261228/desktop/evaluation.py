@@ -36,18 +36,30 @@ class Report:
         return changes + '\n\n誤認識・保留の記録（検証JSONの見本順、距離は小さいほど近い）\n' + '\n'.join(self.evidence)
 
 
+def distance_text(value, limit):
+    # Keep the comparison side visible even one floating-point step from a limit.
+    rounded = f'{value:.6f}'
+    if float(rounded) == limit and value != limit:
+        for digits in range(7,19):
+            longer = f'{value:.{digits}f}'
+            if float(longer) != limit:
+                return longer
+        return repr(float(value))
+    return rounded
+
+
 def decision(output, scores):
-    candidates = '、'.join(f'{label} {distance:.6f}' for distance,label in scores[:2])
+    candidates = '、'.join(f'{label} {distance_text(distance,.14)}' for distance,label in scores[:2])
     if len(scores)<2:
         reason = '比較候補不足'
     else:
         gap = scores[1][0]-scores[0][0]
-        reason = f'差 {gap:.6f}'
+        reason = f'差 {distance_text(gap,.035)}'
         if output=='?':
             if scores[0][0]>.14:
-                reason += '／最短距離超過'
+                reason += '／最短距離超過（0.14超）'
             if gap<.035:
-                reason += '／候補が近接'
+                reason += '／候補が近接（差が0.035未満）'
             if scores[0][0]<=.14 and gap>=.035:
                 reason += '／保留理由未確認'
     return f'{output}（{candidates}、{reason}）'
@@ -61,13 +73,17 @@ def evaluate(plan, chosen, raw, use_rust=False):
     truth = {}
     excluded = 0
     numbers = []
+    seen = {}
     for number,row in enumerate(compact.records(validation.samples),1):
         features = row[2:]
+        if features in seen:
+            index, label = seen[features]
+            raise ValueError(f'検証用の #{index}（{label}）と #{number}（{chr(row[0])}）は'
+                             '同じ画素と縦横比に異なる正解があります。ラベルを確認してください。')
+        seen[features] = (number, chr(row[0]))
         if features in training:
             excluded += 1
             continue
-        if features in truth:
-            raise ValueError('同じ画素と縦横比に異なる正解があります。検証用の見本を確認してください。')
         truth[features] = row
         numbers.append(number)
     if not truth:

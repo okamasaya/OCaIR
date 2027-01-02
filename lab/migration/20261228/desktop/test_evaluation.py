@@ -93,3 +93,18 @@ class Evaluation(unittest.TestCase):
         self.assertIn('近接',decision('?',[(.1,'A'),(.12,'B')]))
         self.assertIn('超過',decision('?',[(.15,'A'),(.25,'B')]))
         self.assertIn('不足',decision('?',[(0,'A')]))
+
+    def test_conflict_even_when_excluded(self):
+        raw = transfer.create(data([1.0,1.1],[1.0]),'検証').encode()
+        with self.assertRaisesRegex(ValueError, '#1（A）と #3（B）'):
+            list(evaluate(self.plan,self.rows,raw))
+
+    def test_rounding_at_decision_limits(self):
+        from math import nextafter
+        from desktop.evaluation import decision, distance_text
+        for limit in (.14,.035):
+            for value in (nextafter(limit,0),limit,nextafter(limit,1)):
+                self.assertEqual(float(distance_text(value,limit)),value)
+        text = decision('?',[(.14000001,'A'),(.175,'B')])
+        self.assertIn('0.14000001',text)
+        self.assertNotIn('差 0.035000',text)
