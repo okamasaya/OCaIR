@@ -82,6 +82,43 @@ class History:
         except (ValueError, OSError):
             self.note.setText('保存できません。用途名、見本、検証環境を確認してください。')
 
+    def merge_branch(self, plan):
+        from desktop.merge import Selection
+        from samples.merge import candidates, merge
+        path = QFileDialog.getOpenFileName(self, f'共通の第{plan.common_revision}版を選ぶ', '', 'JSON (*.json)')[0]
+        if not path:
+            return
+        with Path(path).open('rb') as stream:
+            base = transfer.decode(stream.read(transfer.MAX_BYTES+1))
+        try:
+            rows = candidates(plan.current, plan.incoming, base)
+            if not rows:
+                self.note.setText('受信した見本はすべて登録済みです。')
+                return
+            selection = Selection(self, plan, rows)
+            if not selection.exec():
+                return
+            if self.version != plan.current or self.history_dirty():
+                raise ValueError('手元の変更を保存してから、もう一度確認してください。')
+            version = merge(plan.current, plan.incoming, base, selection.selected())
+            target = QFileDialog.getSaveFileName(self, '統合版を新規保存', 'Digloq-merged.json', 'JSON (*.json)',
+                                                options=QFileDialog.DontConfirmOverwrite)[0]
+            if not target:
+                return
+            if self.version != plan.current or self.history_dirty():
+                raise ValueError('手元の変更を確認してください。')
+            try:
+                with Path(target).open('xb') as output:
+                    output.write(version.encode())
+            except FileExistsError:
+                self.note.setText('既存のファイルは変更しません。新しい名前を選んでください。')
+            except OSError:
+                self.note.setText('保存できません。保存先に未完成のファイルが残る場合があります。')
+            else:
+                self.note.setText('統合版を保存しました。手元の画面は変更していません。')
+        except ValueError as error:
+            self.note.setText(str(error))
+
     def load_history(self):
         path = QFileDialog.getOpenFileName(self, '履歴付き見本を選ぶ', '', 'JSON (*.json)')[0]
         if not path:
@@ -115,6 +152,9 @@ class History:
                 summary += '\n「別画面で開く」は双方の履歴を保ち、手元の編集も残します。'
             if v.preprocessing == 'unknown':
                 summary += '\n受信版の前処理は不明です。認識結果が変わる場合があります。'
+            branch = plan.relation == 'branch' and not plan.dirty and plan.added > 0
+            if branch:
+                summary += '\n追加する見本を選ぶには、共通の版のJSONが必要です。'
             dialog = QMessageBox(self)
             dialog.setWindowTitle('履歴付き見本の確認')
             dialog.setTextFormat(Qt.PlainText)
@@ -124,13 +164,20 @@ class History:
             buttons = QMessageBox.Yes | QMessageBox.No
             if separate:
                 buttons |= QMessageBox.Open
+            if branch:
+                buttons |= QMessageBox.Apply
             dialog.setStandardButtons(buttons)
+            if branch:
+                dialog.button(QMessageBox.Apply).setText('追加する見本を選ぶ')
             dialog.button(QMessageBox.Yes).setText('別用途に複製して保存' if copy else '取り込む')
             dialog.button(QMessageBox.No).setText('取消')
             if separate:
                 dialog.button(QMessageBox.Open).setText('別画面で開く')
             dialog.setDefaultButton(QMessageBox.No)
             choice = dialog.exec()
+            if branch and choice == QMessageBox.Apply:
+                self.merge_branch(plan)
+                return
             if separate and choice == QMessageBox.Open:
                 if self.version != plan.current or self.history_dirty() != plan.dirty:
                     raise ValueError('review again')
