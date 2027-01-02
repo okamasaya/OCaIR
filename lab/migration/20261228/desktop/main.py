@@ -1,4 +1,5 @@
 from desktop import bridge
+from desktop.segmentation import segment
 from desktop.history import History
 import sys
 from pathlib import Path
@@ -399,12 +400,12 @@ class Desktop(QWidget, History):
             small=self.img
             if max(small.width(),small.height())>2048:
                 small=small.scaled(2048,2048,FIT,SMOOTH)
-            self.items=core.glyphs(pixels(small))
+            self.items,stop=segment(pixels(small))
             output,scores,backend=bridge.evaluate(self.items,self.refs,self.rust.isChecked())
             if self.refs:
                 self.result.setPlainText(output)
             if not self.items:
-                msg='文字を分けられません。文字の周りに余白を含め、1行を選んでください。'
+                msg=stop.guidance()
             elif not self.refs:
                 msg='画像と同じ文字を入力し「見本に追加」を押してください。'
             elif '?' in output:
