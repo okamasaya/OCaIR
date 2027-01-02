@@ -1,0 +1,130 @@
+[
+  {
+    "lang": "jpn",
+    "pair": "black_white",
+    "n": 12,
+    "original": 10,
+    "inverted": {
+      "hits": 11,
+      "gained": 1,
+      "lost": 0
+    },
+    "channel": {
+      "hits": 10,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  {
+    "lang": "jpn",
+    "pair": "white_dark",
+    "n": 12,
+    "original": 9,
+    "inverted": {
+      "hits": 10,
+      "gained": 1,
+      "lost": 0
+    },
+    "channel": {
+      "hits": 10,
+      "gained": 3,
+      "lost": 2
+    }
+  },
+  {
+    "lang": "jpn",
+    "pair": "red_pink",
+    "n": 12,
+    "original": 10,
+    "inverted": {
+      "hits": 9,
+      "gained": 0,
+      "lost": 1
+    },
+    "channel": {
+      "hits": 9,
+      "gained": 2,
+      "lost": 3
+    }
+  },
+  {
+    "lang": "jpn",
+    "pair": "red_green",
+    "n": 12,
+    "original": 1,
+    "inverted": {
+      "hits": 1,
+      "gained": 0,
+      "lost": 0
+    },
+    "channel": {
+      "hits": 10,
+      "gained": 9,
+      "lost": 0
+    }
+  },
+  {
+    "lang": "eng",
+    "pair": "black_white",
+    "n": 12,
+    "original": 12,
+    "inverted": {
+      "hits": 12,
+      "gained": 0,
+      "lost": 0
+    },
+    "channel": {
+      "hits": 12,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  {
+    "lang": "eng",
+    "pair": "white_dark",
+    "n": 12,
+    "original": 11,
+    "inverted": {
+      "hits": 12,
+      "gained": 1,
+      "lost": 0
+    },
+    "channel": {
+      "hits": 12,
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  {
+    "lang": "eng",
+    "pair": "red_pink",
+    "n": 12,
+    "original": 12,
+    "inverted": {
+      "hits": 12,
+      "gained": 0,
+      "lost": 0
+    },
+    "channel": {
+      "hits": 12,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  {
+    "lang": "eng",
+    "pair": "red_green",
+    "n": 12,
+    "original": 7,
+    "inverted": {
+      "hits": 7,
+      "gained": 0,
+      "lost": 0
+    },
+    "channel": {
+      "hits": 12,
+      "gained": 5,
+      "lost": 0
+    }
+  }
+]
