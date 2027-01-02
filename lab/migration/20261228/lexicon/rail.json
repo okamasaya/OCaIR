@@ -1,0 +1,15 @@
+{
+  "schema": "digloq.lexicon.draft-1",
+  "language": "ja",
+  "domain": "railway",
+  "revision": "rail-demo-1",
+  "entries": [
+    {"id":"rail.normal","field":"status","word":"平常運転","reading":"へいじょううんてん","aliases":[]},
+    {"id":"rail.delay","field":"status","word":"列車遅延","reading":"れっしゃちえん","aliases":[]},
+    {"id":"rail.condition","field":"status","word":"運転状況","reading":"うんてんじょうきょう","aliases":[]},
+    {"id":"rail.suspended","field":"status","word":"運転見合わせ","reading":"うんてんみあわせ","aliases":["運転見合せ"]},
+    {"id":"rail.tohoku","field":"line","word":"東北新幹線","reading":"とうほくしんかんせん","aliases":[]},
+    {"id":"rail.joetsu","field":"line","word":"上越新幹線","reading":"じょうえつしんかんせん","aliases":[]},
+    {"id":"rail.yamanote","field":"line","word":"山手線","reading":"やまのてせん","aliases":[]}
+  ]
+}
