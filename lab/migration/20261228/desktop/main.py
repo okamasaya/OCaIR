@@ -14,6 +14,27 @@ FIT=Qt.KeepAspectRatio
 SMOOTH=Qt.SmoothTransformation
 QImageReader.setAllocationLimit(160)
 
+def check_answer(text, count):
+    """Check registration input without inferring the intended transcription."""
+    if not count:
+        return False, ''
+    prefix = f'検出 {count} ／ 入力 {len(text)}　'
+    if not text:
+        return False, prefix+'画像の文字を半角英数字で入力してください。'
+    for i,ch in enumerate(text,1):
+        if ch == '?':
+            return False, prefix+f'{i}文字目が保留です。画像と照合して修正してください。'
+        if ch.isspace():
+            return False, prefix+f'{i}文字目の空白・改行を取り除いてください。'
+        if not (ch.isascii() and ch.isalnum()):
+            return False, prefix+f'{i}文字目を半角英数字に直してください。'
+    if len(text) < count:
+        return False, prefix+'入力が少ないため、入力漏れや余分な切り出しがないか確認してください。'
+    if len(text) > count:
+        return False, prefix+'入力が多いため、入力内容と画像の字間・切り出し範囲を確認してください。'
+    return True, prefix+'文字数が一致しました。文字と順序も画像で確認してください。'
+
+
 def pixels(img):
     raw=img.convertToFormat(QImage.Format_RGB888)
     return np.frombuffer(raw.constBits(),np.uint8).reshape(raw.height(),-1)[:,:raw.width()*3].reshape(raw.height(),raw.width(),3).copy()
@@ -209,6 +230,9 @@ class Desktop(QWidget, History):
         self.result.setMinimumHeight(68)
         self.result.textChanged.connect(self.edited)
         right.addWidget(self.result,1)
+        self.answer_status=label()
+        self.answer_status.setAccessibleName('登録前の文字数と入力内容の確認')
+        right.addWidget(self.answer_status)
         self.rust=QCheckBox("次の文字判定に Rust を使う（試験版）")
         right.addWidget(self.rust)
         self.details=label()
@@ -295,8 +319,12 @@ class Desktop(QWidget, History):
         self.edited()
 
     def edited(self):
-        text=self.result.toPlainText().strip()
-        self.learn.setEnabled(bool(text and self.items and (self.mode==2 or '?' not in text)))
+        raw=self.result.toPlainText()
+        text=raw.strip()
+        valid,message=check_answer(raw,len(self.items)) if self.mode==1 else (False,'')
+        self.answer_status.setVisible(bool(message))
+        self.answer_status.setText(message)
+        self.learn.setEnabled(valid if self.mode==1 else bool(self.mode==2 and text and self.items))
         for b in (self.copy,self.save):
             b.setEnabled(bool(text))
 
@@ -409,7 +437,7 @@ class Desktop(QWidget, History):
             elif not self.refs:
                 msg='画像と同じ文字を入力し「見本に追加」を押してください。'
             elif '?' in output:
-                msg='「？」を正しい文字に直してください。' + (' 練習では X を入力します。' if self.demo is not None else '')
+                msg='読み取り時の「？」は判定保留です。' + (' 練習では X を入力します。' if self.demo is not None else '')
                 cur=self.result.textCursor()
                 cur.setPosition(output.index('?'))
                 cur.movePosition(QTextCursor.Right,QTextCursor.KeepAnchor)
@@ -459,7 +487,10 @@ class Desktop(QWidget, History):
             e.accept()
 
     def learn_now(self):
-        text=self.result.toPlainText().strip()
+        raw=self.result.toPlainText()
+        if self.mode==0 or (self.mode==1 and not check_answer(raw,len(self.items))[0]):
+            return
+        text=raw.strip()
         try:
             new,n,full=core.register(self.refs,self.items,text if self.mode==1 else [text],self.kind)
         except ValueError as exc:
