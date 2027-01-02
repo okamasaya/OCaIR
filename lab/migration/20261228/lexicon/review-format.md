@@ -21,3 +21,5 @@
 from lexicon.review_format import evaluate
 print(evaluate(results, 'game'))  # 鉄道は 'rail'
 ~~~
+
+[項目別の確認枠とモデル更新時の点検案](field-budget.md)

@@ -1,0 +1,138 @@
+{
+  "confidence": [
+    {
+      "line": {
+        "n": 24,
+        "errors": 8,
+        "slots": 3.8571428571428568,
+        "caught": 1.7142857142857142,
+        "missed": 6.285714285714286
+      },
+      "detail": {
+        "n": 24,
+        "errors": 16,
+        "slots": 6.142857142857142,
+        "caught": 5.714285714285714,
+        "missed": 10.285714285714285
+      }
+    },
+    {
+      "line": {
+        "n": 19,
+        "errors": 4,
+        "slots": 2.4615384615384617,
+        "caught": 1.2307692307692308,
+        "missed": 2.769230769230769
+      },
+      "detail": {
+        "n": 19,
+        "errors": 12,
+        "slots": 5.538461538461538,
+        "caught": 5.538461538461538,
+        "missed": 6.461538461538462
+      }
+    }
+  ],
+  "warning": [
+    {
+      "line": {
+        "n": 24,
+        "errors": 8,
+        "slots": 6.333333333333333,
+        "caught": 5.222222222222222,
+        "missed": 2.7777777777777777
+      },
+      "detail": {
+        "n": 24,
+        "errors": 16,
+        "slots": 3.6666666666666665,
+        "caught": 3.444444444444444,
+        "missed": 12.555555555555555
+      }
+    },
+    {
+      "line": {
+        "n": 19,
+        "errors": 4,
+        "slots": 3.909090909090909,
+        "caught": 3.0,
+        "missed": 1.0
+      },
+      "detail": {
+        "n": 19,
+        "errors": 12,
+        "slots": 4.090909090909091,
+        "caught": 4.090909090909091,
+        "missed": 7.909090909090909
+      }
+    }
+  ],
+  "equal": [
+    {
+      "line": {
+        "n": 24,
+        "errors": 8,
+        "slots": 5.0,
+        "caught": 5.0,
+        "missed": 3.0
+      },
+      "detail": {
+        "n": 24,
+        "errors": 16,
+        "slots": 5.0,
+        "caught": 4.666666666666666,
+        "missed": 11.333333333333334
+      }
+    },
+    {
+      "line": {
+        "n": 19,
+        "errors": 4,
+        "slots": 4.0,
+        "caught": 3.0,
+        "missed": 1.0
+      },
+      "detail": {
+        "n": 19,
+        "errors": 12,
+        "slots": 4.0,
+        "caught": 4.0,
+        "missed": 8.0
+      }
+    }
+  ],
+  "detail_twice": [
+    {
+      "line": {
+        "n": 24,
+        "errors": 8,
+        "slots": 3.0,
+        "caught": 3.0,
+        "missed": 5.0
+      },
+      "detail": {
+        "n": 24,
+        "errors": 16,
+        "slots": 7.0,
+        "caught": 6.5,
+        "missed": 9.5
+      }
+    },
+    {
+      "line": {
+        "n": 19,
+        "errors": 4,
+        "slots": 3.0,
+        "caught": 3.0,
+        "missed": 1.0
+      },
+      "detail": {
+        "n": 19,
+        "errors": 12,
+        "slots": 5.0,
+        "caught": 5.0,
+        "missed": 7.0
+      }
+    }
+  ]
+}
