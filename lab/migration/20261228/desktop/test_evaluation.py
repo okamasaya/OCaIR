@@ -1,0 +1,78 @@
+import os
+os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from PySide6.QtWidgets import QApplication, QFileDialog
+from PySide6.QtCore import Qt
+from samples import transfer
+from samples.merge import candidates, merge
+from samples.test_legacy import doc
+from desktop.evaluation import evaluate
+from desktop.merge import Selection
+
+
+def data(a,b):
+    def item(r):
+        return dict(mask=[100<=i<200 for i in range(640)],ratio=r)
+    return doc([['A',list(map(item,a))],['B',list(map(item,b))]])
+
+
+def example():
+    base=transfer.create(data([1.0],[2.0]),'判定比較','desktop-floor-1')
+    pc=base.edit(data([1.0],[2.0,2.1]))
+    phone=base.edit(data([1.0,1.75],[2.0]))
+    test=transfer.create(data([1.0,1.1,1.65,1.75],[1.8,2.01]),'検証用','desktop-floor-1')
+    return base,pc,phone,test
+
+
+class Evaluation(unittest.TestCase):
+    def setUp(self):
+        self.base,self.pc,self.phone,self.test=example()
+        self.plan=transfer.preview(self.pc,self.phone.encode(),dirty=False)
+        self.rows=candidates(self.pc,self.phone,self.base)
+
+    def test_pair(self):
+        args=self.plan,self.rows,self.test.encode()
+        report=list(evaluate(*args))[-1]
+        self.assertEqual(report.excluded,2)
+        self.assertEqual(report.rows,(('A','A','A'),('A','B','A'),('B','B','A'),('B','B','B')))
+        self.assertIn('正解から外れた見本 1件',report.summary())
+        self.assertEqual(list(evaluate(*args,True))[-1].rows,report.rows)
+        result=merge(self.pc,self.phone,self.base,self.rows)
+        self.assertEqual(result.legacy_bytes(),data([1.0,1.75],[2.0,2.1]))
+
+    def test_exclusions(self):
+        for raw in (self.pc.encode(),self.phone.encode(),b'{}',
+                    transfer.create(data([1.2],[1.2]),'矛盾').encode()):
+            with self.assertRaises(ValueError):
+                list(evaluate(self.plan,self.rows,raw))
+        validation=transfer.create(data([1.5],[1.9]),'保留')
+        report=list(evaluate(self.plan,self.rows,validation.encode()))[-1]
+        self.assertIn(('A','?','A'),report.rows)
+        self.assertIn('保留 1',report.summary())
+
+    def test_refresh(self):
+        app=QApplication.instance() or QApplication([])
+        window=Selection(None,self.plan,self.rows)
+        with TemporaryDirectory() as d:
+            path=Path(d)/'test.json'
+            path.write_bytes(self.test.encode())
+            with patch.object(QFileDialog,'getOpenFileName',return_value=(str(path),'')):
+                item=window.listing.item(0)
+                item.setCheckState(Qt.Checked)
+                window.compare()
+                self.assertFalse(window.save.isEnabled())
+                while window.job is not None:
+                    window.advance()
+                self.assertIn('正解 3/4',window.report.toPlainText())
+                self.assertTrue(window.save.isEnabled())
+                item.setCheckState(Qt.Unchecked)
+                self.assertFalse(window.report.toPlainText())
+                item.setCheckState(Qt.Checked)
+                window.compare()
+                item.setCheckState(Qt.Unchecked)
+                self.assertIsNone(window.job)
+                self.assertFalse(window.timer.isActive())
+        window.close()
