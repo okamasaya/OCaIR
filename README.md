@@ -1,5 +1,7 @@
 # Digloq（ディグロック）
 
+[確認した見逃し・誤認識と対処方法](docs/known-limits.md)
+
 [撮影・範囲指定のコツと、見本を登録する前の注意点](docs/capture-guide.md)
 
 | 試用版 | 入手先 | 試せること |
