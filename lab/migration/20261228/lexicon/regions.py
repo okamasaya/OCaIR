@@ -22,7 +22,7 @@ def views(cell):
         yield (remove, True), region.crop((0, 0, end, region.height))
 
 
-def batch(images, tessdata, psm, *, zoom=4):
+def batch(images, tessdata, psm, *, zoom=4, language='jpn'):
     """Run a small in-memory TIFF batch, requiring one output per input."""
     pages = [im.resize((im.width * zoom, im.height * zoom), Image.Resampling.LANCZOS)
              for im in images]
@@ -32,7 +32,7 @@ def batch(images, tessdata, psm, *, zoom=4):
     pages[0].save(buf, 'TIFF', save_all=True, append_images=pages[1:])
     data = subprocess.check_output(
         ['tesseract', 'stdin', 'stdout', '--tessdata-dir', str(tessdata),
-         '-l', 'jpn', '--psm', str(psm)], input=buf.getvalue(), timeout=120)
+         '-l', language, '--psm', str(psm)], input=buf.getvalue(), timeout=120)
     texts = data.decode().split('\f')
     if len(texts) != len(images):
         raise ValueError('OCR page count mismatch')
