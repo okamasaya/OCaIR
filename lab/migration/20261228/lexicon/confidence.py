@@ -47,7 +47,7 @@ def read(images, tessdata, language):
     return parse_tsv(data.decode(), len(images))
 
 
-def observe(rows, field, tessdata, *, margins=(2,)):
+def observe(rows, field, tessdata, *, margins=(2,), diagnostics=False):
     if not margins:
         raise ValueError("missing comparison margins")
     language = {'line':'jpn', 'detail':'jpn', 'integer':'eng',
@@ -67,8 +67,11 @@ def observe(rows, field, tessdata, *, margins=(2,)):
         for (_, ref), (text, score), original, alt in zip(chunk, base, check, retry, strict=True):
             if not norm(ref) or norm(text) != norm(original):
                 raise ValueError('reference or TSV alignment error')
-            yield dict(wrong=norm(original) != norm(ref), confidence=score,
+            result = dict(wrong=norm(original) != norm(ref), confidence=score,
                        changed=any(norm(original) != norm(v) for v in alt))
+            if diagnostics:
+                result.update(field=field, reference=norm(ref), output=norm(original))
+            yield result
 
 
 def report(rows):

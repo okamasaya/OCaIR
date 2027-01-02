@@ -36,3 +36,5 @@ for widths in [(2,), (2, 4, 8)]:
         results.extend(observe(rows, key, tessdata, margins=widths))
     print(report(results))
 ~~~
+
+[見逃した誤読と書式警告による確認順の比較](review-format.md)

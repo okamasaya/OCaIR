@@ -1,0 +1,102 @@
+{
+  "rail": [
+    {
+      "n": 48,
+      "budget": 10,
+      "errors": 24,
+      "warnings": 5,
+      "false_warnings": 0,
+      "baseline": {
+        "boundary_ties": 21,
+        "missed_by_field": {
+          "line": 6.285714285714286,
+          "detail": 10.285714285714285
+        },
+        "caught": 7.428571428571431
+      },
+      "priority": {
+        "boundary_ties": 18,
+        "missed_by_field": {
+          "line": 2.7777777777777777,
+          "detail": 12.555555555555559
+        },
+        "caught": 8.666666666666664
+      }
+    },
+    {
+      "n": 38,
+      "budget": 8,
+      "errors": 16,
+      "warnings": 3,
+      "false_warnings": 0,
+      "baseline": {
+        "boundary_ties": 13,
+        "missed_by_field": {
+          "line": 2.769230769230769,
+          "detail": 6.461538461538462
+        },
+        "caught": 6.76923076923077
+      },
+      "priority": {
+        "boundary_ties": 11,
+        "missed_by_field": {
+          "line": 1.0,
+          "detail": 7.909090909090908
+        },
+        "caught": 7.090909090909092
+      }
+    }
+  ],
+  "game": [
+    {
+      "n": 396,
+      "budget": 80,
+      "errors": 39,
+      "warnings": 21,
+      "false_warnings": 0,
+      "baseline": {
+        "boundary_ties": 1,
+        "missed_by_field": {
+          "integer": 1.0,
+          "decimal": 0.0,
+          "equipment": 6.0
+        },
+        "caught": 32.0
+      },
+      "priority": {
+        "boundary_ties": 1,
+        "missed_by_field": {
+          "integer": 0.0,
+          "decimal": 0.0,
+          "equipment": 0.0
+        },
+        "caught": 39.0
+      }
+    },
+    {
+      "n": 396,
+      "budget": 80,
+      "errors": 22,
+      "warnings": 8,
+      "false_warnings": 0,
+      "baseline": {
+        "boundary_ties": 1,
+        "missed_by_field": {
+          "integer": 0.0,
+          "decimal": 0.0,
+          "equipment": 0.0
+        },
+        "caught": 22.0
+      },
+      "priority": {
+        "boundary_ties": 1,
+        "missed_by_field": {
+          "integer": 0.0,
+          "decimal": 0.0,
+          "equipment": 0.0
+        },
+        "caught": 22.0
+      }
+    }
+  ]
+}
