@@ -69,3 +69,5 @@ python -m unittest lexicon.test_game_check
 ```
 
 [欄別モード選択と書体を分けた検証（F-016）](F016.md)
+
+[見本数をそろえた比較、両モードの失敗とAC6の言語別検証（F-017）](F017.md)
