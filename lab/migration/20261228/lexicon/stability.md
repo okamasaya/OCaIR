@@ -62,3 +62,5 @@ report = statistics(observations(verified, field='line', tessdata=tessdata_dir))
 |詳細文|38|23|15|3|
 
 合計で37/40件の誤読を拾えるが、候補は83/86欄。新たに出した77候補中44件は元が正しい。確認対象を絞る効果が小さいため採用を見送る。モード間の不一致は、PSM 13の結果が正しいことも意味しない。
+
+[確信度と不一致を使った目視確認順の比較](confidence.md)

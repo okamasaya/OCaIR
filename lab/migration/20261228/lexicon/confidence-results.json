@@ -1,0 +1,122 @@
+{
+  "english_synthetic_2": [
+    {
+      "dataset": "original",
+      "n": 396,
+      "errors": 39,
+      "budget": 80,
+      "stable_errors": 10,
+      "confidence": {
+        "caught": 28.0,
+        "stable_caught": 3.0
+      },
+      "change_first": {
+        "caught": 32.0,
+        "stable_caught": 3.0
+      },
+      "change_only": {
+        "caught": 29.97142857142857,
+        "stable_caught": 0.9714285714285714
+      }
+    },
+    {
+      "dataset": "additional",
+      "n": 396,
+      "errors": 22,
+      "budget": 80,
+      "stable_errors": 3,
+      "confidence": {
+        "caught": 20.0,
+        "stable_caught": 3.0
+      },
+      "change_first": {
+        "caught": 22.0,
+        "stable_caught": 3.0
+      },
+      "change_only": {
+        "caught": 19.31444759206799,
+        "stable_caught": 0.31444759206798867
+      }
+    }
+  ],
+  "japanese_rail_2": [
+    {
+      "dataset": "original",
+      "n": 48,
+      "errors": 24,
+      "budget": 10,
+      "stable_errors": 22,
+      "confidence": {
+        "caught": 7.428571428571429,
+        "stable_caught": 7.0
+      },
+      "change_first": {
+        "caught": 7.421052631578948,
+        "stable_caught": 5.421052631578948
+      },
+      "change_only": {
+        "caught": 5.4222222222222225,
+        "stable_caught": 3.422222222222222
+      }
+    },
+    {
+      "dataset": "additional",
+      "n": 38,
+      "errors": 16,
+      "budget": 8,
+      "stable_errors": 15,
+      "confidence": {
+        "caught": 6.769230769230769,
+        "stable_caught": 6.153846153846154
+      },
+      "change_first": {
+        "caught": 6.0,
+        "stable_caught": 5.0
+      },
+      "change_only": {
+        "caught": 3.5,
+        "stable_caught": 2.5
+      }
+    }
+  ],
+  "japanese_rail_2_4_8": [
+    {
+      "dataset": "original",
+      "n": 48,
+      "errors": 24,
+      "budget": 10,
+      "stable_errors": 21,
+      "confidence": {
+        "caught": 7.428571428571429,
+        "stable_caught": 6.571428571428571
+      },
+      "change_first": {
+        "caught": 7.611111111111111,
+        "stable_caught": 4.611111111111111
+      },
+      "change_only": {
+        "caught": 5.863636363636363,
+        "stable_caught": 2.8636363636363638
+      }
+    },
+    {
+      "dataset": "additional",
+      "n": 38,
+      "errors": 16,
+      "budget": 8,
+      "stable_errors": 15,
+      "confidence": {
+        "caught": 6.769230769230769,
+        "stable_caught": 6.153846153846154
+      },
+      "change_first": {
+        "caught": 6.0,
+        "stable_caught": 5.0
+      },
+      "change_only": {
+        "caught": 3.5,
+        "stable_caught": 2.5
+      }
+    }
+  ]
+}
