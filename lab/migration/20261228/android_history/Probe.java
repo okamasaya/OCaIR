@@ -22,7 +22,7 @@ final class Probe {
             check((digest[i]&255)==Integer.parseInt(hash.substring(i*2,i*2+2),16));
         check("digloq.lab.transfer-2".equals(obj.getString("format")));
         int depth=obj.getJSONArray("ancestors").length();
-        check(depth<=100 && obj.getInt("revision")>depth);
+        check(depth<=100 && obj.getLong("revision")>depth);
         JSONArray ids = obj.getJSONArray("ancestors");
         check(ids.length()==depth);
         Set<UUID> seen = new HashSet<>();
@@ -61,7 +61,8 @@ final class Probe {
 
     final byte[] samples;
     final String profile, mode, checksum;
-    final int revision;
+    final long revision;
+    final String name;
     final List<String> lineage=new ArrayList<>();
 
     private Probe(JSONObject obj,byte[] data) throws JSONException {
@@ -69,7 +70,8 @@ final class Probe {
         profile=obj.getString("profile_id");
         mode=obj.getString("preprocessing");
         checksum=obj.getString("checksum");
-        revision=obj.getInt("revision");
+        name=obj.getString("name");
+        revision=obj.getLong("revision");
         lineage.add(obj.getString("revision_id"));
         JSONArray ids=obj.getJSONArray("ancestors");
         for(int i=0;i<ids.length();i++) lineage.add(ids.getString(i));
@@ -102,7 +104,7 @@ final class Probe {
 
     static final class Plan {
         String relation,action;
-        int added,removed,common;
+        int added,removed; long common;
         void verify(JSONArray test) throws JSONException {
             check(relation.equals(test.getString(3)) && action.equals(test.getString(4))
                   && added==test.getInt(5) && removed==test.getInt(6) && common==test.getInt(7));

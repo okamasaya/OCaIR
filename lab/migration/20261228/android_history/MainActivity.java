@@ -1,6 +1,8 @@
 package org.digloq.history;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.*;
 import android.widget.*;
 import android.graphics.Color;
@@ -9,6 +11,100 @@ import java.util.Arrays;
 import java.util.Locale;
 
 public final class MainActivity extends Activity {
+    private Probe active, pending;
+    private Button open,save,clear;
+    private TextView status;
+    private boolean busy;
+    private void controls(boolean lock) {
+        busy=lock;
+        run.setEnabled(!lock);
+        open.setEnabled(!lock);
+        save.setEnabled(!lock && active!=null);
+        clear.setEnabled(!lock && active!=null);
+    }
+    private String title(Probe p) {
+        return p.name+"  第"+p.revision+"版（"+p.samples.length/90+"件）";
+    }
+    private void choose(Probe export) {
+        pending=export;
+        controls(true);
+        Intent i=new Intent(export==null?Intent.ACTION_OPEN_DOCUMENT:Intent.ACTION_CREATE_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_LOCAL_ONLY,true);
+        i.setType(export==null?"*/*":"application/json");
+        if(export!=null) i.putExtra(Intent.EXTRA_TITLE,"Digloq-Lab-v2.json");
+        try { startActivityForResult(i,export==null?10:11); }
+        catch(RuntimeException e) { pending=null; controls(false); notice("ファイル選択を開始できません。"); }
+    }
+    private void notice(String text) {
+        Toast.makeText(this,text,Toast.LENGTH_LONG).show();
+    }
+    private void review(Probe p) {
+        String message="受信："+title(p)+"\n前処理："+p.mode+"\n祖先："+(p.lineage.size()-1)+"件";
+        boolean copy=false;
+        if(active!=null) {
+            Probe.Plan plan=active.compare(p,false);
+            if(plan.action.equals("unchanged")) { notice("手元と同じ版です。"); return; }
+            message+="\n手元："+title(active);
+            if(plan.action.equals("add")) message+="\n別の用途です。";
+            else {
+                message+="\n受信のみ "+plan.added+"件 ／ 手元のみ "+plan.removed+"件";
+                if(plan.common>0) message+="\n共通の第"+plan.common+"版";
+                copy=plan.action.startsWith("copy");
+                if(copy) message+="\n"+(plan.action.equals("copy_preprocessing")?"前処理が異なります。":
+                    plan.relation.equals("branch")?"分岐しています。":
+                    plan.relation.equals("older")?"過去の版です。":"履歴が足りません。");
+            }
+        }
+        final boolean separate=copy;
+        message+=copy?"\n手元を維持します。受信分だけを履歴なしで保存できます。":
+            "\nメモリ上の見本を入れ替えます。自動保存しません。";
+        new AlertDialog.Builder(this).setTitle("見本の確認").setMessage(message)
+            .setNegativeButton("取消",null)
+            .setPositiveButton(copy?"受信分をLab用に保存":"取り込む",(dialog,which)->{
+                if(separate) choose(p);
+                else { active=p; status.setText(title(p)); controls(false); }
+            }).show();
+    }
+    @Override protected void onActivityResult(int code,int resultCode,Intent data) {
+        super.onActivityResult(code,resultCode,data);
+        if(!busy || (code!=10 && code!=11)) return;
+        Probe export=pending;
+        pending=null;
+        if(resultCode!=RESULT_OK || data==null || data.getData()==null ||
+            !"content".equals(data.getData().getScheme()) || (code==11)!=(export!=null)) {
+            controls(false); return;
+        }
+        new Thread(()->{
+            try {
+                if(export==null) {
+                    final Probe incoming;
+                    try(InputStream in=getContentResolver().openInputStream(data.getData())) {
+                        incoming=Exchange.read(in);
+                    }
+                    runOnUiThread(()->{
+                        if(isDestroyed() || isFinishing()) return;
+                        controls(false);
+                        try { review(incoming); }
+                        catch(IllegalArgumentException bad) { notice("履歴の矛盾を検出しました。取り込みません。"); }
+                    });
+                } else {
+                    try(OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")) {
+                        Exchange.legacy(export,out);
+                    }
+                    done("Lab用に保存しました。履歴は含みません。");
+                }
+            } catch(Exception e) {
+                done(export==null?"PC版の履歴付きJSONを確認してください。手元は変更していません。":
+                    "保存できませんでした。保存先に未完成のファイルが残る場合があります。");
+            }
+        }).start();
+    }
+    private void done(String message) {
+        runOnUiThread(()->{
+            if(isDestroyed() || isFinishing()) return;
+            controls(false); notice(message);
+        });
+    }
     private Button run;
     private TextView result;
     private Thread worker;
@@ -33,10 +129,25 @@ public final class MainActivity extends Activity {
             return insets;
         });
         scroll.addView(box);
-        line(box,"Digloq 0.2  /  履歴の負荷試験",23);
+        line(box,"Digloq 0.3  /  英数字の見本",23);
         line(box,Build.MANUFACTURER+" "+Build.MODEL+"   Android "+Build.VERSION.RELEASE+
             "   "+(android.os.Process.is64Bit()?"64":"32")+" bit",14);
-        line(box,"付属の英数字見本を読み込みます。\n個人データの使用・通信・保存はありません。",15);
+        line(box,"PC版の履歴付きJSONを確認し、必要なときだけLab用に保存できます。終了すると見本は消えます。",15);
+        status=line(box,"見本なし",17);
+        status.setSaveEnabled(false);
+        open=new Button(this);
+        open.setText("履歴付き見本を開く");
+        open.setOnClickListener(v->choose(null));
+        box.addView(open);
+        save=new Button(this);
+        save.setText("Lab用に保存（履歴なし）");
+        save.setOnClickListener(v->choose(active));
+        box.addView(save);
+        clear=new Button(this);
+        clear.setText("メモリから見本を外す");
+        clear.setOnClickListener(v->{ active=null; status.setText("見本なし"); controls(false); });
+        box.addView(clear);
+        line(box,"負荷試験  /  付属データのみ",19);
         run=new Button(this);
         run.setText("計測を始める");
         run.setBackgroundColor(Color.rgb(0,111,108));
@@ -45,8 +156,9 @@ public final class MainActivity extends Activity {
         result=line(box,"見本496件で、履歴の有無による違いを比較します。",17);
         result.setSaveEnabled(false);
         line(box,"各条件で予備5回、計測31回。時間はJSON解析・検証・復号（後半は差分判定も含む）の中央値と95パーセンタイルです。割当量はプロセス全体の累積割当の増分から求めた1回平均で、最大メモリ使用量ではありません。",14);
+        controls(false);
         run.setOnClickListener(v->{
-            run.setEnabled(false);
+            controls(true);
             result.setText("計測中…");
             worker=new Thread(this::measure);
             worker.start();
@@ -112,7 +224,7 @@ public final class MainActivity extends Activity {
         runOnUiThread(()->{
             if(isDestroyed() || isFinishing()) return;
             result.setText(text);
-            run.setEnabled(true);
+            controls(false);
             run.setText("もう一度計測");
         });
     }
