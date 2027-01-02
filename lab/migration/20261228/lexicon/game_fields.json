@@ -452,5 +452,847 @@
         ]
       }
     ]
+  },
+  "ac6": {
+    "size": [
+      1365,
+      727
+    ],
+    "fields": [
+      {
+        "field": "AP",
+        "reference": "11120",
+        "region": [
+          1250,
+          113,
+          1331,
+          131
+        ]
+      },
+      {
+        "field": "耐弾防御",
+        "reference": "1187",
+        "region": [
+          1250,
+          133,
+          1331,
+          151
+        ]
+      },
+      {
+        "field": "耐EN防御",
+        "reference": "1255",
+        "region": [
+          1250,
+          153,
+          1331,
+          171
+        ]
+      },
+      {
+        "field": "耐爆防御",
+        "reference": "1265",
+        "region": [
+          1250,
+          173,
+          1331,
+          191
+        ]
+      },
+      {
+        "field": "姿勢安定性能",
+        "reference": "1451",
+        "region": [
+          1250,
+          193,
+          1331,
+          211
+        ]
+      },
+      {
+        "field": "安定回復補正",
+        "reference": "67",
+        "region": [
+          1250,
+          214,
+          1331,
+          232
+        ]
+      },
+      {
+        "field": "照準追従性能",
+        "reference": "90",
+        "region": [
+          1250,
+          254,
+          1331,
+          272
+        ]
+      },
+      {
+        "field": "ブースト速度",
+        "reference": "277",
+        "region": [
+          1250,
+          294,
+          1331,
+          312
+        ]
+      },
+      {
+        "field": "QB速度",
+        "reference": "339",
+        "region": [
+          1250,
+          314,
+          1331,
+          332
+        ]
+      },
+      {
+        "field": "QB消費EN",
+        "reference": "769",
+        "region": [
+          1250,
+          334,
+          1331,
+          352
+        ]
+      },
+      {
+        "field": "QBリロード時間",
+        "reference": "0.68",
+        "region": [
+          1250,
+          354,
+          1331,
+          372
+        ]
+      },
+      {
+        "field": "EN容量",
+        "reference": "3250",
+        "region": [
+          1250,
+          395,
+          1331,
+          413
+        ]
+      },
+      {
+        "field": "EN供給効率",
+        "reference": "3550",
+        "region": [
+          1250,
+          415,
+          1331,
+          433
+        ]
+      },
+      {
+        "field": "EN補充遅延",
+        "reference": "1.29",
+        "region": [
+          1250,
+          435,
+          1331,
+          453
+        ]
+      },
+      {
+        "field": "総重量",
+        "reference": "94150",
+        "region": [
+          1250,
+          476,
+          1331,
+          494
+        ]
+      },
+      {
+        "field": "腕部積載合計",
+        "reference": "11230",
+        "region": [
+          1250,
+          516,
+          1331,
+          534
+        ]
+      },
+      {
+        "field": "腕部積載上限",
+        "reference": "12680",
+        "region": [
+          1250,
+          536,
+          1331,
+          554
+        ]
+      },
+      {
+        "field": "積載合計",
+        "reference": "68260",
+        "region": [
+          1250,
+          556,
+          1331,
+          574
+        ]
+      },
+      {
+        "field": "積載上限",
+        "reference": "68360",
+        "region": [
+          1250,
+          576,
+          1331,
+          594
+        ]
+      },
+      {
+        "field": "EN負荷合計",
+        "reference": "4824",
+        "region": [
+          1250,
+          596,
+          1331,
+          614
+        ]
+      },
+      {
+        "field": "EN出力",
+        "reference": "5316",
+        "region": [
+          1250,
+          616,
+          1331,
+          634
+        ]
+      },
+      {
+        "field": "R-ARM UNIT",
+        "reference": "IB-C03W1: WLT 011",
+        "region": [
+          72,
+          111,
+          336,
+          128
+        ]
+      },
+      {
+        "field": "L-ARM UNIT",
+        "reference": "IA-C01W7: ML-REDSHIFT",
+        "region": [
+          72,
+          150,
+          336,
+          167
+        ]
+      },
+      {
+        "field": "R-BACK UNIT",
+        "reference": "IB-C03W3: NGI 006",
+        "region": [
+          72,
+          189,
+          336,
+          206
+        ]
+      },
+      {
+        "field": "L-BACK UNIT",
+        "reference": "IB-C03W3: NGI 006",
+        "region": [
+          72,
+          227,
+          336,
+          244
+        ]
+      },
+      {
+        "field": "HEAD",
+        "reference": "IA-C01H: EPHEMERA",
+        "region": [
+          72,
+          297,
+          336,
+          314
+        ]
+      },
+      {
+        "field": "CORE",
+        "reference": "IB-C03C: HAL 826",
+        "region": [
+          72,
+          336,
+          336,
+          353
+        ]
+      },
+      {
+        "field": "ARMS",
+        "reference": "IA-C01A: EPHEMERA",
+        "region": [
+          72,
+          375,
+          336,
+          392
+        ]
+      },
+      {
+        "field": "LEGS",
+        "reference": "RC-2000 SPRING CHICKEN",
+        "region": [
+          72,
+          414,
+          336,
+          431
+        ]
+      },
+      {
+        "field": "BOOSTER",
+        "reference": "IB-C03B: NGI 001",
+        "region": [
+          72,
+          483,
+          336,
+          500
+        ]
+      },
+      {
+        "field": "FCS",
+        "reference": "FCS-G2/P10SLT",
+        "region": [
+          72,
+          522,
+          336,
+          539
+        ]
+      },
+      {
+        "field": "GENERATOR",
+        "reference": "VP-20D",
+        "region": [
+          72,
+          561,
+          336,
+          578
+        ]
+      },
+      {
+        "field": "EXPANSION",
+        "reference": "ASSAULT ARMOR",
+        "region": [
+          72,
+          633,
+          336,
+          650
+        ]
+      }
+    ]
+  },
+  "ore": {
+    "size": [
+      485,
+      282
+    ],
+    "fields": [
+      {
+        "field": "獲得欄",
+        "reference": "639",
+        "region": [
+          172,
+          78,
+          220,
+          98
+        ]
+      },
+      {
+        "field": "戦勝点",
+        "reference": "282",
+        "region": [
+          171,
+          98,
+          220,
+          118
+        ]
+      },
+      {
+        "field": "奉納点",
+        "reference": "2143",
+        "region": [
+          169,
+          118,
+          220,
+          138
+        ]
+      },
+      {
+        "field": "戦利品名",
+        "reference": "若葉ノ丸薬",
+        "region": [
+          97,
+          177,
+          177,
+          198
+        ]
+      },
+      {
+        "field": "戦利品金額",
+        "reference": "100両",
+        "region": [
+          96,
+          198,
+          147,
+          218
+        ]
+      },
+      {
+        "field": "携帯袋空き",
+        "reference": "0個",
+        "region": [
+          183,
+          218,
+          220,
+          238
+        ]
+      },
+      {
+        "field": "所持金",
+        "reference": "123656両",
+        "region": [
+          143,
+          238,
+          220,
+          259
+        ]
+      },
+      {
+        "field": "1段目_名前",
+        "reference": null,
+        "region": [
+          274,
+          53,
+          330,
+          71
+        ]
+      },
+      {
+        "field": "1段目_体",
+        "reference": "100",
+        "region": [
+          299,
+          11,
+          327,
+          29
+        ]
+      },
+      {
+        "field": "1段目_技",
+        "reference": "100",
+        "region": [
+          299,
+          32,
+          327,
+          50
+        ]
+      },
+      {
+        "field": "1段目_次の成長まで",
+        "reference": "215",
+        "region": [
+          425,
+          30,
+          470,
+          49
+        ]
+      },
+      {
+        "field": "2段目_名前",
+        "reference": null,
+        "region": [
+          274,
+          120,
+          330,
+          138
+        ]
+      },
+      {
+        "field": "2段目_体",
+        "reference": "100",
+        "region": [
+          299,
+          78,
+          327,
+          96
+        ]
+      },
+      {
+        "field": "2段目_技",
+        "reference": "100",
+        "region": [
+          299,
+          99,
+          327,
+          117
+        ]
+      },
+      {
+        "field": "2段目_次の成長まで",
+        "reference": "215",
+        "region": [
+          425,
+          97,
+          470,
+          116
+        ]
+      },
+      {
+        "field": "3段目_名前",
+        "reference": null,
+        "region": [
+          274,
+          188,
+          330,
+          206
+        ]
+      },
+      {
+        "field": "3段目_体",
+        "reference": "100",
+        "region": [
+          299,
+          146,
+          327,
+          164
+        ]
+      },
+      {
+        "field": "3段目_技",
+        "reference": "100",
+        "region": [
+          299,
+          167,
+          327,
+          185
+        ]
+      },
+      {
+        "field": "3段目_次の成長まで",
+        "reference": "215",
+        "region": [
+          425,
+          165,
+          470,
+          184
+        ]
+      },
+      {
+        "field": "4段目_名前",
+        "reference": null,
+        "region": [
+          274,
+          255,
+          330,
+          273
+        ]
+      },
+      {
+        "field": "4段目_体",
+        "reference": "100",
+        "region": [
+          299,
+          213,
+          327,
+          231
+        ]
+      },
+      {
+        "field": "4段目_技",
+        "reference": "100",
+        "region": [
+          299,
+          234,
+          327,
+          252
+        ]
+      },
+      {
+        "field": "4段目_次の成長まで",
+        "reference": "215",
+        "region": [
+          425,
+          232,
+          470,
+          251
+        ]
+      }
+    ]
+  },
+  "dq6": {
+    "size": [
+      403,
+      315
+    ],
+    "fields": [
+      {
+        "field": "ちから",
+        "reference": "500",
+        "region": [
+          337,
+          23,
+          388,
+          44
+        ],
+        "training": true
+      },
+      {
+        "field": "すばやさ",
+        "reference": "500",
+        "region": [
+          337,
+          53,
+          388,
+          74
+        ]
+      },
+      {
+        "field": "みのまもり",
+        "reference": "500",
+        "region": [
+          337,
+          82,
+          388,
+          103
+        ]
+      },
+      {
+        "field": "かしこさ",
+        "reference": "500",
+        "region": [
+          337,
+          111,
+          388,
+          132
+        ]
+      },
+      {
+        "field": "かっこよさ",
+        "reference": "500",
+        "region": [
+          337,
+          140,
+          388,
+          161
+        ]
+      },
+      {
+        "field": "さいだいHP",
+        "reference": "999",
+        "region": [
+          337,
+          169,
+          388,
+          190
+        ],
+        "training": true
+      },
+      {
+        "field": "さいだいMP",
+        "reference": "999",
+        "region": [
+          337,
+          199,
+          388,
+          220
+        ]
+      },
+      {
+        "field": "こうげき力",
+        "reference": "500",
+        "region": [
+          337,
+          228,
+          388,
+          249
+        ]
+      },
+      {
+        "field": "しゅび力",
+        "reference": "500",
+        "region": [
+          337,
+          258,
+          388,
+          279
+        ]
+      }
+    ]
+  },
+  "p5": {
+    "size": [
+      935,
+      673
+    ],
+    "fields": [
+      {
+        "field": "01",
+        "reference": "SKILL",
+        "region": [
+          235,
+          195,
+          430,
+          256
+        ]
+      },
+      {
+        "field": "02",
+        "reference": "ITEM",
+        "region": [
+          278,
+          250,
+          422,
+          290
+        ]
+      },
+      {
+        "field": "03",
+        "reference": "EQUIP",
+        "region": [
+          233,
+          281,
+          393,
+          325
+        ]
+      },
+      {
+        "field": "04",
+        "reference": "PERSONA",
+        "region": [
+          187,
+          316,
+          358,
+          361
+        ]
+      },
+      {
+        "field": "05",
+        "reference": "STATUS",
+        "region": [
+          215,
+          356,
+          373,
+          401
+        ]
+      },
+      {
+        "field": "06",
+        "reference": "CALENDAR",
+        "region": [
+          155,
+          393,
+          361,
+          440
+        ]
+      },
+      {
+        "field": "07",
+        "reference": "SYSTEM",
+        "region": [
+          195,
+          437,
+          374,
+          480
+        ]
+      },
+      {
+        "field": "08",
+        "reference": "MyPalace",
+        "region": [
+          136,
+          475,
+          344,
+          519
+        ]
+      },
+      {
+        "field": "表示数",
+        "reference": "429",
+        "region": [
+          282,
+          517,
+          339,
+          549
+        ]
+      },
+      {
+        "field": "所持金",
+        "reference": "617,364",
+        "region": [
+          138,
+          576,
+          256,
+          627
+        ]
+      },
+      {
+        "field": "説明",
+        "reference": "スキルを使用",
+        "region": [
+          445,
+          575,
+          581,
+          612
+        ]
+      },
+      {
+        "field": "戻る",
+        "reference": "B閉じる",
+        "region": [
+          768,
+          630,
+          847,
+          670
+        ]
+      },
+      {
+        "field": "決定",
+        "reference": "A決定",
+        "region": [
+          846,
+          630,
+          921,
+          670
+        ]
+      }
+    ]
+  },
+  "dialogue": {
+    "size": [
+      1167,
+      652
+    ],
+    "fields": [
+      {
+        "field": "行1",
+        "reference": "勉強してると、意外に喉が渇くのよね。",
+        "region": [
+          408,
+          545,
+          822,
+          573
+        ]
+      },
+      {
+        "field": "行2",
+        "reference": "少し加糖された飲料水がオススメよ。",
+        "region": [
+          408,
+          573,
+          822,
+          601
+        ]
+      }
+    ]
   }
 }
