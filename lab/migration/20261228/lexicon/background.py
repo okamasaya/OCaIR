@@ -36,12 +36,16 @@ def prepare(image, reference):
         (255 - contrast).astype('uint8'))
 
 
-def rail_flags(image, evidence):
+def has_yellow(image):
     # A yellow warning icon can be present even on a white row.
     r, g, b = np.asarray(image.convert('RGB'), dtype=np.int16).transpose(2, 0, 1)
     yellow = (r > 180) & (g > 140) & (g - b > 60) & (r > b + 80)
+    return bool(yellow.mean() >= 0.005)
+
+
+def rail_flags(image, evidence):
     return {'background_shift': evidence['deviation'] >= 3,
-            'yellow': bool(yellow.mean() >= 0.005)}
+            'yellow': has_yellow(image)}
 
 
 def guard(review, flags):
