@@ -1,0 +1,1062 @@
+{
+  "100": {
+    "all": {
+      "jpn": {
+        "n": 6268,
+        "correct": 5290,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 6268,
+        "correct": 0,
+        "gained": 0,
+        "lost": 5290,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 6268,
+        "correct": 0,
+        "gained": 0,
+        "lost": 5290,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 6268,
+        "correct": 5281,
+        "gained": 0,
+        "lost": 9,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 6268,
+        "correct": 3480,
+        "gained": 0,
+        "lost": 1810,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 6268,
+        "correct": 5114,
+        "gained": 0,
+        "lost": 176,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 6268,
+        "correct": 5123,
+        "gained": 0,
+        "lost": 167,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 6268,
+        "correct": 5118,
+        "gained": 0,
+        "lost": 172,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "unique": {
+      "jpn": {
+        "n": 403,
+        "correct": 352,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 403,
+        "correct": 0,
+        "gained": 0,
+        "lost": 352,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 403,
+        "correct": 0,
+        "gained": 0,
+        "lost": 352,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 403,
+        "correct": 349,
+        "gained": 0,
+        "lost": 3,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 403,
+        "correct": 283,
+        "gained": 0,
+        "lost": 69,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 403,
+        "correct": 345,
+        "gained": 0,
+        "lost": 7,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 403,
+        "correct": 348,
+        "gained": 0,
+        "lost": 4,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 403,
+        "correct": 347,
+        "gained": 0,
+        "lost": 5,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "normal": {
+      "jpn": {
+        "n": 4958,
+        "correct": 3983,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 4958,
+        "correct": 0,
+        "gained": 0,
+        "lost": 3983,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 4958,
+        "correct": 0,
+        "gained": 0,
+        "lost": 3983,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 4958,
+        "correct": 3974,
+        "gained": 0,
+        "lost": 9,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 4958,
+        "correct": 2220,
+        "gained": 0,
+        "lost": 1763,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 4958,
+        "correct": 3807,
+        "gained": 0,
+        "lost": 176,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 4958,
+        "correct": 3816,
+        "gained": 0,
+        "lost": 167,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 4958,
+        "correct": 3811,
+        "gained": 0,
+        "lost": 172,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "day_1028": {
+      "jpn": {
+        "n": 1568,
+        "correct": 1259,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 1568,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1259,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 1568,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1259,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 1568,
+        "correct": 1254,
+        "gained": 0,
+        "lost": 5,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 1568,
+        "correct": 923,
+        "gained": 0,
+        "lost": 336,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 1568,
+        "correct": 1259,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 1568,
+        "correct": 1259,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1568,
+        "correct": 1254,
+        "gained": 0,
+        "lost": 5,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "day_1029": {
+      "jpn": {
+        "n": 1593,
+        "correct": 1271,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1271,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1271,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 1593,
+        "correct": 1271,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 1593,
+        "correct": 959,
+        "gained": 0,
+        "lost": 312,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 1593,
+        "correct": 1271,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 1593,
+        "correct": 1271,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1593,
+        "correct": 1271,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "alert": {
+      "jpn": {
+        "n": 1310,
+        "correct": 1307,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 1310,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1307,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 1310,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1307,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 1310,
+        "correct": 1307,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 1310,
+        "correct": 1260,
+        "gained": 0,
+        "lost": 47,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 1310,
+        "correct": 1307,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 1310,
+        "correct": 1307,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1310,
+        "correct": 1307,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "day_1217": {
+      "jpn": {
+        "n": 1593,
+        "correct": 1464,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1464,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1464,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 1593,
+        "correct": 1460,
+        "gained": 0,
+        "lost": 4,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 1593,
+        "correct": 917,
+        "gained": 0,
+        "lost": 547,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 1593,
+        "correct": 1364,
+        "gained": 0,
+        "lost": 100,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 1593,
+        "correct": 1369,
+        "gained": 0,
+        "lost": 95,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1593,
+        "correct": 1369,
+        "gained": 0,
+        "lost": 95,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "day_1218": {
+      "jpn": {
+        "n": 1514,
+        "correct": 1296,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 1514,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1296,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 1514,
+        "correct": 0,
+        "gained": 0,
+        "lost": 1296,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 1514,
+        "correct": 1296,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 1514,
+        "correct": 681,
+        "gained": 0,
+        "lost": 615,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 1514,
+        "correct": 1220,
+        "gained": 0,
+        "lost": 76,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 1514,
+        "correct": 1224,
+        "gained": 0,
+        "lost": 72,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1514,
+        "correct": 1224,
+        "gained": 0,
+        "lost": 72,
+        "new": 0,
+        "blank": 0
+      }
+    }
+  },
+  "75": {
+    "all": {
+      "jpn": {
+        "n": 6268,
+        "correct": 699,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 718
+      },
+      "eng": {
+        "n": 6268,
+        "correct": 0,
+        "gained": 0,
+        "lost": 699,
+        "new": 0,
+        "blank": 718
+      },
+      "chi_sim": {
+        "n": 6268,
+        "correct": 0,
+        "gained": 0,
+        "lost": 699,
+        "new": 0,
+        "blank": 741
+      },
+      "jpn+eng": {
+        "n": 6268,
+        "correct": 558,
+        "gained": 3,
+        "lost": 144,
+        "new": 3,
+        "blank": 718
+      },
+      "eng+jpn": {
+        "n": 6268,
+        "correct": 531,
+        "gained": 0,
+        "lost": 168,
+        "new": 0,
+        "blank": 718
+      },
+      "chi_sim+jpn": {
+        "n": 6268,
+        "correct": 678,
+        "gained": 0,
+        "lost": 21,
+        "new": 0,
+        "blank": 718
+      },
+      "jpn+chi_sim": {
+        "n": 6268,
+        "correct": 699,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 718
+      },
+      "jpn+chi_sim+eng": {
+        "n": 6268,
+        "correct": 558,
+        "gained": 3,
+        "lost": 144,
+        "new": 3,
+        "blank": 718
+      }
+    },
+    "unique": {
+      "jpn": {
+        "n": 403,
+        "correct": 96,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 127
+      },
+      "eng": {
+        "n": 403,
+        "correct": 0,
+        "gained": 0,
+        "lost": 96,
+        "new": 0,
+        "blank": 127
+      },
+      "chi_sim": {
+        "n": 403,
+        "correct": 0,
+        "gained": 0,
+        "lost": 96,
+        "new": 0,
+        "blank": 130
+      },
+      "jpn+eng": {
+        "n": 403,
+        "correct": 90,
+        "gained": 1,
+        "lost": 7,
+        "new": 1,
+        "blank": 127
+      },
+      "eng+jpn": {
+        "n": 403,
+        "correct": 83,
+        "gained": 0,
+        "lost": 13,
+        "new": 0,
+        "blank": 127
+      },
+      "chi_sim+jpn": {
+        "n": 403,
+        "correct": 93,
+        "gained": 0,
+        "lost": 3,
+        "new": 0,
+        "blank": 127
+      },
+      "jpn+chi_sim": {
+        "n": 403,
+        "correct": 96,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 127
+      },
+      "jpn+chi_sim+eng": {
+        "n": 403,
+        "correct": 90,
+        "gained": 1,
+        "lost": 7,
+        "new": 1,
+        "blank": 127
+      }
+    },
+    "normal": {
+      "jpn": {
+        "n": 4958,
+        "correct": 147,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "eng": {
+        "n": 4958,
+        "correct": 0,
+        "gained": 0,
+        "lost": 147,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim": {
+        "n": 4958,
+        "correct": 0,
+        "gained": 0,
+        "lost": 147,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+eng": {
+        "n": 4958,
+        "correct": 17,
+        "gained": 0,
+        "lost": 130,
+        "new": 0,
+        "blank": 0
+      },
+      "eng+jpn": {
+        "n": 4958,
+        "correct": 12,
+        "gained": 0,
+        "lost": 135,
+        "new": 0,
+        "blank": 0
+      },
+      "chi_sim+jpn": {
+        "n": 4958,
+        "correct": 147,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim": {
+        "n": 4958,
+        "correct": 147,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 0
+      },
+      "jpn+chi_sim+eng": {
+        "n": 4958,
+        "correct": 17,
+        "gained": 0,
+        "lost": 130,
+        "new": 0,
+        "blank": 0
+      }
+    },
+    "day_1028": {
+      "jpn": {
+        "n": 1568,
+        "correct": 121,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 185
+      },
+      "eng": {
+        "n": 1568,
+        "correct": 0,
+        "gained": 0,
+        "lost": 121,
+        "new": 0,
+        "blank": 185
+      },
+      "chi_sim": {
+        "n": 1568,
+        "correct": 0,
+        "gained": 0,
+        "lost": 121,
+        "new": 0,
+        "blank": 188
+      },
+      "jpn+eng": {
+        "n": 1568,
+        "correct": 119,
+        "gained": 0,
+        "lost": 2,
+        "new": 0,
+        "blank": 185
+      },
+      "eng+jpn": {
+        "n": 1568,
+        "correct": 115,
+        "gained": 0,
+        "lost": 6,
+        "new": 0,
+        "blank": 185
+      },
+      "chi_sim+jpn": {
+        "n": 1568,
+        "correct": 119,
+        "gained": 0,
+        "lost": 2,
+        "new": 0,
+        "blank": 185
+      },
+      "jpn+chi_sim": {
+        "n": 1568,
+        "correct": 121,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 185
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1568,
+        "correct": 119,
+        "gained": 0,
+        "lost": 2,
+        "new": 0,
+        "blank": 185
+      }
+    },
+    "day_1029": {
+      "jpn": {
+        "n": 1593,
+        "correct": 264,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 88
+      },
+      "eng": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 264,
+        "new": 0,
+        "blank": 88
+      },
+      "chi_sim": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 264,
+        "new": 0,
+        "blank": 108
+      },
+      "jpn+eng": {
+        "n": 1593,
+        "correct": 252,
+        "gained": 0,
+        "lost": 12,
+        "new": 0,
+        "blank": 88
+      },
+      "eng+jpn": {
+        "n": 1593,
+        "correct": 248,
+        "gained": 0,
+        "lost": 16,
+        "new": 0,
+        "blank": 88
+      },
+      "chi_sim+jpn": {
+        "n": 1593,
+        "correct": 259,
+        "gained": 0,
+        "lost": 5,
+        "new": 0,
+        "blank": 88
+      },
+      "jpn+chi_sim": {
+        "n": 1593,
+        "correct": 264,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 88
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1593,
+        "correct": 252,
+        "gained": 0,
+        "lost": 12,
+        "new": 0,
+        "blank": 88
+      }
+    },
+    "alert": {
+      "jpn": {
+        "n": 1310,
+        "correct": 552,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 718
+      },
+      "eng": {
+        "n": 1310,
+        "correct": 0,
+        "gained": 0,
+        "lost": 552,
+        "new": 0,
+        "blank": 718
+      },
+      "chi_sim": {
+        "n": 1310,
+        "correct": 0,
+        "gained": 0,
+        "lost": 552,
+        "new": 0,
+        "blank": 741
+      },
+      "jpn+eng": {
+        "n": 1310,
+        "correct": 541,
+        "gained": 3,
+        "lost": 14,
+        "new": 3,
+        "blank": 718
+      },
+      "eng+jpn": {
+        "n": 1310,
+        "correct": 519,
+        "gained": 0,
+        "lost": 33,
+        "new": 0,
+        "blank": 718
+      },
+      "chi_sim+jpn": {
+        "n": 1310,
+        "correct": 531,
+        "gained": 0,
+        "lost": 21,
+        "new": 0,
+        "blank": 718
+      },
+      "jpn+chi_sim": {
+        "n": 1310,
+        "correct": 552,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 718
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1310,
+        "correct": 541,
+        "gained": 3,
+        "lost": 14,
+        "new": 3,
+        "blank": 718
+      }
+    },
+    "day_1217": {
+      "jpn": {
+        "n": 1593,
+        "correct": 237,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 298
+      },
+      "eng": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 237,
+        "new": 0,
+        "blank": 298
+      },
+      "chi_sim": {
+        "n": 1593,
+        "correct": 0,
+        "gained": 0,
+        "lost": 237,
+        "new": 0,
+        "blank": 298
+      },
+      "jpn+eng": {
+        "n": 1593,
+        "correct": 172,
+        "gained": 3,
+        "lost": 68,
+        "new": 3,
+        "blank": 298
+      },
+      "eng+jpn": {
+        "n": 1593,
+        "correct": 153,
+        "gained": 0,
+        "lost": 84,
+        "new": 0,
+        "blank": 298
+      },
+      "chi_sim+jpn": {
+        "n": 1593,
+        "correct": 223,
+        "gained": 0,
+        "lost": 14,
+        "new": 0,
+        "blank": 298
+      },
+      "jpn+chi_sim": {
+        "n": 1593,
+        "correct": 237,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 298
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1593,
+        "correct": 172,
+        "gained": 3,
+        "lost": 68,
+        "new": 3,
+        "blank": 298
+      }
+    },
+    "day_1218": {
+      "jpn": {
+        "n": 1514,
+        "correct": 77,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 147
+      },
+      "eng": {
+        "n": 1514,
+        "correct": 0,
+        "gained": 0,
+        "lost": 77,
+        "new": 0,
+        "blank": 147
+      },
+      "chi_sim": {
+        "n": 1514,
+        "correct": 0,
+        "gained": 0,
+        "lost": 77,
+        "new": 0,
+        "blank": 147
+      },
+      "jpn+eng": {
+        "n": 1514,
+        "correct": 15,
+        "gained": 0,
+        "lost": 62,
+        "new": 0,
+        "blank": 147
+      },
+      "eng+jpn": {
+        "n": 1514,
+        "correct": 15,
+        "gained": 0,
+        "lost": 62,
+        "new": 0,
+        "blank": 147
+      },
+      "chi_sim+jpn": {
+        "n": 1514,
+        "correct": 77,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 147
+      },
+      "jpn+chi_sim": {
+        "n": 1514,
+        "correct": 77,
+        "gained": 0,
+        "lost": 0,
+        "new": 0,
+        "blank": 147
+      },
+      "jpn+chi_sim+eng": {
+        "n": 1514,
+        "correct": 15,
+        "gained": 0,
+        "lost": 62,
+        "new": 0,
+        "blank": 147
+      }
+    }
+  }
+}
