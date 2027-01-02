@@ -72,3 +72,50 @@ class DesktopHistory(unittest.TestCase):
         self.assertEqual(transfer.decode(self.out.read_bytes()).parent_revision_id, old.revision_id)
         w.practice()
         self.assertTrue(w.history_bar.isHidden())
+
+    def test_returned_window(self):
+        from dataclasses import replace
+        from desktop.history import History, differences
+        from PySide6.QtCore import QCoreApplication, QEvent
+        w = self.w
+        w.load_history()
+        incoming = replace(self.base.edit(dataset(3)), preprocessing='unknown')
+        self.file.write_bytes(incoming.encode())
+        plan = transfer.preview(self.base, incoming.encode(), dirty=False)
+        self.assertEqual(differences(plan), '受信のみ：0 × 1')
+        w.replace(self.base.edit(dataset(5)).references())
+        w.result.setPlainText('修正途中')
+        undo = w.undo['text']
+        self.ask.return_value = QMessageBox.Open
+        w.load_history()
+        other, = History._received.values()
+        self.assertEqual(w.version, self.base)
+        self.assertTrue(w.history_dirty())
+        self.assertIs(w.undo['text'], undo)
+        self.assertEqual(w.result.toPlainText(), '修正途中')
+        self.assertFalse(self.out.exists())
+        self.assertEqual(other.version, incoming)
+        self.assertFalse(other.history_dirty())
+        self.assertIsNone(other.undo['text'])
+        w.close()
+        self.assertTrue(other.isVisible())
+        other.replace(self.base.edit(dataset(4)).references())
+        other.save_history()
+        saved = transfer.decode(self.out.read_bytes())
+        self.assertEqual(saved.parent_revision_id, incoming.revision_id)
+        self.assertEqual(saved.profile_id, incoming.profile_id)
+        other.close()
+        QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+        self.assertFalse(History._received)
+
+    def test_no_separate_for_removal_or_fork(self):
+        from desktop.history import History
+        self.w.load_history()
+        self.ask.return_value = QMessageBox.Open
+        self.w.activate_version(self.base.edit(dataset(3)))
+        current = self.w.version
+        for v in (current.edit(dataset(1)), self.base.edit(dataset(4))):
+            self.file.write_bytes(v.encode())
+            self.w.load_history()
+            self.assertFalse(History._received)
+            self.assertEqual(self.w.version, current)

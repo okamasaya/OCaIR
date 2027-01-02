@@ -81,16 +81,26 @@ def create(data, name, preprocessing='unknown'):
                    compact.compress(data))
 
 
+class TransferError(ValueError):
+    """Input problems that can be explained without exposing file contents."""
+
+
 def decode(raw):
     if not isinstance(raw,bytes) or len(raw)>MAX_BYTES:
-        raise ValueError('invalid size')
+        raise TransferError(f'履歴付きJSONは {MAX_BYTES:,} バイトまでです。')
+    if not raw.strip():
+        raise TransferError('ファイルが空です。保存済みの履歴付きJSONを選んでください。')
     try:
         body = json.loads(raw.decode('utf8'),object_pairs_hook=unique)
         if type(body)!=dict:
             raise ValueError
+        if 'format' not in body and 'entries' in body and body.get('version') in (1,2):
+            raise TransferError('履歴なしの見本形式です。「見本を開く」で読み込み、「履歴付きで保存」してください。')
+        if body.get('format') not in (LEGACY, PREVIOUS, FORMAT):
+            raise TransferError('対応する履歴付きJSONではありません。ファイルの種類と版を確認してください。')
         checksum = body.pop('checksum')
         if checksum != sha256(packed(body)).hexdigest():
-            raise ValueError
+            raise TransferError('チェックサムが一致しません。元のファイルを再度コピーしてください。')
         fmt = body.pop('format')
         if fmt == LEGACY and 'ancestors' not in body:
             parent = body['parent_revision_id']
@@ -112,8 +122,12 @@ def decode(raw):
                 raise ValueError
             body['samples'] = compact.compress(encoded.encode(), canonical=True)
         return Version(**body)
-    except (TypeError,ValueError,KeyError,RecursionError,OverflowError):
-        raise ValueError('invalid transfer') from None
+    except TransferError:
+        raise
+    except (UnicodeDecodeError,json.JSONDecodeError,RecursionError):
+        raise TransferError('JSONを読み取れません。UTF-8形式で、末尾まで保存されているか確認してください。') from None
+    except (TypeError,ValueError,KeyError,OverflowError):
+        raise TransferError('履歴または見本の形式が不正です。元の履歴付きJSONを確認してください。') from None
 
 
 def entries(v):
