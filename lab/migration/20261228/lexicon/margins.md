@@ -59,3 +59,5 @@ for i, field in enumerate(('line', 'detail')):
 ~~~sh
 python -m lexicon.margin_recheck /usr/share/fonts/opentype/noto /path/to/tessdata
 ~~~
+
+[余白への反応と誤読の関係を調べた追試](stability.md)

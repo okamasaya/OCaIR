@@ -13,11 +13,11 @@ from .margins import padded
 from .regions import batch
 
 
-def new_layouts():
+def new_layouts(count=3):
     rng = random.Random(42)
     source = SPECS['ac6']
     used = {''.join(f['reference'].split()) for f in source['fields']}
-    for _ in range(3):
+    for _ in range(count):
         layout = deepcopy(source)
         for row in layout['fields']:
             old = row['reference']
@@ -74,9 +74,9 @@ def compare(rows, tessdata):
     return totals
 
 
-def run(font_dir, tessdata):
+def sample_groups(font_dir, layouts):
     groups = {'integer': [], 'decimal': [], 'equipment': []}
-    for layout in new_layouts():
+    for layout in layouts:
         for family in ('Sans', 'Serif'):
             for weight in ('Regular', 'Bold'):
                 font = Path(font_dir) / f'Noto{family}CJK-{weight}.ttc'
@@ -87,6 +87,11 @@ def run(font_dir, tessdata):
                     if ref.replace('.', '').isdigit():
                         key = 'decimal' if '.' in ref else 'integer'
                     groups[key].append((im.crop(field['region']), ref))
+    return groups
+
+
+def run(font_dir, tessdata):
+    groups = sample_groups(font_dir, new_layouts())
     for key, rows in groups.items():
         yield dict(synthetic=True, field=key, **compare(rows, tessdata))
 
