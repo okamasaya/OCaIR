@@ -190,5 +190,7 @@ class History:
                 self.write(result[-1].encode().decode(), 'Digloq-copy.json')
                 return
             self.activate_version(v)
+        except transfer.TransferError as error:
+            self.note.setText(str(error))
         except (ValueError, OSError):
             self.note.setText('取り込めません。履歴付きJSON、検証環境、手元の変更を確認してください。')

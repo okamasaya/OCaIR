@@ -1,5 +1,6 @@
 """Explicit per-sample selection for two saved branches."""
 from collections import Counter
+from pathlib import Path
 from PySide6.QtCore import Qt, QSize, QTimer
 from PySide6.QtGui import QIcon, QImage, QPixmap
 from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QLabel, QListWidget,
@@ -45,6 +46,10 @@ class Selection(QDialog):
         self.check = QPushButton('検証用の履歴付きJSONで統合前後を比較')
         self.check.clicked.connect(self.compare)
         layout.addWidget(self.check)
+        self.source = QLabel()
+        self.source.setTextFormat(Qt.PlainText)
+        self.source.setWordWrap(True)
+        layout.addWidget(self.source)
         self.report = QPlainTextEdit()
         self.report.setReadOnly(True)
         self.report.setMaximumHeight(210)
@@ -72,6 +77,7 @@ class Selection(QDialog):
         self.status.setText(f'{full} は8件までです。選択を減らしてください。' if full else
                             f'追加 {len(selected)}件 ／ 保存後 {sum(counts.values())}件')
         self.stop_check()
+        self.source.clear()
         self.report.clear()
         self.save.setEnabled(bool(selected) and not full)
         self.check.setEnabled(self.save.isEnabled())
@@ -85,6 +91,7 @@ class Selection(QDialog):
         if not path:
             return
         self.report.clear()
+        self.source.setText('検証用ファイル：'+Path(path).name)
         try:
             with open(path,'rb') as stream:
                 raw = stream.read(transfer.MAX_BYTES+1)
@@ -107,7 +114,7 @@ class Selection(QDialog):
                 return
             text = result.summary()+'\n変化した判定（? は保留）\n'+result.details()
         except (ValueError,OSError) as error:
-            if str(error) in ('invalid transfer', 'invalid size') or isinstance(error, OSError):
+            if isinstance(error, OSError):
                 text = '比較できません。履歴付きJSONと検証環境を確認してください。'
             else:
                 text = str(error)

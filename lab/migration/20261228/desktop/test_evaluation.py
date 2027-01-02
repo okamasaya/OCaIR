@@ -108,3 +108,55 @@ class Evaluation(unittest.TestCase):
         text = decision('?',[(.14000001,'A'),(.175,'B')])
         self.assertIn('0.14000001',text)
         self.assertNotIn('差 0.035000',text)
+
+    def test_reselect_cancel_error_and_recovery(self):
+        app=QApplication.instance() or QApplication([])
+        w=Selection(None,self.plan,self.rows)
+        self.addCleanup(w.close)
+        item=w.listing.item(0)
+        item.setCheckState(Qt.Checked)
+        with TemporaryDirectory() as d:
+            def choose(name,content):
+                path=Path(d)/name
+                if content is not None:
+                    path.write_bytes(content)
+                with patch.object(QFileDialog,'getOpenFileName',return_value=(str(path),'')):
+                    w.compare()
+                while w.job:
+                    w.advance()
+                self.assertEqual(w.source.text(),'検証用ファイル：'+name)
+                self.assertTrue(w.check.isEnabled())
+                return w.report.toPlainText()
+            good=self.test.encode()
+            previous=choose('one.json',good)
+            self.assertIn('正解 3/4',previous)
+            with patch.object(QFileDialog,'getOpenFileName',return_value=('', '')):
+                w.compare()
+            self.assertEqual(w.report.toPlainText(),previous)
+            self.assertIn('one.json',w.source.text())
+            for name,raw,reason in [
+                ('missing.json',None,'開けません'),
+                ('empty.json',b'  ','空です'),
+                ('old.json',self.test.legacy_bytes(),'履歴なし'),
+                ('broken.json',good[:-1],'末尾'),
+                ('large.json',b'x'*(transfer.MAX_BYTES+1),'バイトまで'),
+                ('other.json',b'{}','対応する'),
+                ('changed.json',good.replace('検証用'.encode(),b'X'),'チェックサム')]:
+                message=choose(name,raw)
+                self.assertIn(reason,message)
+                self.assertNotIn('正解 3/4',message)
+            self.assertEqual(choose('two.json',good),previous)
+            item.setCheckState(Qt.Unchecked)
+            self.assertFalse(w.source.text())
+            self.assertFalse(w.report.toPlainText())
+
+    def test_different_labels_across_sets(self):
+        raw = transfer.create(data([1.1],[1.0]),'検証').encode()
+        report=list(evaluate(self.plan, self.rows, raw))[-1]
+        self.assertEqual((report.excluded,len(report.rows)),(1,1))
+        self.assertIn('検証 #2（B）',report.summary())
+        self.assertIn('手元 A',report.summary())
+        self.assertIn('受信 A',report.summary())
+        all_overlap=transfer.create(data([2.0],[1.75]),'全件重複').encode()
+        with self.assertRaisesRegex(ValueError,'要確認.*評価できる見本はありません'):
+            list(evaluate(self.plan,self.rows,all_overlap))

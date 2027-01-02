@@ -68,8 +68,11 @@ def decision(output, scores):
 def evaluate(plan, chosen, raw, use_rust=False):
     """Yield after small batches so Qt can service events. Last yield is a report."""
     validation = transfer.decode(raw)
-    training = {row[2:] for version in (plan.current, plan.incoming)
-                for row in compact.records(version.samples)}
+    training = {}
+    for source,version in [('手元',plan.current), ('受信',plan.incoming)]:
+        for row in compact.records(version.samples):
+            training.setdefault(row[2:],set()).add((source,chr(row[0])))
+    conflicts = []
     truth = {}
     excluded = 0
     numbers = []
@@ -82,15 +85,25 @@ def evaluate(plan, chosen, raw, use_rust=False):
                              '同じ画素と縦横比に異なる正解があります。ラベルを確認してください。')
         seen[features] = (number, chr(row[0]))
         if features in training:
+            others = sorted(f'{side} {label}' for side,label in training[features]
+                            if label != chr(row[0]))
+            if others:
+                conflicts.append(f'検証 #{number}（{chr(row[0])}）と{"、".join(others)}')
             excluded += 1
             continue
         truth[features] = row
         numbers.append(number)
+    notes = []
+    if conflicts:
+        warning = (f'要確認：除外した{len(conflicts)}件で学習側とラベルが異なります。'
+                   + ' ／ '.join(conflicts[:3]))
+        if not truth:
+            raise ValueError(warning+'。評価できる見本はありません。')
+        notes.append(warning)
     if not truth:
         raise ValueError('検証用の見本がすべて学習分と重複しています。別の画像から作成してください。')
     before = plan.current.references()
     after = compact.expand(plan.current.samples + b''.join(chosen))
-    notes = []
     if len(before)<2 or len(after)<2:
         notes.append('登録文字が1種類の段階では全件が保留になります。')
     modes = {v.preprocessing for v in (plan.current,plan.incoming,validation)}

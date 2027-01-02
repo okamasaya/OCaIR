@@ -53,3 +53,5 @@ Python 3.12 で展開先（リポジトリでは lab/migration/20261228）から
     python -m unittest desktop.test_evaluation
 
 [失敗記録と検証方針](FAILURES.md) に、正解率が変わらないまま誤認識の対象が入れ替わった事例と原因の切り分けを記載しています。
+
+検証用ファイルを選ぶと名前を表示します。examples/evaluation の cross-label.json は、学習側と同じ特徴に別の文字を指定した警告の例です。除外後の正解率だけで採用を判断せず、該当番号の元画像を確認してください。conflict.json は検証側の内部で正解が矛盾するため比較を中止する例です。
