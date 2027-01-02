@@ -22,9 +22,9 @@ def views(cell):
         yield (remove, True), region.crop((0, 0, end, region.height))
 
 
-def batch(images, tessdata, psm):
+def batch(images, tessdata, psm, *, zoom=4):
     """Run a small in-memory TIFF batch, requiring one output per input."""
-    pages = [im.resize((im.width * 4, im.height * 4), Image.Resampling.LANCZOS)
+    pages = [im.resize((im.width * zoom, im.height * zoom), Image.Resampling.LANCZOS)
              for im in images]
     if not pages:
         return []
