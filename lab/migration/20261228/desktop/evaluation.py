@@ -11,6 +11,7 @@ class Report:
     excluded: int
     backends: tuple
     notes: tuple
+    evidence: tuple
 
     def summary(self):
         n = len(self.rows)
@@ -26,8 +27,30 @@ class Report:
 
     def details(self):
         counts = Counter(row for row in self.rows if row[1] != row[2])
-        return '\n'.join(f'正解 {y}　{a} → {b}　{n}件'
+        changes = '\n'.join(f'正解 {y}　{a} → {b}　{n}件'
                          for (y,a,b),n in sorted(counts.items())) or '判定の変化なし'
+
+
+        if not self.evidence:
+            return changes
+        return changes + '\n\n誤認識・保留の記録（検証JSONの見本順、距離は小さいほど近い）\n' + '\n'.join(self.evidence)
+
+
+def decision(output, scores):
+    candidates = '、'.join(f'{label} {distance:.6f}' for distance,label in scores[:2])
+    if len(scores)<2:
+        reason = '比較候補不足'
+    else:
+        gap = scores[1][0]-scores[0][0]
+        reason = f'差 {gap:.6f}'
+        if output=='?':
+            if scores[0][0]>.14:
+                reason += '／最短距離超過'
+            if gap<.035:
+                reason += '／候補が近接'
+            if scores[0][0]<=.14 and gap>=.035:
+                reason += '／保留理由未確認'
+    return f'{output}（{candidates}、{reason}）'
 
 
 def evaluate(plan, chosen, raw, use_rust=False):
@@ -37,7 +60,8 @@ def evaluate(plan, chosen, raw, use_rust=False):
                 for row in compact.records(version.samples)}
     truth = {}
     excluded = 0
-    for row in compact.records(validation.samples):
+    numbers = []
+    for number,row in enumerate(compact.records(validation.samples),1):
         features = row[2:]
         if features in training:
             excluded += 1
@@ -45,6 +69,7 @@ def evaluate(plan, chosen, raw, use_rust=False):
         if features in truth:
             raise ValueError('同じ画素と縦横比に異なる正解があります。検証用の見本を確認してください。')
         truth[features] = row
+        numbers.append(number)
     if not truth:
         raise ValueError('検証用の見本がすべて学習分と重複しています。別の画像から作成してください。')
     before = plan.current.references()
@@ -58,12 +83,17 @@ def evaluate(plan, chosen, raw, use_rust=False):
     inputs = [(label, item) for label, items in compact.expand(b''.join(truth.values())).items()
               for item in items]
     rows = []
+    evidence = []
     engines = set()
     for i in range(0,len(inputs),8):
         labels, items = zip(*inputs[i:i+8])
-        a, _, first = bridge.evaluate(items,before,use_rust)
-        b, _, second = bridge.evaluate(items,after,use_rust)
+        a, old_scores, first = bridge.evaluate(items,before,use_rust)
+        b, new_scores, second = bridge.evaluate(items,after,use_rust)
         engines.update((first,second))
-        rows.extend(zip(labels,a,b,strict=True))
+        for j,(y,old,new) in enumerate(zip(labels,a,b,strict=True)):
+            rows.append((y,old,new))
+            if old != y or new != y:
+                evidence.append(f'#{numbers[i+j]} 正解 {y}　幅/高さ {items[j][1]:.6g}\n'
+                                f'前 {decision(old,old_scores[j])}\n後 {decision(new,new_scores[j])}')
         yield len(rows),len(inputs)
-    yield Report(tuple(rows), excluded, tuple(sorted(engines)), tuple(notes))
+    yield Report(tuple(rows), excluded, tuple(sorted(engines)), tuple(notes), tuple(evidence))

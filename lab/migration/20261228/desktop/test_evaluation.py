@@ -76,3 +76,20 @@ class Evaluation(unittest.TestCase):
                 self.assertIsNone(window.job)
                 self.assertFalse(window.timer.isActive())
         window.close()
+
+    def test_evidence_and_control(self):
+        # Keep the failure visible even though overall accuracy stays constant.
+        for rust in [False,True]:
+            report=list(evaluate(self.plan,self.rows,self.test.encode(),rust))[-1]
+            self.assertIn('#5 正解 B',report.details())
+            self.assertIn('A 0.017500、B 0.070000、差 0.052500',report.details())
+            control=list(evaluate(self.plan,[],self.test.encode(),rust))[-1]
+            self.assertTrue(all(a==b for _,a,b in control.rows))
+            self.assertIn('#3 正解 A',control.details())
+            self.assertNotIn('#5 正解 B',control.details())
+
+    def test_hold_reasons(self):
+        from desktop.evaluation import decision
+        self.assertIn('近接',decision('?',[(.1,'A'),(.12,'B')]))
+        self.assertIn('超過',decision('?',[(.15,'A'),(.25,'B')]))
+        self.assertIn('不足',decision('?',[(0,'A')]))
