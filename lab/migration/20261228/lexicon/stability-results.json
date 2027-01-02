@@ -1,0 +1,762 @@
+{
+  "english_synthetic": [
+    {
+      "dataset": "original",
+      "field": "integer",
+      "total": {
+        "n": 228,
+        "errors": 8
+      },
+      "by_changes": [
+        {
+          "n": 207,
+          "errors": 1
+        },
+        {
+          "n": 4,
+          "errors": 0
+        },
+        {
+          "n": 9,
+          "errors": 0
+        },
+        {
+          "n": 8,
+          "errors": 7
+        }
+      ],
+      "single": [
+        {
+          "n": 11,
+          "errors": 7
+        },
+        {
+          "n": 17,
+          "errors": 7
+        },
+        {
+          "n": 18,
+          "errors": 7
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 11,
+          "errors": 7
+        },
+        {
+          "n": 20,
+          "errors": 7
+        },
+        {
+          "n": 21,
+          "errors": 7
+        }
+      ]
+    },
+    {
+      "dataset": "original",
+      "field": "decimal",
+      "total": {
+        "n": 24,
+        "errors": 1
+      },
+      "by_changes": [
+        {
+          "n": 18,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 0
+        },
+        {
+          "n": 4,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 1
+        }
+      ],
+      "single": [
+        {
+          "n": 2,
+          "errors": 1
+        },
+        {
+          "n": 5,
+          "errors": 1
+        },
+        {
+          "n": 5,
+          "errors": 1
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 2,
+          "errors": 1
+        },
+        {
+          "n": 6,
+          "errors": 1
+        },
+        {
+          "n": 6,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "dataset": "original",
+      "field": "equipment",
+      "total": {
+        "n": 144,
+        "errors": 30
+      },
+      "by_changes": [
+        {
+          "n": 107,
+          "errors": 8
+        },
+        {
+          "n": 8,
+          "errors": 4
+        },
+        {
+          "n": 4,
+          "errors": 1
+        },
+        {
+          "n": 25,
+          "errors": 17
+        }
+      ],
+      "single": [
+        {
+          "n": 33,
+          "errors": 21
+        },
+        {
+          "n": 29,
+          "errors": 18
+        },
+        {
+          "n": 29,
+          "errors": 18
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 33,
+          "errors": 21
+        },
+        {
+          "n": 37,
+          "errors": 22
+        },
+        {
+          "n": 37,
+          "errors": 22
+        }
+      ]
+    },
+    {
+      "dataset": "original",
+      "field": "all",
+      "total": {
+        "n": 396,
+        "errors": 39
+      },
+      "by_changes": [
+        {
+          "n": 332,
+          "errors": 9
+        },
+        {
+          "n": 13,
+          "errors": 4
+        },
+        {
+          "n": 17,
+          "errors": 1
+        },
+        {
+          "n": 34,
+          "errors": 25
+        }
+      ],
+      "single": [
+        {
+          "n": 46,
+          "errors": 29
+        },
+        {
+          "n": 51,
+          "errors": 26
+        },
+        {
+          "n": 52,
+          "errors": 26
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 46,
+          "errors": 29
+        },
+        {
+          "n": 63,
+          "errors": 30
+        },
+        {
+          "n": 64,
+          "errors": 30
+        }
+      ]
+    },
+    {
+      "dataset": "additional",
+      "field": "integer",
+      "total": {
+        "n": 228,
+        "errors": 6
+      },
+      "by_changes": [
+        {
+          "n": 205,
+          "errors": 0
+        },
+        {
+          "n": 4,
+          "errors": 0
+        },
+        {
+          "n": 10,
+          "errors": 0
+        },
+        {
+          "n": 9,
+          "errors": 6
+        }
+      ],
+      "single": [
+        {
+          "n": 13,
+          "errors": 6
+        },
+        {
+          "n": 19,
+          "errors": 6
+        },
+        {
+          "n": 19,
+          "errors": 6
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 13,
+          "errors": 6
+        },
+        {
+          "n": 23,
+          "errors": 6
+        },
+        {
+          "n": 23,
+          "errors": 6
+        }
+      ]
+    },
+    {
+      "dataset": "additional",
+      "field": "decimal",
+      "total": {
+        "n": 24,
+        "errors": 1
+      },
+      "by_changes": [
+        {
+          "n": 17,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 0
+        },
+        {
+          "n": 4,
+          "errors": 0
+        },
+        {
+          "n": 2,
+          "errors": 1
+        }
+      ],
+      "single": [
+        {
+          "n": 3,
+          "errors": 1
+        },
+        {
+          "n": 6,
+          "errors": 1
+        },
+        {
+          "n": 6,
+          "errors": 1
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 3,
+          "errors": 1
+        },
+        {
+          "n": 7,
+          "errors": 1
+        },
+        {
+          "n": 7,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "dataset": "additional",
+      "field": "equipment",
+      "total": {
+        "n": 144,
+        "errors": 15
+      },
+      "by_changes": [
+        {
+          "n": 111,
+          "errors": 0
+        },
+        {
+          "n": 9,
+          "errors": 2
+        },
+        {
+          "n": 6,
+          "errors": 3
+        },
+        {
+          "n": 18,
+          "errors": 10
+        }
+      ],
+      "single": [
+        {
+          "n": 27,
+          "errors": 12
+        },
+        {
+          "n": 24,
+          "errors": 13
+        },
+        {
+          "n": 24,
+          "errors": 13
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 27,
+          "errors": 12
+        },
+        {
+          "n": 33,
+          "errors": 15
+        },
+        {
+          "n": 33,
+          "errors": 15
+        }
+      ]
+    },
+    {
+      "dataset": "additional",
+      "field": "all",
+      "total": {
+        "n": 396,
+        "errors": 22
+      },
+      "by_changes": [
+        {
+          "n": 333,
+          "errors": 0
+        },
+        {
+          "n": 14,
+          "errors": 2
+        },
+        {
+          "n": 20,
+          "errors": 3
+        },
+        {
+          "n": 29,
+          "errors": 17
+        }
+      ],
+      "single": [
+        {
+          "n": 43,
+          "errors": 19
+        },
+        {
+          "n": 49,
+          "errors": 20
+        },
+        {
+          "n": 49,
+          "errors": 20
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 43,
+          "errors": 19
+        },
+        {
+          "n": 63,
+          "errors": 22
+        },
+        {
+          "n": 63,
+          "errors": 22
+        }
+      ]
+    }
+  ],
+  "japanese_rail": [
+    {
+      "dataset": "original",
+      "field": "line",
+      "total": {
+        "n": 24,
+        "errors": 8
+      },
+      "by_changes": [
+        {
+          "n": 21,
+          "errors": 6
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 3,
+          "errors": 2
+        }
+      ],
+      "single": [
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 3,
+          "errors": 2
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 3,
+          "errors": 2
+        }
+      ]
+    },
+    {
+      "dataset": "original",
+      "field": "detail",
+      "total": {
+        "n": 24,
+        "errors": 16
+      },
+      "by_changes": [
+        {
+          "n": 23,
+          "errors": 15
+        },
+        {
+          "n": 1,
+          "errors": 1
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 0,
+          "errors": 0
+        }
+      ],
+      "single": [
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 1
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "dataset": "original",
+      "field": "all",
+      "total": {
+        "n": 48,
+        "errors": 24
+      },
+      "by_changes": [
+        {
+          "n": 44,
+          "errors": 21
+        },
+        {
+          "n": 1,
+          "errors": 1
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 3,
+          "errors": 2
+        }
+      ],
+      "single": [
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 4,
+          "errors": 3
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 3,
+          "errors": 2
+        },
+        {
+          "n": 4,
+          "errors": 3
+        }
+      ]
+    },
+    {
+      "dataset": "additional",
+      "field": "line",
+      "total": {
+        "n": 19,
+        "errors": 4
+      },
+      "by_changes": [
+        {
+          "n": 18,
+          "errors": 4
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 0
+        }
+      ],
+      "single": [
+        {
+          "n": 1,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 0
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 1,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "dataset": "additional",
+      "field": "detail",
+      "total": {
+        "n": 19,
+        "errors": 12
+      },
+      "by_changes": [
+        {
+          "n": 18,
+          "errors": 11
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 1,
+          "errors": 1
+        }
+      ],
+      "single": [
+        {
+          "n": 1,
+          "errors": 1
+        },
+        {
+          "n": 1,
+          "errors": 1
+        },
+        {
+          "n": 1,
+          "errors": 1
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 1,
+          "errors": 1
+        },
+        {
+          "n": 1,
+          "errors": 1
+        },
+        {
+          "n": 1,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "dataset": "additional",
+      "field": "all",
+      "total": {
+        "n": 38,
+        "errors": 16
+      },
+      "by_changes": [
+        {
+          "n": 36,
+          "errors": 15
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 0,
+          "errors": 0
+        },
+        {
+          "n": 2,
+          "errors": 1
+        }
+      ],
+      "single": [
+        {
+          "n": 2,
+          "errors": 1
+        },
+        {
+          "n": 2,
+          "errors": 1
+        },
+        {
+          "n": 2,
+          "errors": 1
+        }
+      ],
+      "cumulative": [
+        {
+          "n": 2,
+          "errors": 1
+        },
+        {
+          "n": 2,
+          "errors": 1
+        },
+        {
+          "n": 2,
+          "errors": 1
+        }
+      ]
+    }
+  ]
+}
